@@ -1,0 +1,411 @@
+{
+ "env": {
+  "python": "3.12.16",
+  "numpy": "2.3.1",
+  "scipy": "1.17.0",
+  "pymavlink": "2.4.50",
+  "pegasus_rs": "0.1.0",
+  "cpu": "x86_64",
+  "affinity": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "gc_enabled": true
+ },
+ "steps": 10000,
+ "rounds": 3,
+ "cases": {
+  "offline": {
+   "rounds": [
+    {
+     "python": {
+      "mean_us": 527.4223112,
+      "p50_us": 518.212,
+      "p95_us": 586.6388499999999,
+      "p99_us": 688.9553200000001,
+      "max_us": 937.873,
+      "n": 10000
+     },
+     "rust": {
+      "mean_us": 2.3596062,
+      "p50_us": 2.241,
+      "p95_us": 2.9380499999999996,
+      "p99_us": 3.553050000000001,
+      "max_us": 205.497,
+      "n": 10000
+     },
+     "rust_extra": {
+      "state": {
+       "ns": 412867,
+       "calls": 10000
+      },
+      "dynamics": {
+       "ns": 370384,
+       "calls": 10000
+      },
+      "mavlink_wait": {
+       "ns": 0,
+       "calls": 0
+      },
+      "mavlink_send": {
+       "ns": 0,
+       "calls": 0
+      },
+      "sensors": {
+       "ns": 10074174,
+       "calls": 10000
+      },
+      "sim_state": {
+       "ns": 800178,
+       "calls": 10000
+      },
+      "step": {
+       "ns": 17344066,
+       "calls": 10000
+      }
+     }
+    },
+    {
+     "python": {
+      "mean_us": 520.3925888,
+      "p50_us": 514.3365,
+      "p95_us": 565.5555999999999,
+      "p99_us": 621.7615900000001,
+      "max_us": 1033.433,
+      "n": 10000
+     },
+     "rust": {
+      "mean_us": 2.527917,
+      "p50_us": 2.368,
+      "p95_us": 3.3660499999999995,
+      "p99_us": 4.700050000000001,
+      "max_us": 48.025,
+      "n": 10000
+     },
+     "rust_extra": {
+      "state": {
+       "ns": 432153,
+       "calls": 10000
+      },
+      "dynamics": {
+       "ns": 402332,
+       "calls": 10000
+      },
+      "mavlink_wait": {
+       "ns": 0,
+       "calls": 0
+      },
+      "mavlink_send": {
+       "ns": 0,
+       "calls": 0
+      },
+      "sensors": {
+       "ns": 10368582,
+       "calls": 10000
+      },
+      "sim_state": {
+       "ns": 841127,
+       "calls": 10000
+      },
+      "step": {
+       "ns": 18152789,
+       "calls": 10000
+      }
+     }
+    },
+    {
+     "python": {
+      "mean_us": 522.7681477,
+      "p50_us": 514.171,
+      "p95_us": 582.3255,
+      "p99_us": 637.6470899999999,
+      "max_us": 929.867,
+      "n": 10000
+     },
+     "rust": {
+      "mean_us": 2.3530822,
+      "p50_us": 2.251,
+      "p95_us": 2.969,
+      "p99_us": 3.5610400000000006,
+      "max_us": 20.688,
+      "n": 10000
+     },
+     "rust_extra": {
+      "state": {
+       "ns": 413290,
+       "calls": 10000
+      },
+      "dynamics": {
+       "ns": 372954,
+       "calls": 10000
+      },
+      "mavlink_wait": {
+       "ns": 0,
+       "calls": 0
+      },
+      "mavlink_send": {
+       "ns": 0,
+       "calls": 0
+      },
+      "sensors": {
+       "ns": 9880127,
+       "calls": 10000
+      },
+      "sim_state": {
+       "ns": 803455,
+       "calls": 10000
+      },
+      "step": {
+       "ns": 17218939,
+       "calls": 10000
+      }
+     }
+    }
+   ],
+   "median_of_rounds": {
+    "python": {
+     "mean_us": 522.7681477,
+     "p50_us": 514.3365,
+     "p95_us": 582.3255,
+     "p99_us": 637.6470899999999,
+     "max_us": 937.873
+    },
+    "rust": {
+     "mean_us": 2.3596062,
+     "p50_us": 2.251,
+     "p95_us": 2.969,
+     "p99_us": 3.5610400000000006,
+     "max_us": 48.025
+    }
+   }
+  },
+  "mavlink": {
+   "rounds": [
+    {
+     "python": {
+      "mean_us": 613.7123406999999,
+      "p50_us": 593.1455,
+      "p95_us": 777.8570999999994,
+      "p99_us": 923.3352199999999,
+      "max_us": 1427.323,
+      "n": 10000
+     },
+     "rust": {
+      "mean_us": 10.1407764,
+      "p50_us": 9.9605,
+      "p95_us": 12.661099999999998,
+      "p99_us": 14.740090000000002,
+      "max_us": 45.255,
+      "n": 10000
+     },
+     "rust_extra": {
+      "stats": {
+       "state": {
+        "ns": 602779,
+        "calls": 10000
+       },
+       "dynamics": {
+        "ns": 778229,
+        "calls": 10000
+       },
+       "mavlink_wait": {
+        "ns": 5109728,
+        "calls": 10000
+       },
+       "mavlink_send": {
+        "ns": 45938027,
+        "calls": 10000
+       },
+       "sensors": {
+        "ns": 18771307,
+        "calls": 10000
+       },
+       "sim_state": {
+        "ns": 1459274,
+        "calls": 10000
+       },
+       "step": {
+        "ns": 85782964,
+        "calls": 10000
+       }
+      },
+      "tx_messages": 20001,
+      "actuator_messages": 27,
+      "rotor_reference": [
+       600.0,
+       600.0,
+       600.0,
+       600.0
+      ]
+     }
+    },
+    {
+     "python": {
+      "mean_us": 604.0881,
+      "p50_us": 591.8589999999999,
+      "p95_us": 682.1791999999999,
+      "p99_us": 798.15718,
+      "max_us": 1547.269,
+      "n": 10000
+     },
+     "rust": {
+      "mean_us": 9.5229801,
+      "p50_us": 9.351,
+      "p95_us": 11.18005,
+      "p99_us": 12.99502,
+      "max_us": 92.029,
+      "n": 10000
+     },
+     "rust_extra": {
+      "stats": {
+       "state": {
+        "ns": 550665,
+        "calls": 10000
+       },
+       "dynamics": {
+        "ns": 679435,
+        "calls": 10000
+       },
+       "mavlink_wait": {
+        "ns": 4569331,
+        "calls": 10000
+       },
+       "mavlink_send": {
+        "ns": 43384419,
+        "calls": 10000
+       },
+       "sensors": {
+        "ns": 17748518,
+        "calls": 10000
+       },
+       "sim_state": {
+        "ns": 1380706,
+        "calls": 10000
+       },
+       "step": {
+        "ns": 80432167,
+        "calls": 10000
+       }
+      },
+      "tx_messages": 20001,
+      "actuator_messages": 25,
+      "rotor_reference": [
+       600.0,
+       600.0,
+       600.0,
+       600.0
+      ]
+     }
+    },
+    {
+     "python": {
+      "mean_us": 590.4368400999999,
+      "p50_us": 575.8145,
+      "p95_us": 676.0272499999998,
+      "p99_us": 875.1839100000001,
+      "max_us": 1496.667,
+      "n": 10000
+     },
+     "rust": {
+      "mean_us": 9.486552299999998,
+      "p50_us": 9.4245,
+      "p95_us": 11.11705,
+      "p99_us": 12.65407,
+      "max_us": 29.934,
+      "n": 10000
+     },
+     "rust_extra": {
+      "stats": {
+       "state": {
+        "ns": 562349,
+        "calls": 10000
+       },
+       "dynamics": {
+        "ns": 691796,
+        "calls": 10000
+       },
+       "mavlink_wait": {
+        "ns": 4861047,
+        "calls": 10000
+       },
+       "mavlink_send": {
+        "ns": 42764310,
+        "calls": 10000
+       },
+       "sensors": {
+        "ns": 17550169,
+        "calls": 10000
+       },
+       "sim_state": {
+        "ns": 1356660,
+        "calls": 10000
+       },
+       "step": {
+        "ns": 80134544,
+        "calls": 10000
+       }
+      },
+      "tx_messages": 20001,
+      "actuator_messages": 25,
+      "rotor_reference": [
+       600.0,
+       600.0,
+       600.0,
+       600.0
+      ]
+     }
+    }
+   ],
+   "median_of_rounds": {
+    "python": {
+     "mean_us": 604.0881,
+     "p50_us": 591.8589999999999,
+     "p95_us": 682.1791999999999,
+     "p99_us": 875.1839100000001,
+     "max_us": 1496.667
+    },
+    "rust": {
+     "mean_us": 9.5229801,
+     "p50_us": 9.4245,
+     "p95_us": 11.18005,
+     "p99_us": 12.99502,
+     "max_us": 45.255
+    }
+   }
+  }
+ },
+ "python_phases_offline_us": {
+  "update_state": 62.238726,
+  "update": 30.091309799999998,
+  "update_sensors": 333.0772851,
+  "update_sim_state": 113.2207122
+ },
+ "fake_isaac_us": {
+  "mean_us": 5.0929887,
+  "p50_us": 5.026,
+  "p95_us": 5.449049999999999,
+  "p99_us": 7.012110000000002,
+  "max_us": 26.064,
+  "n": 10000
+ },
+ "rust_phases_offline_us": {
+  "state": 0.041329,
+  "dynamics": 0.0372954,
+  "mavlink_wait": 0.0,
+  "mavlink_send": 0.0,
+  "sensors": 0.9880127,
+  "sim_state": 0.0803455,
+  "step": 1.7218939
+ },
+ "rust_phases_mavlink_us": {
+  "state": 0.056234900000000004,
+  "dynamics": 0.0691796,
+  "mavlink_wait": 0.4861047,
+  "mavlink_send": 4.276431,
+  "sensors": 1.7550169,
+  "sim_state": 0.135666,
+  "step": 8.013454399999999
+ }
+}

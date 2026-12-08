@@ -18,7 +18,8 @@ import omni.usd
 from isaacsim.core.utils.prims import define_prim, get_prim_at_path
 from omni.usd import get_stage_next_free_path
 from isaacsim.core.api.robots.robot import Robot
-from omni.isaac.dynamic_control import _dynamic_control
+# Isaac 6.2 移植：Isaac 6.2 沒有 dynamic_control，改用 isaacsim.core.experimental 的 tensor API
+from isaacsim.core.experimental.prims import RigidPrim
 
 # Extension APIs
 from pegasus.simulator.logic.state import State
@@ -94,7 +95,7 @@ class Vehicle(Robot):
             articulation_controller=None,
         )
 
-        self._vehicle_dc_interface = None
+        self._rigid_prims = {}
 
         # Add this object for the world to track, so that if we clear the world, this object is deleted from memory and
         # as a consequence, from the VehicleManager as well
@@ -106,13 +107,6 @@ class Vehicle(Robot):
 
         # Variable that will hold the current state of the vehicle
         self._state = State()
-
-        # Add a callback to the physics engine to update the current state of the system
-        self._world.add_physics_callback(self._stage_prefix + "/state", self.update_state)
-
-        # Add the update method to the physics callback if the world was received
-        # so that we can apply forces and torques to the vehicle. Note, this method should        # be implemented in classes that inherit the vehicle object
-        self._world.add_physics_callback(self._stage_prefix + "/update", self.update)
 
         # Set the flag that signals if the simulation is running or not
         self._sim_running = False
@@ -127,10 +121,6 @@ class Vehicle(Robot):
         
         for sensor in self._sensors:
             sensor.initialize(self, PegasusInterface().latitude, PegasusInterface().longitude, PegasusInterface().altitude)
-
-        # Add callbacks to the physics engine to update each sensor at every timestep
-        # and let the sensor decide depending on its internal update rate whether to generate new data
-        self._world.add_physics_callback(self._stage_prefix + "/Sensors", self.update_sensors)
 
         # --------------------------------------------------------------------
         # -------------------- Add the graphical sensors to the vehicle ------
@@ -161,8 +151,16 @@ class Vehicle(Robot):
         for backend in self._backends:
             backend.initialize(self)
 
-        # Add a callbacks for the
-        self._world.add_physics_callback(self._stage_prefix + "/mav_state", self.update_sim_state)
+        # Isaac 6.2 移植：原版註冊 /state、/update、/Sensors、/mav_state 四個物理回呼。Isaac 6.2 的 add_physics_callback
+        # 都以 order=0 訂閱，結果每步把最後註冊的 update_sim_state 呼叫四次，其餘三個不被呼叫（2026-12-07 計數實測）。
+        # 改成單一回呼，依原版註冊順序呼叫
+        self._world.add_physics_callback(self._stage_prefix + "/physics_step", self._physics_step)
+
+    def _physics_step(self, dt: float):
+        self.update_state(dt)
+        self.update(dt)
+        self.update_sensors(dt)
+        self.update_sim_state(dt)
 
 
     def __del__(self):
@@ -230,8 +228,8 @@ class Vehicle(Robot):
         if self._world.is_stopped() and self._sim_running == True:
             self._sim_running = False
 
-            # Reset the DC interface
-            self._vehicle_dc_interface = None
+            # 物理停止後 tensor 視圖失效，下次開始時重建
+            self._rigid_prims = {}
 
             # Stop the sensors
             for sensor in self._sensors:
@@ -258,11 +256,9 @@ class Vehicle(Robot):
             body_part (str): . Defaults to "/body".
         """
 
-        # Get the handle of the rigidbody that we will apply the force to
-        rb = self.get_dc_interface().get_rigid_body(self._stage_prefix + body_part)
-
-        # Apply the force to the rigidbody. The force should be expressed in the rigidbody frame
-        self.get_dc_interface().apply_body_force(rb, carb._carb.Float3(force), carb._carb.Float3(pos), False)
+        # 力以剛體自身座標表示；pos 全為 0 時施於剛體原點
+        positions = None if not any(pos) else [pos]
+        self.rigid_prim(body_part).apply_forces_and_torques_at_pos(forces=[force], positions=positions, local_frame=True)
 
     def apply_torque(self, torque, body_part="/body"):
         """
@@ -273,11 +269,7 @@ class Vehicle(Robot):
             body_part (str): . Defaults to "/body".
         """
 
-        # Get the handle of the rigidbody that we will apply a torque to
-        rb = self.get_dc_interface().get_rigid_body(self._stage_prefix + body_part)
-
-        # Apply the torque to the rigidbody. The torque should be expressed in the rigidbody frame
-        self.get_dc_interface().apply_body_torque(rb, carb._carb.Float3(torque), False)
+        self.rigid_prim(body_part).apply_forces_and_torques_at_pos(torques=[torque], local_frame=True)
 
     def update_state(self, dt: float):
         """
@@ -288,30 +280,23 @@ class Vehicle(Robot):
             dt (float): The time elapsed between the previous and current function calls (s).
         """
 
-        # Get the body frame interface of the vehicle (this will be the frame used to get the position, orientation, etc.)
-        body = self.get_dc_interface().get_rigid_body(self._stage_prefix + "/body")
-
-        # Get the current position and orientation in the inertial frame
-        pose = self.get_dc_interface().get_rigid_body_pose(body)
-
-        # Get the attitude according to the convention [w, x, y, z]
-        prim = self._world.stage.GetPrimAtPath(self._stage_prefix + "/body")
-        rotation_quat = get_world_transform_xform(prim).GetQuaternion()
-        rotation_quat_real = rotation_quat.GetReal()
-        rotation_quat_img = rotation_quat.GetImaginary()
-
-        # Get the angular velocity of the vehicle expressed in the body frame of reference
-        ang_vel = self.get_dc_interface().get_rigid_body_angular_velocity(body)
-
-        # The linear velocity [x_dot, y_dot, z_dot] of the vehicle's body frame expressed in the inertial frame of reference
-        linear_vel = self.get_dc_interface().get_rigid_body_linear_velocity(body)
+        # 機身的世界位姿與速度（世界座標）一次由 tensor API 取回；四元數為 (w, x, y, z)
+        body = self.rigid_prim("/body")
+        positions, orientations = body.get_world_poses()
+        linear_vels, angular_vels = body.get_velocities()
+        pose_p = positions.numpy()[0]
+        q_wxyz = orientations.numpy()[0]
+        ang_vel = angular_vels.numpy()[0]
+        linear_vel = linear_vels.numpy()[0]
+        rotation_quat_real = q_wxyz[0]
+        rotation_quat_img = q_wxyz[1:4]
 
         # Get the linear acceleration of the body relative to the inertial frame, expressed in the inertial frame
         # Note: we must do this approximation, since the Isaac sim does not output the acceleration of the rigid body directly
         linear_acceleration = (np.array(linear_vel) - self._state.linear_velocity) / dt
 
         # Update the state variable X = [x,y,z]
-        self._state.position = np.array(pose.p)
+        self._state.position = np.array(pose_p)
 
         # Get the quaternion according in the [qx,qy,qz,qw] standard
         self._state.attitude = np.array(
@@ -405,9 +390,12 @@ class Vehicle(Robot):
         for backend in self._backends:
             backend.update_state(self._state)
 
-    def get_dc_interface(self):
-
-        if self._vehicle_dc_interface is None:
-            self._vehicle_dc_interface = _dynamic_control.acquire_dynamic_control_interface()
-
-        return self._vehicle_dc_interface
+    def rigid_prim(self, body_part: str = "/body"):
+        """回傳 body_part 的 RigidPrim，物理開始後第一次呼叫時建立並快取，取代 dynamic_control 的 rigid body handle。"""
+        rp = self._rigid_prims.get(body_part)
+        if rp is not None and not rp.is_physics_tensor_entity_valid():
+            rp = None  # 物理重新初始化後舊視圖失效，重建
+        if rp is None:
+            rp = RigidPrim(self._stage_prefix + body_part)
+            self._rigid_prims[body_part] = rp
+        return rp

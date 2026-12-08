@@ -1,0 +1,7 @@
+# 對拍與效能測試用的 Python 套件，版本與 Isaac 6.2 容器內一致（numpy、scipy、pymavlink）。
+# 以 --no-deps 安裝，遞移依賴也逐一釘死。
+numpy==2.3.1
+scipy==1.17.0
+pymavlink==2.4.50
+fastcrc==0.5.0
+lxml==6.2.1

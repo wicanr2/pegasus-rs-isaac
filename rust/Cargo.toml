@@ -1,0 +1,13 @@
+# mavlite 的 workspace 設定：mavlite 的版本、edition、授權由此繼承。
+# pegasus-rs 自成 workspace，以 path 依賴使用 mavlite，不併入這裡。
+# pegasus-kit 沒有 Cargo 專案，Rust 核心沿用 pegasus-rs 建置。
+[workspace]
+resolver = "2"
+members = ["mavlite"]
+exclude = ["pegasus-rs"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "BSD-3-Clause"

@@ -1,0 +1,11 @@
+# ct1-l2-build：pegasus-kit（pegasus-rs 第 2 級：C++ 薄殼加 Rust 核心）的鎖版建置環境。
+# 建置：docker build -t ct1-l2-build:gcc12-r1 - < docker/Dockerfile.build（工作目錄 rust/pegasus-kit，不需要建置脈絡）
+# 基底與 pegasus-rs 第 1 級相同：rust:1.99.1-slim-bookworm 以 digest 固定（Debian 12，glibc 2.36，低於 Isaac 6.2 容器的 2.39）。
+# 加裝的套件以版本號釘死：g++ 12.2.0 與 libstdc++ 標頭（基底已有 gcc-12 與 binutils 2.40），7zip 用來解開 packman 的 .7z。
+FROM rust:1.99.1-slim-bookworm@sha256:24707e70a4f1e23d9a7b25202ec43126d28a52294b96aad5c670df1fd1f1d400
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends \
+      g++-12=12.2.0-14+deb12u1 libstdc++-12-dev=12.2.0-14+deb12u1 7zip=22.01+really26.02+dfsg-0+deb12u1 \
+ && rm -rf /var/lib/apt/lists/* \
+ && g++-12 --version | head -n 1 && rustc --version && ldd --version | head -n 1 && command -v 7zz

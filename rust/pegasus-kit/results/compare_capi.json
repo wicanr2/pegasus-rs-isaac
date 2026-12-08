@@ -1,0 +1,91 @@
+{
+  "test": "C ABI 與 PyO3 的 step 輸出逐位元對照",
+  "date": "2026-12-07 13:30:40",
+  "python": "3.12.16",
+  "numpy": "2.3.1",
+  "pegasus_rs_so": "pegasus_rs.cpython-312-x86_64-linux-gnu.so",
+  "kit_so": "libpegasus_kit.so",
+  "cases": [
+    {
+      "name": "noise_off",
+      "noise": false,
+      "seed": 0,
+      "origin": "預設",
+      "steps": 10000,
+      "mismatched_steps": {
+        "forces": 0,
+        "torques": 0,
+        "rotor_anim": 0,
+        "sensor": 0,
+        "status": 0
+      },
+      "first_mismatch": null,
+      "max_abs_diff_outputs": 0.0,
+      "zero_quaternion": {
+        "pyo3": "Found zero norm quaternions in `quat`.",
+        "capi_rc": 1
+      },
+      "rust_step_phase_us_mean": {
+        "capi": 0.815,
+        "pyo3_incl_conversion": 1.383
+      },
+      "pass": true
+    },
+    {
+      "name": "noise_on_seed42",
+      "noise": true,
+      "seed": 42,
+      "origin": "預設",
+      "steps": 10000,
+      "mismatched_steps": {
+        "forces": 0,
+        "torques": 0,
+        "rotor_anim": 0,
+        "sensor": 0,
+        "status": 0
+      },
+      "first_mismatch": null,
+      "max_abs_diff_outputs": 0.0,
+      "zero_quaternion": {
+        "pyo3": "Found zero norm quaternions in `quat`.",
+        "capi_rc": 1
+      },
+      "rust_step_phase_us_mean": {
+        "capi": 1.425,
+        "pyo3_incl_conversion": 2.068
+      },
+      "pass": true
+    },
+    {
+      "name": "noise_on_seed7_origin_taipei",
+      "noise": true,
+      "seed": 7,
+      "origin": {
+        "latitude": 25.033,
+        "longitude": 121.5654,
+        "altitude": 10.0
+      },
+      "steps": 10000,
+      "mismatched_steps": {
+        "forces": 0,
+        "torques": 0,
+        "rotor_anim": 0,
+        "sensor": 0,
+        "status": 0
+      },
+      "first_mismatch": null,
+      "max_abs_diff_outputs": 0.0,
+      "zero_quaternion": {
+        "pyo3": "Found zero norm quaternions in `quat`.",
+        "capi_rc": 1
+      },
+      "rust_step_phase_us_mean": {
+        "capi": 1.357,
+        "pyo3_incl_conversion": 1.979
+      },
+      "pass": true
+    }
+  ],
+  "pass": true,
+  "seconds": 2.0
+}

@@ -1,0 +1,1390 @@
+{
+ "pass": true,
+ "results": [
+  {
+   "case": "noise_off_f64",
+   "steps": 10000,
+   "noise": false,
+   "seed": 0,
+   "rates": {},
+   "input_dtype": "float64",
+   "max_rel_err": 6.482612402800825e-12,
+   "worst_field": "sensor_msg.xgyro",
+   "field_max_rel_err": {
+    "barometer.absolute_pressure": {
+     "err": 0.0,
+     "step": 0
+    },
+    "barometer.pressure_altitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "barometer.temperature": {
+     "err": 0.0,
+     "step": 0
+    },
+    "forces[0]": {
+     "err": 1.236454517747546e-15,
+     "step": 4631
+    },
+    "forces[1]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "forces[2]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "forces[3]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "forces[4]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.altitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.altitude_gt": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.cog": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.eph": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.epv": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.fix_type": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.latitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.latitude_gt": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.longitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.longitude_gt": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.sattelites_visible": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.speed": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.velocity_down": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.velocity_east": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.velocity_north": {
+     "err": 0.0,
+     "step": 0
+    },
+    "imu.accelerometer_bias": {
+     "err": 0.0,
+     "step": 0
+    },
+    "imu.angular_velocity": {
+     "err": 3.9676021713999704e-16,
+     "step": 1031
+    },
+    "imu.gyroscope_bias": {
+     "err": 0.0,
+     "step": 0
+    },
+    "imu.linear_acceleration": {
+     "err": 3.3860966917703304e-16,
+     "step": 5457
+    },
+    "imu.orientation": {
+     "err": 0.0,
+     "step": 0
+    },
+    "magnetometer.magnetic_field": {
+     "err": 2.0824639993316883e-16,
+     "step": 2356
+    },
+    "rotor_anim": {
+     "err": 0.0,
+     "step": 0
+    },
+    "sensor_msg.abs_pressure": {
+     "err": 0.0,
+     "step": 0
+    },
+    "sensor_msg.pressure_alt": {
+     "err": 0.0,
+     "step": 0
+    },
+    "sensor_msg.temperature": {
+     "err": 0.0,
+     "step": 0
+    },
+    "sensor_msg.xacc": {
+     "err": 2.356010632349256e-14,
+     "step": 2108
+    },
+    "sensor_msg.xgyro": {
+     "err": 6.482612402800825e-12,
+     "step": 4302
+    },
+    "sensor_msg.xmag": {
+     "err": 3.3692577621168716e-13,
+     "step": 7793
+    },
+    "sensor_msg.yacc": {
+     "err": 2.689073472717691e-13,
+     "step": 4372
+    },
+    "sensor_msg.ygyro": {
+     "err": 5.00965843567988e-13,
+     "step": 2488
+    },
+    "sensor_msg.ymag": {
+     "err": 2.685481099384286e-13,
+     "step": 5868
+    },
+    "sensor_msg.zacc": {
+     "err": 1.3902962034114756e-13,
+     "step": 6992
+    },
+    "sensor_msg.zgyro": {
+     "err": 8.076764831208677e-14,
+     "step": 230
+    },
+    "sensor_msg.zmag": {
+     "err": 2.158295813874776e-14,
+     "step": 4242
+    },
+    "sim_state.sim_angular_vel": {
+     "err": 3.9676021713999704e-16,
+     "step": 1031
+    },
+    "sim_state.sim_attitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "state.angular_velocity": {
+     "err": 3.9676021713999704e-16,
+     "step": 1031
+    },
+    "state.attitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "state.linear_acceleration": {
+     "err": 0.0,
+     "step": 0
+    },
+    "state.linear_body_velocity": {
+     "err": 4.103496925048479e-16,
+     "step": 3056
+    },
+    "state.linear_velocity": {
+     "err": 0.0,
+     "step": 0
+    },
+    "state.position": {
+     "err": 0.0,
+     "step": 0
+    },
+    "thrust.force": {
+     "err": 0.0,
+     "step": 0
+    },
+    "thrust.input_reference": {
+     "err": 0.0,
+     "step": 0
+    },
+    "thrust.rolling_moment": {
+     "err": 0.0,
+     "step": 0
+    },
+    "thrust.velocity": {
+     "err": 0.0,
+     "step": 0
+    },
+    "torques[0]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "torques[1]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "torques[2]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "torques[3]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "torques[4]": {
+     "err": 0.0,
+     "step": 0
+    }
+   },
+   "int_mismatch": {
+    "sensor_msg.altitude": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.cog": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.eph": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.epv": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.fix_type": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.latitude_deg": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.longitude_deg": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.satellites_visible": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.velocity": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.velocity_down": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.velocity_east": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.velocity_north": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_acceleration": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_alt": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_ind_airspeed": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_lat": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_lon": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_true_airspeed": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_velocity_inertial": {
+     "bad": 0,
+     "of": 10000
+    }
+   },
+   "int_examples": {},
+   "seconds": 10.1
+  },
+  {
+   "case": "noise_on_seed42_f64",
+   "steps": 10000,
+   "noise": true,
+   "seed": 42,
+   "rates": {},
+   "input_dtype": "float64",
+   "max_rel_err": 8.616014325440373e-13,
+   "worst_field": "sensor_msg.xgyro",
+   "field_max_rel_err": {
+    "barometer.absolute_pressure": {
+     "err": 0.0,
+     "step": 0
+    },
+    "barometer.pressure_altitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "barometer.temperature": {
+     "err": 0.0,
+     "step": 0
+    },
+    "forces[0]": {
+     "err": 1.236454517747546e-15,
+     "step": 4631
+    },
+    "forces[1]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "forces[2]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "forces[3]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "forces[4]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.altitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.altitude_gt": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.cog": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.eph": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.epv": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.fix_type": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.latitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.latitude_gt": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.longitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.longitude_gt": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.sattelites_visible": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.speed": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.velocity_down": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.velocity_east": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.velocity_north": {
+     "err": 0.0,
+     "step": 0
+    },
+    "imu.accelerometer_bias": {
+     "err": 0.0,
+     "step": 0
+    },
+    "imu.angular_velocity": {
+     "err": 3.966527909580188e-16,
+     "step": 1031
+    },
+    "imu.gyroscope_bias": {
+     "err": 0.0,
+     "step": 0
+    },
+    "imu.linear_acceleration": {
+     "err": 3.3921193144825454e-16,
+     "step": 5457
+    },
+    "imu.orientation": {
+     "err": 0.0,
+     "step": 0
+    },
+    "magnetometer.magnetic_field": {
+     "err": 3.700402675975356e-16,
+     "step": 2678
+    },
+    "rotor_anim": {
+     "err": 0.0,
+     "step": 0
+    },
+    "sensor_msg.abs_pressure": {
+     "err": 0.0,
+     "step": 0
+    },
+    "sensor_msg.pressure_alt": {
+     "err": 0.0,
+     "step": 0
+    },
+    "sensor_msg.temperature": {
+     "err": 0.0,
+     "step": 0
+    },
+    "sensor_msg.xacc": {
+     "err": 6.244074826896441e-13,
+     "step": 9643
+    },
+    "sensor_msg.xgyro": {
+     "err": 8.616014325440373e-13,
+     "step": 4672
+    },
+    "sensor_msg.xmag": {
+     "err": 1.249551625130384e-13,
+     "step": 5569
+    },
+    "sensor_msg.yacc": {
+     "err": 1.5836017469161387e-13,
+     "step": 5237
+    },
+    "sensor_msg.ygyro": {
+     "err": 2.834591026238388e-13,
+     "step": 6413
+    },
+    "sensor_msg.ymag": {
+     "err": 8.504431254748659e-14,
+     "step": 6958
+    },
+    "sensor_msg.zacc": {
+     "err": 2.17291181300405e-13,
+     "step": 9283
+    },
+    "sensor_msg.zgyro": {
+     "err": 1.0524886033578846e-13,
+     "step": 9521
+    },
+    "sensor_msg.zmag": {
+     "err": 3.8834940106732954e-14,
+     "step": 4355
+    },
+    "sim_state.sim_angular_vel": {
+     "err": 3.9676021713999704e-16,
+     "step": 1031
+    },
+    "sim_state.sim_attitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "state.angular_velocity": {
+     "err": 3.9676021713999704e-16,
+     "step": 1031
+    },
+    "state.attitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "state.linear_acceleration": {
+     "err": 0.0,
+     "step": 0
+    },
+    "state.linear_body_velocity": {
+     "err": 4.103496925048479e-16,
+     "step": 3056
+    },
+    "state.linear_velocity": {
+     "err": 0.0,
+     "step": 0
+    },
+    "state.position": {
+     "err": 0.0,
+     "step": 0
+    },
+    "thrust.force": {
+     "err": 0.0,
+     "step": 0
+    },
+    "thrust.input_reference": {
+     "err": 0.0,
+     "step": 0
+    },
+    "thrust.rolling_moment": {
+     "err": 0.0,
+     "step": 0
+    },
+    "thrust.velocity": {
+     "err": 0.0,
+     "step": 0
+    },
+    "torques[0]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "torques[1]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "torques[2]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "torques[3]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "torques[4]": {
+     "err": 0.0,
+     "step": 0
+    }
+   },
+   "int_mismatch": {
+    "sensor_msg.altitude": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.cog": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.eph": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.epv": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.fix_type": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.latitude_deg": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.longitude_deg": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.satellites_visible": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.velocity": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.velocity_down": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.velocity_east": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.velocity_north": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_acceleration": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_alt": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_ind_airspeed": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_lat": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_lon": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_true_airspeed": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_velocity_inertial": {
+     "bad": 0,
+     "of": 10000
+    }
+   },
+   "int_examples": {},
+   "seconds": 10.0
+  },
+  {
+   "case": "noise_on_rates_f64",
+   "steps": 10000,
+   "noise": true,
+   "seed": 7,
+   "rates": {
+    "imu": 100.0,
+    "gps": 10.0,
+    "barometer": 50.0,
+    "magnetometer": 75.0
+   },
+   "input_dtype": "float64",
+   "max_rel_err": 2.9207018787262734e-13,
+   "worst_field": "sensor_msg.zacc",
+   "field_max_rel_err": {
+    "barometer.absolute_pressure": {
+     "err": 0.0,
+     "step": 0
+    },
+    "barometer.pressure_altitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "barometer.temperature": {
+     "err": 0.0,
+     "step": 0
+    },
+    "forces[0]": {
+     "err": 1.236454517747546e-15,
+     "step": 4631
+    },
+    "forces[1]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "forces[2]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "forces[3]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "forces[4]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.altitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.altitude_gt": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.cog": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.eph": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.epv": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.fix_type": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.latitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.latitude_gt": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.longitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.longitude_gt": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.sattelites_visible": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.speed": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.velocity_down": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.velocity_east": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.velocity_north": {
+     "err": 0.0,
+     "step": 0
+    },
+    "imu.accelerometer_bias": {
+     "err": 0.0,
+     "step": 0
+    },
+    "imu.angular_velocity": {
+     "err": 3.7283855798274863e-16,
+     "step": 5649
+    },
+    "imu.gyroscope_bias": {
+     "err": 0.0,
+     "step": 0
+    },
+    "imu.linear_acceleration": {
+     "err": 2.9619684387174e-16,
+     "step": 3012
+    },
+    "imu.orientation": {
+     "err": 0.0,
+     "step": 0
+    },
+    "magnetometer.magnetic_field": {
+     "err": 3.2003818375135877e-16,
+     "step": 620
+    },
+    "rotor_anim": {
+     "err": 0.0,
+     "step": 0
+    },
+    "sensor_msg.abs_pressure": {
+     "err": 0.0,
+     "step": 0
+    },
+    "sensor_msg.pressure_alt": {
+     "err": 0.0,
+     "step": 0
+    },
+    "sensor_msg.temperature": {
+     "err": 0.0,
+     "step": 0
+    },
+    "sensor_msg.xacc": {
+     "err": 5.318854871765314e-14,
+     "step": 9054
+    },
+    "sensor_msg.xgyro": {
+     "err": 2.925312123671022e-14,
+     "step": 267
+    },
+    "sensor_msg.xmag": {
+     "err": 2.0417209116802924e-14,
+     "step": 7760
+    },
+    "sensor_msg.yacc": {
+     "err": 4.6513230571809684e-14,
+     "step": 3570
+    },
+    "sensor_msg.ygyro": {
+     "err": 2.600473022505826e-14,
+     "step": 6429
+    },
+    "sensor_msg.ymag": {
+     "err": 8.564510756590388e-15,
+     "step": 6692
+    },
+    "sensor_msg.zacc": {
+     "err": 2.9207018787262734e-13,
+     "step": 6993
+    },
+    "sensor_msg.zgyro": {
+     "err": 9.014921765115843e-14,
+     "step": 5541
+    },
+    "sensor_msg.zmag": {
+     "err": 5.092043610777338e-14,
+     "step": 6328
+    },
+    "sim_state.sim_angular_vel": {
+     "err": 3.9676021713999704e-16,
+     "step": 1031
+    },
+    "sim_state.sim_attitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "state.angular_velocity": {
+     "err": 3.9676021713999704e-16,
+     "step": 1031
+    },
+    "state.attitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "state.linear_acceleration": {
+     "err": 0.0,
+     "step": 0
+    },
+    "state.linear_body_velocity": {
+     "err": 4.103496925048479e-16,
+     "step": 3056
+    },
+    "state.linear_velocity": {
+     "err": 0.0,
+     "step": 0
+    },
+    "state.position": {
+     "err": 0.0,
+     "step": 0
+    },
+    "thrust.force": {
+     "err": 0.0,
+     "step": 0
+    },
+    "thrust.input_reference": {
+     "err": 0.0,
+     "step": 0
+    },
+    "thrust.rolling_moment": {
+     "err": 0.0,
+     "step": 0
+    },
+    "thrust.velocity": {
+     "err": 0.0,
+     "step": 0
+    },
+    "torques[0]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "torques[1]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "torques[2]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "torques[3]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "torques[4]": {
+     "err": 0.0,
+     "step": 0
+    }
+   },
+   "int_mismatch": {
+    "sensor_msg.altitude": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.cog": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.eph": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.epv": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.fix_type": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.latitude_deg": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.longitude_deg": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.satellites_visible": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.velocity": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.velocity_down": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.velocity_east": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.velocity_north": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_acceleration": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_alt": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_ind_airspeed": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_lat": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_lon": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_true_airspeed": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_velocity_inertial": {
+     "bad": 0,
+     "of": 10000
+    }
+   },
+   "int_examples": {},
+   "seconds": 7.2
+  },
+  {
+   "case": "noise_off_f32_informative",
+   "steps": 10000,
+   "noise": false,
+   "seed": 0,
+   "rates": {},
+   "input_dtype": "float32",
+   "max_rel_err": 0.00038153554412127377,
+   "worst_field": "sensor_msg.ymag",
+   "field_max_rel_err": {
+    "barometer.absolute_pressure": {
+     "err": 6.410026650377894e-07,
+     "step": 1057
+    },
+    "barometer.pressure_altitude": {
+     "err": 1.2231603668083203e-05,
+     "step": 5443
+    },
+    "barometer.temperature": {
+     "err": 1.0969448129252327e-06,
+     "step": 7483
+    },
+    "forces[0]": {
+     "err": 2.2185781581321002e-15,
+     "step": 5450
+    },
+    "forces[1]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "forces[2]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "forces[3]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "forces[4]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.altitude": {
+     "err": 5.957537058859275e-08,
+     "step": 7259
+    },
+    "gps.altitude_gt": {
+     "err": 5.957537058859275e-08,
+     "step": 7259
+    },
+    "gps.cog": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.eph": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.epv": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.fix_type": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.latitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.latitude_gt": {
+     "err": 3.541719561994259e-08,
+     "step": 7410
+    },
+    "gps.longitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.longitude_gt": {
+     "err": 4.696485012875495e-10,
+     "step": 8806
+    },
+    "gps.sattelites_visible": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.speed": {
+     "err": 1.0251197296453495e-07,
+     "step": 1085
+    },
+    "gps.velocity_down": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.velocity_east": {
+     "err": 0.0,
+     "step": 0
+    },
+    "gps.velocity_north": {
+     "err": 0.0,
+     "step": 0
+    },
+    "imu.accelerometer_bias": {
+     "err": 0.0,
+     "step": 0
+    },
+    "imu.angular_velocity": {
+     "err": 3.6793840277575467e-16,
+     "step": 9920
+    },
+    "imu.gyroscope_bias": {
+     "err": 0.0,
+     "step": 0
+    },
+    "imu.linear_acceleration": {
+     "err": 9.032514536916428e-07,
+     "step": 5040
+    },
+    "imu.orientation": {
+     "err": 0.0,
+     "step": 0
+    },
+    "magnetometer.magnetic_field": {
+     "err": 4.375097607937321e-08,
+     "step": 8139
+    },
+    "rotor_anim": {
+     "err": 0.0,
+     "step": 0
+    },
+    "sensor_msg.abs_pressure": {
+     "err": 6.410026650377894e-07,
+     "step": 1057
+    },
+    "sensor_msg.pressure_alt": {
+     "err": 1.2231603668083203e-05,
+     "step": 5443
+    },
+    "sensor_msg.temperature": {
+     "err": 1.0969448129252327e-06,
+     "step": 7483
+    },
+    "sensor_msg.xacc": {
+     "err": 5.414618778310487e-05,
+     "step": 2446
+    },
+    "sensor_msg.xgyro": {
+     "err": 2.8028780726584346e-12,
+     "step": 4302
+    },
+    "sensor_msg.xmag": {
+     "err": 0.0003459361950072133,
+     "step": 7793
+    },
+    "sensor_msg.yacc": {
+     "err": 0.0001033497073672552,
+     "step": 3684
+    },
+    "sensor_msg.ygyro": {
+     "err": 2.2271995314316115e-13,
+     "step": 2488
+    },
+    "sensor_msg.ymag": {
+     "err": 0.00038153554412127377,
+     "step": 5868
+    },
+    "sensor_msg.zacc": {
+     "err": 0.00014171488528568783,
+     "step": 6992
+    },
+    "sensor_msg.zgyro": {
+     "err": 2.2968855883733294e-13,
+     "step": 230
+    },
+    "sensor_msg.zmag": {
+     "err": 8.337690372261218e-06,
+     "step": 6319
+    },
+    "sim_state.sim_angular_vel": {
+     "err": 3.6793840277575467e-16,
+     "step": 9920
+    },
+    "sim_state.sim_attitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "state.angular_velocity": {
+     "err": 3.6793840277575467e-16,
+     "step": 9920
+    },
+    "state.attitude": {
+     "err": 0.0,
+     "step": 0
+    },
+    "state.linear_acceleration": {
+     "err": 1.6165681126145787e-07,
+     "step": 1363
+    },
+    "state.linear_body_velocity": {
+     "err": 4.1609827493501873e-16,
+     "step": 964
+    },
+    "state.linear_velocity": {
+     "err": 0.0,
+     "step": 0
+    },
+    "state.position": {
+     "err": 0.0,
+     "step": 0
+    },
+    "thrust.force": {
+     "err": 0.0,
+     "step": 0
+    },
+    "thrust.input_reference": {
+     "err": 0.0,
+     "step": 0
+    },
+    "thrust.rolling_moment": {
+     "err": 0.0,
+     "step": 0
+    },
+    "thrust.velocity": {
+     "err": 0.0,
+     "step": 0
+    },
+    "torques[0]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "torques[1]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "torques[2]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "torques[3]": {
+     "err": 0.0,
+     "step": 0
+    },
+    "torques[4]": {
+     "err": 0.0,
+     "step": 0
+    }
+   },
+   "int_mismatch": {
+    "sensor_msg.altitude": {
+     "bad": 22,
+     "of": 10000
+    },
+    "sensor_msg.cog": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.eph": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.epv": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.fix_type": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.latitude_deg": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.longitude_deg": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.satellites_visible": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.velocity": {
+     "bad": 1,
+     "of": 10000
+    },
+    "sensor_msg.velocity_down": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.velocity_east": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sensor_msg.velocity_north": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_acceleration": {
+     "bad": 16,
+     "of": 10000
+    },
+    "sim_state.sim_alt": {
+     "bad": 39,
+     "of": 10000
+    },
+    "sim_state.sim_ind_airspeed": {
+     "bad": 1,
+     "of": 10000
+    },
+    "sim_state.sim_lat": {
+     "bad": 558,
+     "of": 10000
+    },
+    "sim_state.sim_lon": {
+     "bad": 1,
+     "of": 10000
+    },
+    "sim_state.sim_true_airspeed": {
+     "bad": 0,
+     "of": 10000
+    },
+    "sim_state.sim_velocity_inertial": {
+     "bad": 0,
+     "of": 10000
+    }
+   },
+   "int_examples": {
+    "sim_state.sim_acceleration": {
+     "step": 300,
+     "rust": [
+      1940,
+      -13659,
+      15368
+     ],
+     "python": [
+      1940,
+      -13658,
+      15368
+     ]
+    },
+    "sensor_msg.altitude": {
+     "step": 314,
+     "rust": [
+      101249
+     ],
+     "python": [
+      101250
+     ]
+    },
+    "sim_state.sim_alt": {
+     "step": 314,
+     "rust": [
+      101249
+     ],
+     "python": [
+      101250
+     ]
+    },
+    "sensor_msg.velocity": {
+     "step": 398,
+     "rust": [
+      1495
+     ],
+     "python": [
+      1496
+     ]
+    },
+    "sim_state.sim_lat": {
+     "step": 5000,
+     "rust": [
+      6757153
+     ],
+     "python": [
+      6757152
+     ]
+    },
+    "sim_state.sim_lon": {
+     "step": 5005,
+     "rust": [
+      -1589548
+     ],
+     "python": [
+      -1589547
+     ]
+    },
+    "sim_state.sim_ind_airspeed": {
+     "step": 6003,
+     "rust": [
+      -631274
+     ],
+     "python": [
+      -631273
+     ]
+    }
+   },
+   "seconds": 10.4
+  }
+ ]
+}

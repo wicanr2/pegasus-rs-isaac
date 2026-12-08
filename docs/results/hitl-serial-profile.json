@@ -1,0 +1,121 @@
+{
+  "item": "hitl-serial-profile",
+  "board_firmware_sha256": "de71b5c1…（Rust 飛控韌體 fw-nucleo.elf，韌體原始碼不在本 repo）",
+  "link": "/dev/ttyACM0（ST-LINK V2.1 VCP）921600 baud，不 lockstep",
+  "runs": {
+    "py": {
+      "receipt": "hitl-py-prof-20261207-212802",
+      "realtime_factor": 0.8223,
+      "frame_ms_mean": 19.399,
+      "frame_ms_p95": 24.599,
+      "per_sim_second_ms": {
+        "read_state": 138.476,
+        "mavlink_wait": 28.994,
+        "mavlink_send": 389.781,
+        "sensors": 143.452,
+        "backend_state": 48.282,
+        "dynamics": 127.188,
+        "backend_other": 3.227,
+        "python_total": 879.402,
+        "python_compute": 850.408
+      },
+      "rs_core_per_sim_second_ms": null,
+      "rtt": {
+        "matched": 16607,
+        "unmatched": 0,
+        "ms_mean": 4.879,
+        "ms_p50": 3.718,
+        "ms_p95": 8.365,
+        "ms_p99": 10.861,
+        "ms_max": 95.511,
+        "step_delay_histogram": {
+          "0": 16438,
+          "1": 169
+        }
+      },
+      "rs_status": null,
+      "truth_enu": {
+        "max_alt_m": 2.077,
+        "east_span_m": 5.178,
+        "north_span_m": 5.165,
+        "corner_min_dist_m": {
+          "north": 0.06,
+          "north_east": 0.058,
+          "east": 0.066
+        },
+        "near_home_at_alt_sim_seconds": 14.86
+      },
+      "route_checks": {
+        "corners_within_0_5m": true,
+        "hover_10s": true,
+        "alt_ok": true,
+        "square_ok": true,
+        "landed": true
+      }
+    },
+    "rs": {
+      "receipt": "hitl-rs-prof-20261207-212952",
+      "realtime_factor": 1.8914,
+      "frame_ms_mean": 8.435,
+      "frame_ms_p95": 11.046,
+      "per_sim_second_ms": {
+        "read_state": 95.157,
+        "apply": 111.619,
+        "mavlink_wait": 0.855,
+        "rs_compute": 4.171,
+        "python_total": 211.802,
+        "python_compute": 210.947
+      },
+      "rs_core_per_sim_second_ms": {
+        "state": 0.025,
+        "dynamics": 0.033,
+        "mavlink_wait": 0.855,
+        "mavlink_send": 2.375,
+        "sensors": 0.688,
+        "sim_state": 0.05,
+        "step": 4.542
+      },
+      "rtt": null,
+      "rs_status": {
+        "steps": 16845,
+        "actuator_messages": 16841,
+        "heartbeats_sent": 36,
+        "lockstep_timeouts": 0,
+        "connected": true,
+        "rx_messages": 18262,
+        "tx_messages": 33724,
+        "crc_errors": 0,
+        "io_errors": 0,
+        "tx_dropped": 0
+      },
+      "truth_enu": {
+        "max_alt_m": 2.079,
+        "east_span_m": 5.177,
+        "north_span_m": 5.167,
+        "corner_min_dist_m": {
+          "north": 0.054,
+          "north_east": 0.056,
+          "east": 0.06
+        },
+        "near_home_at_alt_sim_seconds": 14.83
+      },
+      "route_checks": {
+        "corners_within_0_5m": true,
+        "hover_10s": true,
+        "alt_ok": true,
+        "square_ok": true,
+        "landed": true
+      }
+    }
+  },
+  "mavlink_send_ms_per_sim_second": {
+    "py": 389.781,
+    "rs": 2.375
+  },
+  "cause": "pymavlink 以 serial.Serial(device, 1200, timeout=0) 開埠，沒設 write_timeout；pyserial 3.5 的 PosixSerial.write 在無限 write_timeout 時，每次 os.write 之後都 select 等 fd 再次可寫。Python 版每個物理步分別送 HIL_SENSOR、HIL_GPS，每次都在這裡等。pegasus-rs 把同一步的框合成一次寫出、不等可寫，送出每模擬秒 2.4 ms。",
+  "notes": [
+    "Linux tty 在緩衝內未送出的字元少於 256 時才回報可寫（n_tty_poll 的 WAKEUP_CHARS），所以這個 select 實際上會等資料流到 ST-LINK；這是依核心原始碼的推論，沒有另外量。",
+    "先前的 HITL 錄影收據 drone-hitl-20261207-204323 即時率 0.34，另含追蹤相機取像與 JPEG 編碼。"
+  ],
+  "result": "PASS"
+}

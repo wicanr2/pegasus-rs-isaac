@@ -1,0 +1,136 @@
+{
+ "pass": true,
+ "parts": {
+  "A_bytes_vs_python": {
+   "steps": 600,
+   "frames_python": 1199,
+   "frames_rust": 1199,
+   "heartbeats_python": 1,
+   "heartbeats_rust": 1,
+   "heartbeat_fields_equal": true,
+   "non_heartbeat_count_equal": true,
+   "type_or_step_mismatch": 0,
+   "payload_mismatch": 0,
+   "decoded_field_mismatch": 0,
+   "raw_bytes_equal": 1198,
+   "raw_compared": 1198,
+   "seq_contiguous": true,
+   "first_seq": [
+    0,
+    0
+   ],
+   "src": [
+    255,
+    0
+   ],
+   "max_rel_err_forces_torques_anim": 3.0987559831727703e-16,
+   "rotor_reference_mismatch_steps": 0,
+   "steps_with_sensor_frames": 599,
+   "rust_actuator_messages": 598,
+   "rust_lockstep_timeouts": 0,
+   "first_payload_diff": null,
+   "pass": true,
+   "seconds": 0.45
+  },
+  "B_lockstep_gil": {
+   "steps": 500,
+   "reply_delay_ms": 2.0,
+   "lockstep_timeouts": 0,
+   "actuator_messages": 501,
+   "one_actuator_per_step": true,
+   "reference_checked": 500,
+   "reference_mismatch": 0,
+   "thrust_mismatch": 0,
+   "step_ms_mean": 2.1960580870509148,
+   "step_ms_min": 2.1268362179398537,
+   "mavlink_wait_ms_total": 1090.934148,
+   "mavlink_wait_calls": 500,
+   "ticker_rate_hz_during_steps": 1798.0124293003532,
+   "crc_errors": 0,
+   "pass": true,
+   "seconds": 1.12
+  },
+  "C_no_lockstep_drain": {
+   "steps": 200,
+   "rust_reference_mismatch": 0,
+   "python_reference_mismatch": 0,
+   "steps_not_draining_3": 0,
+   "pass": true,
+   "seconds": 0.14
+  },
+  "D_first_heartbeat": {
+   "frames_before_heartbeat": [
+    0,
+    0
+   ],
+   "heartbeat_received": [
+    true,
+    true
+   ],
+   "reference_after_heartbeat": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "frames_in_heartbeat_step": [
+    0,
+    0
+   ],
+   "frames_next_step": [
+    [
+     "HEARTBEAT",
+     "HIL_SENSOR",
+     "HIL_GPS"
+    ],
+    [
+     "HEARTBEAT",
+     "HIL_SENSOR",
+     "HIL_GPS"
+    ]
+   ],
+   "pass": true,
+   "seconds": 0.08
+  },
+  "E_serial_pty": {
+   "device": "pty",
+   "received_types": [
+    "HEARTBEAT",
+    "HIL_GPS",
+    "HIL_SENSOR"
+   ],
+   "hil_sensor_count": 5,
+   "rotor_reference": [
+    700.0000238418579,
+    799.999988079071,
+    900.000011920929,
+    999.9999761581421
+   ],
+   "expected": [
+    700.0000238418579,
+    799.999988079071,
+    900.000011920929,
+    999.9999761581421
+   ],
+   "lockstep_timeouts": 0,
+   "pass": true,
+   "seconds": 0.06
+  },
+  "F_timeout_interrupt": {
+   "timeout_s": 0.20011919364333153,
+   "lockstep_timeouts": 1,
+   "keyboard_interrupt": true,
+   "interrupt_after_s": 0.3002609759569168,
+   "pass": true,
+   "seconds": 0.54
+  }
+ }
+}

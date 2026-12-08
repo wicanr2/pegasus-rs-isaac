@@ -1,0 +1,564 @@
+[
+ {
+  "id": 0,
+  "name": "HEARTBEAT",
+  "crc_extra": 50,
+  "min_len": 9,
+  "max_len": 9,
+  "wire": [
+   {
+    "name": "custom_mode",
+    "type": "uint32_t",
+    "array": 0,
+    "ext": false,
+    "offset": 0
+   },
+   {
+    "name": "type",
+    "type": "uint8_t",
+    "array": 0,
+    "ext": false,
+    "offset": 4
+   },
+   {
+    "name": "autopilot",
+    "type": "uint8_t",
+    "array": 0,
+    "ext": false,
+    "offset": 5
+   },
+   {
+    "name": "base_mode",
+    "type": "uint8_t",
+    "array": 0,
+    "ext": false,
+    "offset": 6
+   },
+   {
+    "name": "system_status",
+    "type": "uint8_t",
+    "array": 0,
+    "ext": false,
+    "offset": 7
+   },
+   {
+    "name": "mavlink_version",
+    "type": "uint8_t",
+    "array": 0,
+    "ext": false,
+    "offset": 8
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "name": "ATTITUDE",
+  "crc_extra": 39,
+  "min_len": 28,
+  "max_len": 28,
+  "wire": [
+   {
+    "name": "time_boot_ms",
+    "type": "uint32_t",
+    "array": 0,
+    "ext": false,
+    "offset": 0
+   },
+   {
+    "name": "roll",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 4
+   },
+   {
+    "name": "pitch",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 8
+   },
+   {
+    "name": "yaw",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 12
+   },
+   {
+    "name": "rollspeed",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 16
+   },
+   {
+    "name": "pitchspeed",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 20
+   },
+   {
+    "name": "yawspeed",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 24
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "name": "LOCAL_POSITION_NED",
+  "crc_extra": 185,
+  "min_len": 28,
+  "max_len": 28,
+  "wire": [
+   {
+    "name": "time_boot_ms",
+    "type": "uint32_t",
+    "array": 0,
+    "ext": false,
+    "offset": 0
+   },
+   {
+    "name": "x",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 4
+   },
+   {
+    "name": "y",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 8
+   },
+   {
+    "name": "z",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 12
+   },
+   {
+    "name": "vx",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 16
+   },
+   {
+    "name": "vy",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 20
+   },
+   {
+    "name": "vz",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 24
+   }
+  ]
+ },
+ {
+  "id": 76,
+  "name": "COMMAND_LONG",
+  "crc_extra": 152,
+  "min_len": 33,
+  "max_len": 33,
+  "wire": [
+   {
+    "name": "param1",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 0
+   },
+   {
+    "name": "param2",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 4
+   },
+   {
+    "name": "param3",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 8
+   },
+   {
+    "name": "param4",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 12
+   },
+   {
+    "name": "param5",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 16
+   },
+   {
+    "name": "param6",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 20
+   },
+   {
+    "name": "param7",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 24
+   },
+   {
+    "name": "command",
+    "type": "uint16_t",
+    "array": 0,
+    "ext": false,
+    "offset": 28
+   },
+   {
+    "name": "target_system",
+    "type": "uint8_t",
+    "array": 0,
+    "ext": false,
+    "offset": 30
+   },
+   {
+    "name": "target_component",
+    "type": "uint8_t",
+    "array": 0,
+    "ext": false,
+    "offset": 31
+   },
+   {
+    "name": "confirmation",
+    "type": "uint8_t",
+    "array": 0,
+    "ext": false,
+    "offset": 32
+   }
+  ]
+ },
+ {
+  "id": 93,
+  "name": "HIL_ACTUATOR_CONTROLS",
+  "crc_extra": 47,
+  "min_len": 81,
+  "max_len": 81,
+  "wire": [
+   {
+    "name": "time_usec",
+    "type": "uint64_t",
+    "array": 0,
+    "ext": false,
+    "offset": 0
+   },
+   {
+    "name": "flags",
+    "type": "uint64_t",
+    "array": 0,
+    "ext": false,
+    "offset": 8
+   },
+   {
+    "name": "controls",
+    "type": "float",
+    "array": 16,
+    "ext": false,
+    "offset": 16
+   },
+   {
+    "name": "mode",
+    "type": "uint8_t",
+    "array": 0,
+    "ext": false,
+    "offset": 80
+   }
+  ]
+ },
+ {
+  "id": 107,
+  "name": "HIL_SENSOR",
+  "crc_extra": 108,
+  "min_len": 64,
+  "max_len": 65,
+  "wire": [
+   {
+    "name": "time_usec",
+    "type": "uint64_t",
+    "array": 0,
+    "ext": false,
+    "offset": 0
+   },
+   {
+    "name": "xacc",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 8
+   },
+   {
+    "name": "yacc",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 12
+   },
+   {
+    "name": "zacc",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 16
+   },
+   {
+    "name": "xgyro",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 20
+   },
+   {
+    "name": "ygyro",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 24
+   },
+   {
+    "name": "zgyro",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 28
+   },
+   {
+    "name": "xmag",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 32
+   },
+   {
+    "name": "ymag",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 36
+   },
+   {
+    "name": "zmag",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 40
+   },
+   {
+    "name": "abs_pressure",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 44
+   },
+   {
+    "name": "diff_pressure",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 48
+   },
+   {
+    "name": "pressure_alt",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 52
+   },
+   {
+    "name": "temperature",
+    "type": "float",
+    "array": 0,
+    "ext": false,
+    "offset": 56
+   },
+   {
+    "name": "fields_updated",
+    "type": "uint32_t",
+    "array": 0,
+    "ext": false,
+    "offset": 60
+   },
+   {
+    "name": "id",
+    "type": "uint8_t",
+    "array": 0,
+    "ext": true,
+    "offset": 64
+   }
+  ]
+ },
+ {
+  "id": 113,
+  "name": "HIL_GPS",
+  "crc_extra": 124,
+  "min_len": 36,
+  "max_len": 39,
+  "wire": [
+   {
+    "name": "time_usec",
+    "type": "uint64_t",
+    "array": 0,
+    "ext": false,
+    "offset": 0
+   },
+   {
+    "name": "lat",
+    "type": "int32_t",
+    "array": 0,
+    "ext": false,
+    "offset": 8
+   },
+   {
+    "name": "lon",
+    "type": "int32_t",
+    "array": 0,
+    "ext": false,
+    "offset": 12
+   },
+   {
+    "name": "alt",
+    "type": "int32_t",
+    "array": 0,
+    "ext": false,
+    "offset": 16
+   },
+   {
+    "name": "eph",
+    "type": "uint16_t",
+    "array": 0,
+    "ext": false,
+    "offset": 20
+   },
+   {
+    "name": "epv",
+    "type": "uint16_t",
+    "array": 0,
+    "ext": false,
+    "offset": 22
+   },
+   {
+    "name": "vel",
+    "type": "uint16_t",
+    "array": 0,
+    "ext": false,
+    "offset": 24
+   },
+   {
+    "name": "vn",
+    "type": "int16_t",
+    "array": 0,
+    "ext": false,
+    "offset": 26
+   },
+   {
+    "name": "ve",
+    "type": "int16_t",
+    "array": 0,
+    "ext": false,
+    "offset": 28
+   },
+   {
+    "name": "vd",
+    "type": "int16_t",
+    "array": 0,
+    "ext": false,
+    "offset": 30
+   },
+   {
+    "name": "cog",
+    "type": "uint16_t",
+    "array": 0,
+    "ext": false,
+    "offset": 32
+   },
+   {
+    "name": "fix_type",
+    "type": "uint8_t",
+    "array": 0,
+    "ext": false,
+    "offset": 34
+   },
+   {
+    "name": "satellites_visible",
+    "type": "uint8_t",
+    "array": 0,
+    "ext": false,
+    "offset": 35
+   },
+   {
+    "name": "id",
+    "type": "uint8_t",
+    "array": 0,
+    "ext": true,
+    "offset": 36
+   },
+   {
+    "name": "yaw",
+    "type": "uint16_t",
+    "array": 0,
+    "ext": true,
+    "offset": 37
+   }
+  ]
+ },
+ {
+  "id": 253,
+  "name": "STATUSTEXT",
+  "crc_extra": 83,
+  "min_len": 51,
+  "max_len": 54,
+  "wire": [
+   {
+    "name": "severity",
+    "type": "uint8_t",
+    "array": 0,
+    "ext": false,
+    "offset": 0
+   },
+   {
+    "name": "text",
+    "type": "char",
+    "array": 50,
+    "ext": false,
+    "offset": 1
+   },
+   {
+    "name": "id",
+    "type": "uint16_t",
+    "array": 0,
+    "ext": true,
+    "offset": 51
+   },
+   {
+    "name": "chunk_seq",
+    "type": "uint8_t",
+    "array": 0,
+    "ext": true,
+    "offset": 53
+   }
+  ]
+ }
+]

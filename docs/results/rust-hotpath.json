@@ -1,0 +1,177 @@
+{
+  "item": "rust-hotpath",
+  "level": 1,
+  "module": {
+    "crate": "rust/pegasus-rs",
+    "so": "pegasus_rs.cpython-312-x86_64-linux-gnu.so",
+    "so_sha256": "bc24fbec42b1b7cbf2557bddf9c355b1a341b62478dcd44ff69168916c42ba76",
+    "build_image": "rust:1.99.1-slim-bookworm",
+    "pyo3": "0.30.1",
+    "numpy_crate": "0.30.0"
+  },
+  "replaced": [
+    "IMU、GPS、氣壓計、磁力計（含雜訊與偏差）",
+    "QuadraticThrustCurve 推力與滾轉力矩、LinearDrag 阻力、旋翼動畫角速度",
+    "PX4MavlinkBackend：HEARTBEAT、HIL_SENSOR、HIL_GPS 編碼與送出，HIL_ACTUATOR_CONTROLS 收訊與 lockstep 等待"
+  ],
+  "kept_in_python": [
+    "物理回呼本身",
+    "Isaac 讀取：RigidPrim.get_world_poses、get_velocities",
+    "Isaac 寫入：apply_forces_and_torques_at_pos、Articulation.set_dof_velocities"
+  ],
+  "offline_checks": {
+    "step_compare": {
+      "pass": true,
+      "steps_per_case": 10000,
+      "max_rel_err": {
+        "noise_off_f64": 6.482612402800825e-12,
+        "noise_on_seed42_f64": 8.616014325440373e-13,
+        "noise_on_rates_f64": 2.9207018787262734e-13,
+        "noise_off_f32_informative": 0.00038153554412127377
+      }
+    },
+    "mavlink": {
+      "pass": true,
+      "cases": [
+        "parts"
+      ]
+    },
+    "bench_note": "本機 Intel Core Ultra 7 165U，每步：原版 522.77 µs、Rust 2.36 µs（不連線）；原版 604.09 µs、Rust 9.52 µs（tcpin）。細節見 rust/pegasus-rs/results/bench.json"
+  },
+  "isaac_P2": {
+    "before_py": {
+      "runs": [
+        "prof-P2-20261207-205903",
+        "profpy2-P2-20261207-211430"
+      ],
+      "realtime_factor": 1.1698,
+      "frame_ms": {
+        "mean": 14.188,
+        "p95": 19.943
+      },
+      "per_frame_ms": {
+        "frame": 14.187,
+        "python": 8.359,
+        "wait_px4": 0.38,
+        "render_added": 1.919
+      },
+      "python_share": 0.5892,
+      "python_parts_per_frame_ms": {
+        "read_state": 2.407,
+        "sensors": 2.416,
+        "backend_state": 0.815,
+        "dynamics": 2.184,
+        "mavlink_send": 0.335,
+        "backend_other": 0.034
+      }
+    },
+    "after_rs": {
+      "runs": [
+        "profrs-P2-20261207-210925",
+        "profrs2-P2-20261207-211542",
+        "l2ref-rs-P2-20261207-213854",
+        "l2ref-rs-P2-20261207-213958"
+      ],
+      "realtime_factor": 1.8842,
+      "frame_ms": {
+        "mean": 8.807,
+        "p95": 12.064
+      },
+      "per_frame_ms": {
+        "frame": 8.807,
+        "python": 3.527,
+        "wait_px4": 0.017,
+        "render_added": 1.955
+      },
+      "python_share": 0.4005,
+      "python_parts_per_frame_ms": {
+        "read_state": 1.541,
+        "rs_compute": 0.089,
+        "apply": 1.837
+      },
+      "rs_core_per_frame_ms": {
+        "state": 0.0005,
+        "dynamics": 0.0007,
+        "mavlink_wait": 0.0168,
+        "mavlink_send": 0.0554,
+        "sensors": 0.0131,
+        "sim_state": 0.0011,
+        "step": 0.0975
+      }
+    },
+    "realtime_speedup": 1.611,
+    "frame_ms_reduction": 5.38,
+    "callback_compute_speedup": 2.37,
+    "speedup_bound_if_python_removed": 2.435
+  },
+  "flights": {
+    "prof-P2-20261207-205903": {
+      "impl": "py",
+      "mission": "PASS",
+      "max_alt_m": 2.066,
+      "square_m": [
+        5.243,
+        5.225
+      ],
+      "corner_min_dist_m": {
+        "north": 0.138,
+        "north_east": 0.1,
+        "east": 0.118
+      },
+      "hover_s": 10.94
+    },
+    "profpy2-P2-20261207-211430": {
+      "impl": "py",
+      "mission": "PASS",
+      "max_alt_m": 2.105,
+      "square_m": [
+        5.233,
+        5.18
+      ],
+      "corner_min_dist_m": {
+        "north": 0.162,
+        "north_east": 0.121,
+        "east": 0.115
+      },
+      "hover_s": 11.04
+    },
+    "profrs-P2-20261207-210925": {
+      "impl": "rs",
+      "mission": "PASS",
+      "max_alt_m": 2.088,
+      "square_m": [
+        5.224,
+        5.157
+      ],
+      "corner_min_dist_m": {
+        "north": 0.163,
+        "north_east": 0.169,
+        "east": 0.116
+      },
+      "hover_s": 11.07
+    },
+    "profrs2-P2-20261207-211542": {
+      "impl": "rs",
+      "mission": "PASS",
+      "max_alt_m": 2.099,
+      "square_m": [
+        5.237,
+        5.188
+      ],
+      "corner_min_dist_m": {
+        "north": 0.154,
+        "north_east": 0.157,
+        "east": 0.115
+      },
+      "hover_s": 11.1
+    }
+  },
+  "notes": [
+    "P2：Town01（自轉 USD）、渲染 60 Hz、物理 250 Hz、PX4 v1.18.0 SITL lockstep，起飛點 ENU (168, −62)。py 與 rs 各兩輪，取平均。",
+    "rs 模式的 python 是物理回呼內扣掉等待 PX4 的時間：Isaac 讀取、Core.step（含 PyO3 轉換）、Isaac 寫入。",
+    "改寫後回呼裡剩下的時間幾乎都在 isaacsim.core.experimental.prims 的讀寫與 warp 陣列轉換（py-spy：apply 31%、get_world_poses 30%、warp array.__getitem__ 29%，見 profile-pegasus.json），第 2 級（rust-kit-plugin.json）把這段移出 Python。",
+    "speedup_bound_if_python_removed 是 1 ÷ (1 − p)，假設各部分串接。渲染管線與物理、Python 重疊執行，1280 × 720 時每幀不會低於渲染管線的約 8.4 ms，實際上限約 14.19 ÷ 8.38 = 1.69 倍（profile-pegasus.json 的 render_pipeline_ms）。",
+    "rs 的 P2 共 4 輪（含第 2 級驗收時的對照 l2ref-rs-P2 兩輪）。profrs2-P2 期間主機上有其他純 CPU 工作（約 400% CPU），GPU 上沒有其他行程。"
+  ],
+  "result": "PASS"
+}

@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" font-family="Noto Sans CJK TC, Noto Sans TC, sans-serif" font-size="13" fill="#222">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="800" fill="#fff"/>
+
+  <!-- Isaac 容器 -->
+  <rect x="20" y="20" width="1160" height="610" rx="10" fill="#fcfcfc" stroke="#333" stroke-width="1.5"/>
+  <text x="40" y="48" font-size="17" font-weight="bold">Isaac Sim 6.2 容器</text>
+  <text x="210" y="48" font-size="13" fill="#555">Town01 USD、Iris 四旋翼、1280 × 720 RTX 相機；物理 250 Hz、渲染 60 Hz</text>
+
+  <!-- 每幀的兩條路徑 -->
+  <rect x="40" y="66" width="1120" height="38" rx="5" fill="#eef1f6" stroke="#8794a8"/>
+  <text x="56" y="90"><tspan font-weight="bold">渲染管線</tspan>　GPU 執行加渲染端的 CPU 工作；P2 在 1280 × 720 時約 8.4 ms</text>
+  <rect x="40" y="112" width="1120" height="38" rx="5" fill="#f1f1f1" stroke="#888"/>
+  <text x="56" y="136"><tspan font-weight="bold">CPU 主執行緒</tspan>　PhysX 與 Kit 更新迴圈，每個渲染幀推進約 4 個物理步，每步呼叫一次 Pegasus 的物理步回呼（下方三種實作）</text>
+  <text x="40" y="172" font-size="12.5" fill="#555">兩條路徑重疊執行，每幀時間近似兩者取較長者。</text>
+
+  <!-- 欄標題 -->
+  <rect x="40" y="186" width="360" height="40" rx="5" fill="#fff" stroke="#555"/>
+  <text x="220" y="211" text-anchor="middle" font-weight="bold" font-size="14">py：移植後的 Pegasus（Python）</text>
+  <rect x="420" y="186" width="360" height="40" rx="5" fill="#fff" stroke="#555"/>
+  <text x="600" y="211" text-anchor="middle" font-weight="bold" font-size="14">rs：第 1 級，PyO3 模組</text>
+  <rect x="800" y="186" width="360" height="40" rx="5" fill="#fff" stroke="#555"/>
+  <text x="980" y="211" text-anchor="middle" font-weight="bold" font-size="14">kit：第 2 級，Kit 原生外掛</text>
+
+  <!-- py 欄 -->
+  <g>
+    <rect x="40" y="238" width="360" height="44" rx="5" fill="#fff3c4" stroke="#b8901a"/>
+    <text x="54" y="256">物理步回呼（Python）</text>
+    <text x="54" y="274" font-size="12" fill="#555">Vehicle._physics_step</text>
+    <line x1="220" y1="282" x2="220" y2="293" stroke="#444" stroke-width="1.3" marker-end="url(#a)"/>
+    <rect x="40" y="294" width="360" height="44" rx="5" fill="#fff3c4" stroke="#b8901a"/>
+    <text x="54" y="312">讀機身狀態（Python）</text>
+    <text x="54" y="330" font-size="12" fill="#555">RigidPrim.get_world_poses、get_velocities</text>
+    <line x1="220" y1="338" x2="220" y2="349" stroke="#444" stroke-width="1.3" marker-end="url(#a)"/>
+    <rect x="40" y="350" width="360" height="44" rx="5" fill="#fff3c4" stroke="#b8901a"/>
+    <text x="54" y="368">感測器（Python）</text>
+    <text x="54" y="386" font-size="12" fill="#555">IMU、GPS、氣壓計、磁力計，numpy</text>
+    <line x1="220" y1="394" x2="220" y2="405" stroke="#444" stroke-width="1.3" marker-end="url(#a)"/>
+    <rect x="40" y="406" width="360" height="44" rx="5" fill="#fff3c4" stroke="#b8901a"/>
+    <text x="54" y="424">推力與阻力（Python）</text>
+    <text x="54" y="442" font-size="12" fill="#555">QuadraticThrustCurve、LinearDrag</text>
+    <line x1="220" y1="450" x2="220" y2="461" stroke="#444" stroke-width="1.3" marker-end="url(#a)"/>
+    <rect x="40" y="462" width="360" height="44" rx="5" fill="#fff3c4" stroke="#b8901a"/>
+    <text x="54" y="480">MAVLink 收送與 lockstep 等待（Python）</text>
+    <text x="54" y="498" font-size="12" fill="#555">pymavlink 編碼、送出與收訊</text>
+    <line x1="220" y1="506" x2="220" y2="517" stroke="#444" stroke-width="1.3" marker-end="url(#a)"/>
+    <rect x="40" y="518" width="360" height="44" rx="5" fill="#fff3c4" stroke="#b8901a"/>
+    <text x="54" y="536">施力與旋翼動畫（Python）</text>
+    <text x="54" y="554" font-size="12" fill="#555">apply_forces_and_torques_at_pos、set_dof_velocities</text>
+    <text x="40" y="588" font-weight="bold">P2 每幀 14.19 ms，即時率 1.17</text>
+    <text x="40" y="610" font-size="12.5" fill="#555">物理步回呼內的計算每幀 8.36 ms</text>
+  </g>
+
+  <!-- rs 欄 -->
+  <g>
+    <rect x="420" y="238" width="360" height="44" rx="5" fill="#fff3c4" stroke="#b8901a"/>
+    <text x="434" y="256">物理步回呼（Python）</text>
+    <text x="434" y="274" font-size="12" fill="#555">RsMultirotor._physics_step</text>
+    <line x1="600" y1="282" x2="600" y2="293" stroke="#444" stroke-width="1.3" marker-end="url(#a)"/>
+    <rect x="420" y="294" width="360" height="44" rx="5" fill="#fff3c4" stroke="#b8901a"/>
+    <text x="434" y="312">讀機身狀態（Python）</text>
+    <text x="434" y="330" font-size="12" fill="#555">RigidPrim.get_world_poses、get_velocities</text>
+    <line x1="600" y1="338" x2="600" y2="349" stroke="#444" stroke-width="1.3" marker-end="url(#a)"/>
+    <rect x="420" y="350" width="360" height="156" rx="5" fill="#fde2cc" stroke="#c0581b"/>
+    <text x="434" y="374">pegasus_rs.Core.step（Rust，經 PyO3）</text>
+    <text x="434" y="400" font-size="12" fill="#555">感測器：IMU、GPS、氣壓計、磁力計</text>
+    <text x="434" y="420" font-size="12" fill="#555">推力與阻力</text>
+    <text x="434" y="440" font-size="12" fill="#555">MAVLink 收送與 lockstep 等待</text>
+    <text x="434" y="472" font-size="12" fill="#555">rust/pegasus-rs</text>
+    <line x1="600" y1="506" x2="600" y2="517" stroke="#444" stroke-width="1.3" marker-end="url(#a)"/>
+    <rect x="420" y="518" width="360" height="44" rx="5" fill="#fff3c4" stroke="#b8901a"/>
+    <text x="434" y="536">施力與旋翼動畫（Python）</text>
+    <text x="434" y="554" font-size="12" fill="#555">apply_forces_and_torques_at_pos、set_dof_velocities</text>
+    <text x="420" y="588" font-weight="bold">P2 每幀 8.81 ms，即時率 1.88</text>
+    <text x="420" y="610" font-size="12.5" fill="#555">物理步回呼內的計算每幀 3.53 ms</text>
+  </g>
+
+  <!-- kit 欄 -->
+  <g>
+    <rect x="800" y="238" width="360" height="44" rx="5" fill="#dfe9f8" stroke="#3b6fb6"/>
+    <text x="814" y="256">物理步回呼（C++）</text>
+    <text x="814" y="274" font-size="12" fill="#555">IPhysicsSimulation::subscribePhysicsOnStepEvents</text>
+    <line x1="980" y1="282" x2="980" y2="293" stroke="#444" stroke-width="1.3" marker-end="url(#a)"/>
+    <rect x="800" y="294" width="360" height="44" rx="5" fill="#dfe9f8" stroke="#3b6fb6"/>
+    <text x="814" y="312">讀機身狀態（C++）</text>
+    <text x="814" y="330" font-size="12" fill="#555">IRigidBodyView::getTransforms、getVelocities</text>
+    <line x1="980" y1="338" x2="980" y2="349" stroke="#444" stroke-width="1.3" marker-end="url(#a)"/>
+    <rect x="800" y="350" width="360" height="156" rx="5" fill="#fde2cc" stroke="#c0581b"/>
+    <text x="814" y="374">pegasus_core_step（Rust，經 C ABI）</text>
+    <text x="814" y="400" font-size="12" fill="#555">與第 1 級同一份 Rust 核心</text>
+    <text x="814" y="420" font-size="12" fill="#555">感測器、推力與阻力、MAVLink 收送</text>
+    <text x="814" y="440" font-size="12" fill="#555">與 lockstep 等待</text>
+    <text x="814" y="472" font-size="12" fill="#555">rust/pegasus-rs（feature capi）＋ rust/pegasus-kit</text>
+    <line x1="980" y1="506" x2="980" y2="517" stroke="#444" stroke-width="1.3" marker-end="url(#a)"/>
+    <rect x="800" y="518" width="360" height="44" rx="5" fill="#dfe9f8" stroke="#3b6fb6"/>
+    <text x="814" y="536">施力與旋翼動畫（C++）</text>
+    <text x="814" y="554" font-size="12" fill="#555">applyForcesAndTorquesAtPosition、setDofVelocities</text>
+    <text x="800" y="588" font-weight="bold">P2 每幀 8.38 ms，即時率 1.98</text>
+    <text x="800" y="610" font-size="12.5" fill="#555">物理步回呼內的計算每幀 0.09 ms</text>
+  </g>
+
+  <!-- PX4 SITL 與任務腳本 -->
+  <line x1="490" y1="632" x2="490" y2="688" stroke="#444" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="502" y="652" font-size="12" fill="#555">TCP 4560：HIL_SENSOR、HIL_GPS 送往 PX4</text>
+  <text x="502" y="670" font-size="12" fill="#555">HIL_ACTUATOR_CONTROLS 回傳；lockstep 時每個物理步等回覆</text>
+  <rect x="300" y="690" width="380" height="80" rx="6" fill="#e9f6ec" stroke="#2f8a4a"/>
+  <text x="316" y="716" font-weight="bold">PX4 SITL 容器</text>
+  <text x="316" y="738">PX4 v1.18.0，px4_sitl_default</text>
+  <text x="316" y="758" font-size="12" fill="#555">Iris 機架 gazebo-classic_iris</text>
+  <line x1="798" y1="730" x2="682" y2="730" stroke="#444" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="704" y="722" font-size="12" fill="#555">UDP 14540</text>
+  <rect x="800" y="690" width="360" height="80" rx="6" fill="#fff" stroke="#2f8a4a"/>
+  <text x="816" y="716" font-weight="bold">任務腳本容器</text>
+  <text x="816" y="738">drone/sitl/mission_px4.py</text>
+  <text x="816" y="758" font-size="12" fill="#555">上傳航線、切任務模式、arm、等 disarm</text>
+
+  <!-- 圖例 -->
+  <rect x="40" y="694" width="16" height="16" fill="#fff3c4" stroke="#b8901a"/>
+  <text x="62" y="707">Python</text>
+  <rect x="40" y="718" width="16" height="16" fill="#fde2cc" stroke="#c0581b"/>
+  <text x="62" y="731">Rust</text>
+  <rect x="40" y="742" width="16" height="16" fill="#dfe9f8" stroke="#3b6fb6"/>
+  <text x="62" y="755">C++</text>
+  <text x="130" y="707" font-size="12" fill="#555">py、rs、kit 的數字：</text>
+  <text x="130" y="725" font-size="12" fill="#555">P2（Town01、1280 × 720、</text>
+  <text x="130" y="743" font-size="12" fill="#555">PX4 SITL lockstep）的平均</text>
+</svg>

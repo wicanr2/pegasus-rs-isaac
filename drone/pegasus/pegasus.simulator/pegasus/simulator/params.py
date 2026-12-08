@@ -31,7 +31,12 @@ ROBOTS_ASSETS = ASSET_PATH + "/Robots"
 ROBOTS = {"Iris": ROBOTS_ASSETS + "/Iris/iris.usd"} #, "Flying Cube": ROBOTS_ASSETS + "/iris_cube.usda"}
 
 # Setup the default simulation environments path
-NVIDIA_ASSETS_PATH = str(nucleus.get_assets_root_path())
+# Isaac 6.2 移植：匯入時查 NVIDIA 資產伺服器會對外連線、可能等到逾時；本專案的場景不用 NVIDIA 資產，
+# 設 PEGASUS_SKIP_NVIDIA_ASSETS=1 時跳過
+if os.environ.get("PEGASUS_SKIP_NVIDIA_ASSETS") == "1":
+    NVIDIA_ASSETS_PATH = ""
+else:
+    NVIDIA_ASSETS_PATH = str(nucleus.get_assets_root_path())
 ISAAC_SIM_ENVIRONMENTS = "/Isaac/Environments"
 NVIDIA_SIMULATION_ENVIRONMENTS = {
     "Default Environment": "Grid/default_environment.usd",

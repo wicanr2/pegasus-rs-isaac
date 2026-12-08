@@ -1,0 +1,299 @@
+# pegasus-rs-isaac
+
+Pegasus Simulator v5.1.0 移植到 Isaac Sim 6.2，並把 Pegasus 每個物理步的計算改寫成 Rust（`pegasus-rs`）。在 Town01 場景、1280 × 720 渲染、PX4 v1.18.0 SITL lockstep 的條件下，每幀從 14.19 ms 降到 8.38 ms，即時率從 1.17 升到 1.98。改寫後物理步回呼每幀只剩 0.09 ms，每幀時間近似渲染管線；解析度到 1920 × 1080 以上，三種實作的每幀時間接近，由渲染決定。
+
+![Town01 加 pegasus-rs 第 1 級，PX4 SITL 飛航線](docs/images/sitl-town01-rs-t30s.png)
+
+## 問題
+
+Isaac Sim 加 Pegasus 飛 PX4 四旋翼時，Pegasus 預設物理 250 Hz、渲染 60 Hz。每個渲染幀約含 4 個物理步，要維持即時，整幀要在 16.7 ms 內完成。一幀的時間分成四部分：
+
+| 部分 | 每幀做什麼 | 改寫成 Rust 有沒有用 |
+| --- | --- | --- |
+| 渲染 | RTX 渲染場景與相機 | 沒有，本來就在 GPU 與 C++ |
+| 物理 | PhysX 推進約 4 步，Pegasus 預設在 CPU 執行 | 沒有，本來就是 C++ |
+| Pegasus Python | 每個物理步讀機身狀態、算四個旋翼的推力與機身阻力並施力、算 IMU、GPS、氣壓計、磁力計，再用 pymavlink 編碼送出 | 有 |
+| 等待 PX4 | lockstep 下每個物理步都等 PX4 回傳 `HIL_ACTUATOR_CONTROLS` 才繼續 | 沒有，取決於 PX4 的計算與通訊延遲 |
+
+假設四部分依序執行，Python 佔每幀的比例是 p 時，Python 降到零最多快 1 ÷ (1 − p) 倍。量測結果顯示渲染與其他三部分重疊執行，實際上限比這個低，見「渲染解析度掃描」。
+
+## 架構
+
+![三種實作的每個物理步](docs/images/architecture.svg)
+
+| 實作 | `fly.py --impl` | 物理步回呼 | 讀機身狀態、施力 | 感測器、推力與阻力、MAVLink |
+| --- | --- | --- | --- | --- |
+| 移植後的 Pegasus | `py` | Python | Python，`isaacsim.core.experimental.prims` | Python（numpy、pymavlink） |
+| 第 1 級：PyO3 模組 | `rs` | Python | Python，同上 | Rust，`pegasus_rs.Core.step` |
+| 第 2 級：Kit 原生外掛 | `kit` | C++，`IPhysicsSimulation::subscribePhysicsOnStepEvents` | C++，tensor view | Rust，同一份核心經 C ABI 呼叫 |
+
+- 第 1 級（[rust/pegasus-rs](rust/pegasus-rs/README.md)）：Python 回呼每個物理步呼叫一次 `Core.step`。Isaac 的讀寫留在 Python。
+- 第 2 級（[rust/pegasus-kit](rust/pegasus-kit/README.md)）：Python 只在開始時以 ctypes 載入 `libpegasus_kit.so` 並呼叫一次 `pegasus_kit_attach`。之後整個物理步由 C++ 薄殼處理，不經過 Python。Isaac 6.2 映像沒有物理介面的 C++ 標頭，也沒有編譯器；標頭取自 packman 套件 `omni_physics` 110.4.4，版本依 IsaacSim v6.2.0 的 `deps/omni-physics.packman.xml`。
+- 移植後的 Pegasus（[drone/pegasus](drone/pegasus/UPSTREAM.md)）：Isaac 6.2 已移除 `dynamic_control` 與 `omni.isaac.*`，讀狀態與施力改用 `isaacsim.core.experimental.prims` 的批次 API，四個物理回呼併成一個。這個 repo 的第一個 commit 是上游原版，第二個 commit 含移植的修改，`git log -p -- drone/pegasus` 可看差異。
+- Isaac 端的進入點是 [drone/sitl/fly.py](drone/sitl/fly.py)：載入場景與 Iris，依 `--impl` 選實作，記錄每幀耗時，`--profile` 時記錄各段時間，`--video` 時存追蹤相機影格。
+
+## 量測條件
+
+- 測試主機：Intel Core i7-14700、RTX 2000 Ada 16 GB，NVIDIA 驅動 595.99.02。
+- 軟體：Isaac Sim 6.2.0（`nvcr.io/nvidia/isaac-sim:6.2.0` 加 pymavlink 2.4.50）、PX4 v1.18.0 SITL（commit `935addf1d6bec6e955b155494a52e7eb4b750eb3`，機架 `gazebo-classic_iris`）、Iris 四旋翼。
+- 量測用的執行腳本把 Isaac 容器限制在 6 個 CPU，`fly.py` 的 `limit_cpu_threads` 也是 6。
+- 物理 250 Hz、渲染 60 Hz（Pegasus 預設），一台 1280 × 720 RTX 相機（Kit 視埠），解析度掃描除外。
+- 航線：起飛到 2 m、懸停 10 s、飛邊長 5 m 的方形（北、東、南、西）、降落，由 [drone/sitl/mission_px4.py](drone/sitl/mission_px4.py) 經 MAVLink 上傳給 PX4。
+- 每幀指 1/60 s 模擬時間，含一次渲染與約 4 個物理步。每幀時間從第 5 模擬秒起算。
+- 主機的 `nvidia-smi` 每 0.5 s 記錄 VRAM、GPU 使用率與功耗。每輪開跑前 GPU 上沒有其他行程。
+- 每個條件跑 1 到 4 輪，表中是多輪平均；VRAM 是多輪中的最高值。
+
+| 條件 | 場景 | 渲染 | 飛控 | 回答的問題 |
+| --- | --- | --- | --- | --- |
+| P1 | 空地 | 開 | PX4 SITL，lockstep | 基準 |
+| P2 | Town01 USD | 開 | PX4 SITL，lockstep | 主要條件 |
+| P3 | Town01 USD | 關，只跑物理 | PX4 SITL，lockstep | 不渲染時的 CPU 路徑 |
+| P4 | Town01 USD | 開 | 不接飛控，旋翼固定轉速 | 去掉等待 PX4 |
+
+Town01 USD 是從 CARLA 1.0 的 Town01 自行轉出的簡化場景：OpenDRIVE 產生的路面網格（路面 33,430 個三角形、標線 66,528 個）加 6,783 個環境物件外框方塊，不含 CARLA 原本的模型與材質。
+
+## 實驗結果
+
+### 每幀拆解（P1 到 P4）
+
+單位 ms。資料來源 [docs/results/profile-pegasus.json](docs/results/profile-pegasus.json) 與 [docs/results/rust-kit-plugin.json](docs/results/rust-kit-plugin.json)。
+
+| 條件 | 實作 | 輪數 | 每幀平均 | 每幀 p95 | 即時率 | 即時率相對 py | 回呼內計算 | 等待 PX4 | VRAM 峰值 | GPU 使用率 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| P1 空地 | py | 1 | 13.31 | 19.48 | 1.25 | 1 | 7.82 | 0.36 | 1,364 MiB | 42.5% |
+| P1 空地 | rs | 1 | 9.79 | 15.36 | 1.71 | 1.374 | 3.65 | 0.04 | 1,492 MiB | 54.5% |
+| P1 空地 | kit | 1 | 8.07 | 12.30 | 2.05 | 1.647 | 0.09 | 0.02 | 1,504 MiB | 60.2% |
+| P2 Town01 | py | 2 | 14.19 | 19.94 | 1.17 | 1 | 8.36 | 0.38 | 1,487 MiB | 43.5% |
+| P2 Town01 | rs | 4 | 8.81 | 12.06 | 1.88 | 1.611 | 3.53 | 0.02 | 1,756 MiB | 58.6% |
+| P2 Town01 | kit | 3 | 8.38 | 12.20 | 1.98 | 1.691 | 0.09 | 0.02 | 1,495 MiB | 61.3% |
+| P3 Town01 不渲染 | py | 1 | 12.27 | 15.60 | 1.35 | 1 | 8.07 | 0.37 | 1,444 MiB | 1.0% |
+| P3 Town01 不渲染 | rs | 1 | 6.85 | 8.26 | 2.40 | 1.778 | 3.51 | 0.02 | 1,412 MiB | 1.5% |
+| P3 Town01 不渲染 | kit | 1 | 3.45 | 5.29 | 4.76 | 3.521 | 0.11 | 0.02 | 1,700 MiB | 0.1% |
+| P4 Town01 固定推力 | py | 2 | 12.58 | 17.66 | 1.32 | 1 | 6.98 | 0 | 1,229 MiB | 21.3% |
+| P4 Town01 固定推力 | rs | 2 | 8.90 | 11.92 | 1.87 | 1.415 | 3.49 | 0 | 1,485 MiB | 24.3% |
+| P4 Town01 固定推力 | kit | 1 | 8.33 | 11.58 | 1.99 | 1.509 | 0.04 | 0 | 1,229 MiB | 21.7% |
+
+- 即時率是模擬秒數除以牆鐘秒數。即時率相對 py 取自 JSON 的 `realtime_speedup_vs_py`。
+- 回呼內計算：py 是 Pegasus Python；rs 是 Isaac 讀寫的 Python 部分加 Rust 核心（含 PyO3 轉換）；kit 是 C++ 回呼的讀取、Rust、施力。都扣掉等待 PX4。
+- 等待 PX4 在 py 含 pymavlink 的收訊解析；rs 與 kit 只計純等待，約 0.02 ms。
+- P3 每幀扣掉回呼內計算與等待 PX4，是 PhysX 與 Kit 更新迴圈：py 3.83、rs 3.32、kit 3.32 ms。
+
+P2 的 py 每幀中，Pegasus Python 佔 8.36 ms（59%）：讀狀態 2.41、感測器 2.42、推力阻力與施力 2.18、交給 backend 0.82、MAVLink 送出 0.34 ms。第 1 級把回呼內計算降到 3.53 ms，其中 Rust 核心含 PyO3 轉換 0.09 ms，其餘是 Python 端的 Isaac 讀取與施力；py-spy 顯示這段集中在 `RigidPrim.apply_forces_and_torques_at_pos`（31%）、`get_world_poses`（30%）與 warp 陣列的 `__getitem__`（29%）。第 2 級把這段也移出 Python，每個物理步的 C++ 回呼 26.6 µs：讀取 1.1、Rust 含等待 PX4 18.9、施力 6.7 µs。
+
+### 渲染解析度掃描
+
+P2 改變 Kit 視埠解析度（`fly.py --res`），每幀平均，單位 ms：
+
+| 解析度 | py | rs | kit | kit 的 GPU 使用率 | kit 的 VRAM 峰值 |
+| --- | --- | --- | --- | --- | --- |
+| 640 × 360 | 13.70 | 8.58 | 5.16 | 43.3% | 1,259 MiB |
+| 1280 × 720 | 14.19 | 8.81 | 8.38 | 61.3% | 1,495 MiB |
+| 1920 × 1080 | 16.62 | 16.78 | 16.86 | 75.7% | 1,828 MiB |
+| 2560 × 1440 | 28.96 | 31.07 | 28.95 | 84.6% | 2,411 MiB |
+
+- 三種實作在 1920 × 1080 以上每幀接近（16.62 到 16.86 ms、28.95 到 31.07 ms），這時每幀由渲染決定，改寫 Pegasus 沒有差別。
+- kit 不渲染（P3）每幀 3.45 ms，開渲染（P2）是 8.38 ms。多出的 4.9 ms 遠大於 py 與 rs 開渲染後多出的約 1.9 ms。渲染管線與物理、Python 重疊執行，CPU 路徑短於渲染管線時，主執行緒等渲染。
+- 每幀近似兩條路徑取較長者：CPU 路徑（物理、Pegasus、等待 PX4，加主執行緒約 1.9 ms 的渲染開銷）與渲染管線。kit 的 CPU 路徑最短，它的 P2 每幀近似渲染管線：1280 × 720 是 8.38 ms，1920 × 1080 是 16.86 ms。
+- p = 59% 時 1 ÷ (1 − p) 是 2.43 倍，這是四部分依序執行的假設。因為重疊，1280 × 720 時 py 改寫的實際上限是每幀降到渲染管線為止，約 14.19 ÷ 8.38 = 1.69 倍，kit 已達到。
+- 1280 × 720 時 kit 的 GPU 使用率 61.3%。以使用率乘每幀估計，渲染管線 8.38 ms 中 GPU 忙約 5.1 ms，其餘是渲染端的 CPU 工作或等待。
+- 640 × 360 到 2560 × 1440 的 VRAM 峰值 1.2 到 2.4 GB。
+
+### 計算結果的對照
+
+| 對照 | 方法 | 結果 | 資料 |
+| --- | --- | --- | --- |
+| Rust 核心對原版 Python | 原版的 State、Multirotor、四個感測器與 backend 在容器內執行，Isaac 以假模組替代；三組各 10,000 步隨機輸入 | float64 最大相對誤差 6.483e-12、8.616e-13、2.921e-13，整數欄位全相等；推力、力矩、旋翼動畫逐位元相同 | [compare.json](rust/pegasus-rs/results/compare.json) |
+| MAVLink 位元組 | 原版 backend 與 Rust 核心各接一個假 PX4，同種子、lockstep，600 步 | HIL_SENSOR、HIL_GPS 共 1,198 框的原始位元組全部相同 | [mavlink.json](rust/pegasus-rs/results/mavlink.json) |
+| C ABI 對 PyO3 | 同一份 Rust 核心經 C ABI 與經 PyO3 各跑三組，每組 10,000 步 | forces、torques、rotor_anim、SensorMsg 與模擬真值 42 欄位、status 不同的步數都是 0，比較 64 位元樣式 | [compare_capi.json](rust/pegasus-kit/results/compare_capi.json) |
+| 單步耗時（離線） | 開發用筆電 Intel Core Ultra 7 165U，不連 PX4，10,000 步 × 3 輪 | 原版 Python 每步平均 522.77 µs，Rust 2.36 µs | [bench.json](rust/pegasus-rs/results/bench.json) |
+
+另外，以這個 repo 的原始碼在容器內重建兩個產物，sha256 與量測時使用的相同：`pegasus_rs.cpython-312-x86_64-linux-gnu.so` 是 `bc24fbec42b1b7cbf2557bddf9c355b1a341b62478dcd44ff69168916c42ba76`，`libpegasus_kit.so` 是 `334dc15b94025ff512c77ceeba70e5529528fc934a934762d180364ff4e6fe51`。
+
+### 飛行準確度
+
+PX4 SITL 每次都飛完航線並在降落後 disarm。以 Isaac 的機身真值計算，原點是起飛點。角點最小距離是軌跡到北、東北、東三個角點（高度 2 m）的最小 3D 距離。
+
+| 實作 | 條件 | 收據 | 真值最高 | 飛行範圍 東西 × 南北 | 角點最小距離 北、東北、東 |
+| --- | --- | --- | --- | --- | --- |
+| py | P2 | `prof-P2-20261207-205903` | 2.066 m | 5.243 × 5.225 m | 0.138、0.100、0.118 m |
+| py | P2 | `profpy2-P2-20261207-211430` | 2.105 m | 5.233 × 5.180 m | 0.162、0.121、0.115 m |
+| rs | P2 | `profrs-P2-20261207-210925` | 2.088 m | 5.224 × 5.157 m | 0.163、0.169、0.116 m |
+| rs | P2 | `profrs2-P2-20261207-211542` | 2.099 m | 5.237 × 5.188 m | 0.154、0.157、0.115 m |
+| rs | Town01 錄影 | `sitl-town01-rs-20261207-212636` | 2.092 m | 5.228 × 5.202 m | 0.152、0.145、0.120 m |
+| kit | P2 | `profkit-P2-20261207-213636` | 2.082 m | 5.235 × 5.180 m | 0.149、0.156、0.114 m |
+| kit | P2 | `profkit-P2-20261207-213754` | 2.097 m | 5.217 × 5.204 m | 0.146、0.141、0.103 m |
+| kit | P2 | `profkit-P2-20261207-214054` | 2.101 m | 5.261 × 5.192 m | 0.130、0.151、0.105 m |
+| kit | P1 | `profkitb-P1-20261207-214645` | 2.107 m | 5.217 × 5.218 m | 0.133、0.162、0.110 m |
+| kit | P3 | `profkitb-P3-20261207-214738` | 2.099 m | 5.218 × 5.234 m | 0.152、0.157、0.117 m |
+
+三種實作的角點最小距離都在 0.10 到 0.17 m。kit 的物理步回呼次數等於 Rust step 次數（P2 每輪 12,241 次），lockstep 逾時、讀取失敗、施力失敗都是 0。同一實作重跑，最終位置也差到 3 cm，所以只比航點與範圍，沒有逐幀比對軌跡。資料在 [rust-hotpath.json](docs/results/rust-hotpath.json)、[rust-kit-plugin.json](docs/results/rust-kit-plugin.json) 與 [sitl-town01-rs.json](docs/results/sitl-town01-rs.json)。
+
+### 序列埠 HITL 的送出成本
+
+同一套 Pegasus 也可以經序列埠接飛控板：NUCLEO-F767ZI 跑自寫的 Rust 飛控韌體，經 ST-LINK 虛擬序列埠 921600 baud 交換 HIL 訊息，不 lockstep。韌體不在這個 repo。不錄影、開剖析時：
+
+| 實作 | 即時率 | MAVLink 送出，每模擬秒 | 真值最高 | 角點最小距離 |
+| --- | --- | --- | --- | --- |
+| py | 0.82 | 389.8 ms | 2.077 m | 0.058 到 0.066 m |
+| rs | 1.89 | 2.4 ms | 2.079 m | 0.054 到 0.060 m |
+
+pymavlink 以 `serial.Serial(device, 1200, timeout=0, ...)` 開序列埠，沒設 `write_timeout`。pyserial 3.5 在這種設定下每次寫完都以 `select` 等序列埠再次可寫，Python 版每個物理步分別送 HIL_SENSOR 與 HIL_GPS，每次都在這裡等。`pegasus-rs` 把同一步的框合成一次寫出，不等可寫。資料在 [hitl-serial-profile.json](docs/results/hitl-serial-profile.json)。kit 沒有跑過序列埠 HITL。
+
+## 影片
+
+錄影時追蹤相機每 2 個渲染幀存一張 1280 × 720 影格，以 30 fps 編碼，影片時間約等於模擬時間。錄影的即時率含取像與 JPEG 編碼，不能和上面的剖析數字比較。kit 沒有錄影。
+
+| 影片 | 場景 | Pegasus 實作 | 飛控 | 收據 | 航線結果 |
+| --- | --- | --- | --- | --- | --- |
+| [sitl-town01-rs.mp4](docs/videos/sitl-town01-rs.mp4) | Town01，起飛點 ENU (168, −62) | rs（第 1 級） | PX4 v1.18.0 SITL，lockstep | `sitl-town01-rs-20261207-212636` | 真值最高 2.09 m，方形 5.23 × 5.20 m，角點最小距離 0.12 到 0.15 m |
+| [sitl-empty.mp4](docs/videos/sitl-empty.mp4) | 空地 | py | PX4 v1.18.0 SITL，lockstep | `sitl-empty-20261207-201825` | 真值最高 2.11 m，方形 5.21 × 5.20 m |
+| [rust-fc-sitl.mp4](docs/videos/rust-fc-sitl.mp4) | 空地 | py | 自寫 Rust 飛控的主機版，經 TCP 4560，lockstep，航線內建在飛控 | `rust-fc-sitl-20261207-203526` | 真值最高 2.08 m，方形 5.17 × 5.17 m，角點最小距離 0.055 到 0.062 m |
+| [drone-hitl.mp4](docs/videos/drone-hitl.mp4) | 空地 | py | NUCLEO-F767ZI 上的 Rust 飛控韌體，序列埠 HITL，航線內建在飛控 | `drone-hitl-20261207-204323` | 真值最高 2.08 m，方形 5.18 × 5.17 m，角點最小距離 0.052 到 0.056 m |
+
+後兩支的飛控是自寫的 Rust 程式，原始碼不在這個 repo；Isaac 端都是移植後的 Python 版 Pegasus。
+
+### Town01，pegasus-rs 第 1 級，PX4 SITL
+
+<p>
+<img src="docs/images/sitl-town01-rs-t12s.png" width="32%" alt="Town01，第 12 秒，懸停在路面上方">
+<img src="docs/images/sitl-town01-rs-t30s.png" width="32%" alt="Town01，第 30 秒，沿方形航線飛行">
+<img src="docs/images/sitl-town01-rs-t40s.png" width="32%" alt="Town01，第 40 秒，經過方塊建物旁">
+</p>
+
+第 12、30、40 秒。
+
+### 空地，Python 版 Pegasus，PX4 SITL
+
+<p>
+<img src="docs/images/sitl-empty-t10s.png" width="48%" alt="空地，第 10 秒，爬升中，地面有機影">
+<img src="docs/images/sitl-empty-t34s.png" width="48%" alt="空地，第 34 秒，沿方形航線飛行">
+</p>
+
+第 10、34 秒。橘色柱是航線四角外側 1 m 的標記，不參與碰撞。
+
+### 空地，Python 版 Pegasus，Rust 飛控主機版
+
+<p>
+<img src="docs/images/rust-fc-sitl-t13s.png" width="48%" alt="空地，第 13 秒，起飛">
+<img src="docs/images/rust-fc-sitl-t30s.png" width="48%" alt="空地，第 30 秒，沿方形航線飛行">
+</p>
+
+第 13、30 秒。
+
+### 空地，Python 版 Pegasus，Rust 飛控韌體 HITL
+
+<p>
+<img src="docs/images/drone-hitl-t13s.png" width="48%" alt="空地，第 13 秒，起飛">
+<img src="docs/images/drone-hitl-t30s.png" width="48%" alt="空地，第 30 秒，沿方形航線飛行">
+</p>
+
+第 13、30 秒。
+
+## 建置與執行
+
+需求：Linux、Docker、NVIDIA 驅動與 NVIDIA Container Toolkit，GPU 要符合 Isaac Sim 6.2 的需求。所有建置與測試都在容器內進行。
+
+### 映像
+
+```sh
+docker build -t ct1-isaac:6.2.0-mav drone/isaac            # Isaac 6.2 加 pymavlink、pyserial、py-spy
+docker build --build-arg JOBS=8 -t ct1-px4-sitl:v1.18.0 drone/px4
+docker build -t ct1-mav:2.4.50 drone/sitl/mav               # 任務腳本與影片編碼
+```
+
+### pegasus-rs 與 pegasus-kit
+
+```sh
+# 第 1 級：產出 rust/pegasus-rs/py/pegasus_rs.cpython-312-x86_64-linux-gnu.so
+rust/pegasus-rs/tools/build.sh --fetch      # 依 Cargo.lock 下載 crate（開網路）
+rust/pegasus-rs/tools/build.sh --test       # Rust 單元測試
+rust/pegasus-rs/tools/build.sh
+(cd rust/pegasus-rs && docker build -t ct1-pegrs-py:3.12-r1 -f docker/Dockerfile.py docker/)
+rust/pegasus-rs/tools/test.sh compare       # 與原版 Pegasus 對拍
+
+# 第 2 級：產出 rust/pegasus-kit/out/libpegasus_kit.so
+rust/pegasus-kit/tools/build.sh --image     # 建置映像（g++ 12、7zip）
+rust/pegasus-kit/tools/build.sh --fetch     # 下載 omni_physics 標頭並核對 sha256
+# vendor/kit-dev-include.tgz 要從 Isaac 6.2 映像打包，見 rust/pegasus-kit/README.md
+rust/pegasus-kit/tools/build.sh
+rust/pegasus-kit/tools/test.sh compare      # C ABI 與 PyO3 逐位元對照
+```
+
+### 飛一次 P2
+
+PX4 SITL、任務腳本、Isaac 三個容器以 host 網路互連：Pegasus 在 TCP 4560 等 PX4 連入，任務腳本在 UDP 14540 收 PX4 的訊息。下面的指令整理自量測用的執行腳本，參數相同。
+
+```sh
+REPO=$PWD
+OUT=$PWD/receipts/p2-kit
+ASSETS=/path/to/town01        # 內含 town01.usda；空地（--scene empty）不需要
+mkdir -p "$OUT" "$PWD/cache/isaac/home" "$PWD/cache/isaac/portable"
+
+# 1. PX4 SITL
+docker run --rm -d --name px4-sitl --network host --user "$(id -u):$(id -g)" \
+  --tmpfs /work:rw,exec,size=256m,mode=1777 -w /work -e HOME=/work \
+  -e PX4_SIM_MODEL=gazebo-classic_iris ct1-px4-sitl:v1.18.0 \
+  /px4/build/px4_sitl_default/bin/px4 -d /px4/build/px4_sitl_default/etc -s etc/init.d-posix/rcS -w /work
+
+# 2. 任務腳本：等 PX4 就緒、上傳航線、arm；結束時寫 $OUT/mission_done
+docker run --rm -d --name px4-mission --network host --user "$(id -u):$(id -g)" \
+  -v "$REPO/drone/sitl":/app:ro -v "$OUT":/out ct1-mav:2.4.50 \
+  python3 -I /app/mission_px4.py --out /out
+
+# 3. Isaac 加 Pegasus；看到 mission_done 後結束
+docker run --rm --init --network host --gpus all --shm-size 2g --cpus 6 --memory 20g \
+  --user "$(id -u):$(id -g)" --group-add 1234 --workdir /tmp --tmpfs /tmp:rw,exec,size=4g \
+  -e ACCEPT_EULA=Y -e PRIVACY_CONSENT=N -e HOME=/cache/home -e XDG_CACHE_HOME=/cache/xdg \
+  -e PEGASUS_SKIP_NVIDIA_ASSETS=1 -e WARP_CACHE_PATH=/cache/warp -e ISAAC_THREADS=6 -e MPLCONFIGDIR=/tmp/mpl \
+  -v "$REPO":/repo:ro -v "$OUT":/out -v "$PWD/cache/isaac":/cache -v "$ASSETS":/assets:ro \
+  --entrypoint /isaac-sim/python.sh ct1-isaac:6.2.0-mav /repo/drone/sitl/fly.py \
+  --out /out --portable-root /cache/portable --fc px4 --done-file mission_done \
+  --impl kit --scene town01 --town01-usd /assets/town01.usda --spawn 168 -62 0.07 \
+  --profile --duration 150
+
+docker stop px4-sitl
+```
+
+- `--impl py|rs|kit` 選實作；`--no-render` 是 P3；`--fc fixed` 不接飛控，是 P4；`--res W H` 改渲染解析度；`--video` 存追蹤相機影格到 `$OUT/video/`。
+- 以非 `isaac-sim` 使用者執行時，SimulationApp 預設的 portable 模式要寫映像內的 `/isaac-sim/kit` 而失敗；帶 `--portable-root` 後改寫到掛載的快取目錄。
+- `PEGASUS_SKIP_NVIDIA_ASSETS=1` 讓 Pegasus 匯入時不查 NVIDIA 資產伺服器，Isaac 容器可以不開對外網路。
+- 輸出：`fly.json`（即時率、每幀統計、剖析）、`frames.csv`（每幀牆鐘與真值位置）、`mission.json`、`traj.csv`。
+- 影格編碼：`docker run --rm --network none --user "$(id -u):$(id -g)" -v "$OUT":/out ct1-mav:2.4.50 ffmpeg -framerate 30 -i /out/video/%06d.jpg -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p /out/video.mp4`。
+- 彙整：[drone/sitl/summarize.py](drone/sitl/summarize.py) 把一次飛行整理成結果 JSON，[drone/sitl/summarize_profile.py](drone/sitl/summarize_profile.py) 彙整多輪剖析，用法見檔頭。GPU 數字來自主機上另跑的 `nvidia-smi --query-gpu=timestamp,memory.used,utilization.gpu,power.draw --format=csv,noheader,nounits -lms 500 > $OUT/gpu.csv`。
+
+## 限制
+
+- Town01 USD 是簡化場景，只有路面網格與外框方塊，三角形與材質數遠少於 CARLA 原本的模型。場景較複雜時渲染管線會更長，要在該場景重量；量法是用 `--impl kit` 跑 P2，kit 的 CPU 路徑很短，每幀就近似渲染管線。
+- Town01 USD 與轉檔工具不在這個 repo。沒有 USD 時可以跑空地（`--scene empty`，P1）。
+- 只在一台測試主機量測，每個條件 1 到 4 輪。
+- kit 沒有跑過序列埠 HITL，也沒有錄影。kit 的 lockstep 等待不會被 Ctrl-C 中斷，要等逾時或 detach。
+- 離線單步耗時是在開發用筆電量的，絕對值會隨負載與時脈變動。
+- Pegasus 只以 standalone 方式使用（`fly.py` 直接匯入），Kit 擴充的 UI 沒有移植。
+- 影片中的 Rust 飛控（主機版與飛控板韌體）不在這個 repo。
+
+## 目錄
+
+| 路徑 | 內容 |
+| --- | --- |
+| `rust/pegasus-rs/` | 第 1 級：Rust 核心與 PyO3 介面，feature `capi` 提供 C ABI |
+| `rust/pegasus-kit/` | 第 2 級：C++ 薄殼、C 標頭、ctypes 綁定 |
+| `rust/mavlite/` | MAVLink 編解碼（no_std），`pegasus-rs` 以 path 依賴使用 |
+| `drone/pegasus/` | Pegasus Simulator v5.1.0 與移植到 Isaac 6.2 的修改 |
+| `drone/sitl/` | Isaac 端進入點 `fly.py`、`kit_impl.py`、剖析 `prof.py`、任務腳本、彙整工具 |
+| `drone/isaac/`、`drone/px4/`、`drone/sitl/mav/` | 映像的 Dockerfile |
+| `docs/results/` | 量測結果 JSON |
+| `docs/videos/`、`docs/images/` | 影片、截圖、架構圖 |
+
+## 授權
+
+這個 repo 自己的程式碼採 BSD-3-Clause，見 [LICENSE](LICENSE)。`drone/pegasus/` 保留上游的 [LICENSE](drone/pegasus/LICENSE)，移植的修改同樣採 BSD-3-Clause。
+
+| 第三方 | 授權 | 在這個 repo 的形式 |
+| --- | --- | --- |
+| [Pegasus Simulator](https://github.com/PegasusSimulator/PegasusSimulator) v5.1.0（commit `644da37`） | BSD-3-Clause | `drone/pegasus/` 收錄 `extensions/pegasus.simulator/`，不含展示場景與圖示；`rust/pegasus-rs` 依它改寫 |
+| [PX4 Autopilot](https://github.com/PX4/PX4-Autopilot) v1.18.0 | BSD-3-Clause | 不含原始碼，`drone/px4/Dockerfile` 建置時下載。`rust/pegasus-rs/src/geo_tables.rs` 的地磁表（WMM2018）由 Pegasus 的 `geo_mag_utils.py` 轉出，該檔註明表格與 PX4 SITL gazebo 的實作一致 |
+| Isaac Sim 6.2 | NVIDIA 授權 | 不含任何檔案，執行時使用 `nvcr.io/nvidia/isaac-sim:6.2.0` 映像 |
+| Kit 核心標頭、`omni_physics` 110.4.4 標頭 | NVIDIA 授權 | 不含，建置第 2 級時自行取得；來源與 sha256 見 [rust/pegasus-kit/README.md](rust/pegasus-kit/README.md) |
+| [MAVLink](https://github.com/mavlink/mavlink) 訊息定義（commit `3c74ee3`） | MIT | `rust/mavlite/defs/*.xml`，`rust/mavlite/src/generated.rs` 由此產生 |
+| pymavlink 2.4.50、pyserial 3.5 | LGPL-3.0、BSD-3-Clause | 不含，映像建置時以 pip 安裝 |
+| CARLA Town01 | CARLA 地圖素材採 CC-BY | 不含；Town01 USD 由 CARLA 1.0 的 Town01 OpenDRIVE 路網與物件外框轉出 |

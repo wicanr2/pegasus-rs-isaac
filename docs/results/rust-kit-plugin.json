@@ -1,0 +1,567 @@
+{
+  "item": "rust-kit-plugin",
+  "level": 2,
+  "library": {
+    "path": "rust/pegasus-kit/out/libpegasus_kit.so",
+    "sha256": "334dc15b94025ff512c77ceeba70e5529528fc934a934762d180364ff4e6fe51",
+    "build_image": "ct1-l2-build:gcc12-r1（rust:1.99.1-slim-bookworm 加 g++-12 12.2.0-14+deb12u1）",
+    "headers": {
+      "kit": "Isaac 6.2 映像 /isaac-sim/kit/dev/include（sha256 76548b96…）",
+      "omni_physics": "packman omni_physics@110.4.4-71920476-release_omni_110.4-fb296f7d-manylinux_2_35_x86_64.7z（sha256 ff53917b…）"
+    }
+  },
+  "per_step": "IPhysicsSimulation::subscribePhysicsOnStepEvents(pre_step, order 0) 的 C++ 回呼：tensor view 讀機身狀態 → C ABI 呼叫 Rust core::Core::step → 5 個剛體 view 施力、articulation 設旋翼 DOF 速度。Python 每幀只查一次位置。",
+  "capi_vs_pyo3": {
+    "cases": [
+      "noise_off",
+      "noise_on_seed42",
+      "noise_on_seed7_origin_taipei"
+    ],
+    "steps_per_case": 10000,
+    "mismatched_steps": {
+      "noise_off": {
+        "forces": 0,
+        "torques": 0,
+        "rotor_anim": 0,
+        "sensor": 0,
+        "status": 0
+      },
+      "noise_on_seed42": {
+        "forces": 0,
+        "torques": 0,
+        "rotor_anim": 0,
+        "sensor": 0,
+        "status": 0
+      },
+      "noise_on_seed7_origin_taipei": {
+        "forces": 0,
+        "torques": 0,
+        "rotor_anim": 0,
+        "sensor": 0,
+        "status": 0
+      }
+    }
+  },
+  "kit_callback_per_physics_step_us": {
+    "read_state": 1.05,
+    "rs_step": 18.86,
+    "apply": 6.68,
+    "callback": 26.62
+  },
+  "flights": {
+    "profkit-P2-20261207-213636": {
+      "mission": "PASS",
+      "max_alt_m": 2.082,
+      "square_m": [
+        5.235,
+        5.18
+      ],
+      "corner_min_dist_m": {
+        "north": 0.149,
+        "north_east": 0.156,
+        "east": 0.114
+      },
+      "hover_s": 11.07,
+      "kit_status": {
+        "kit_callbacks": 12241,
+        "kit_steps": 12241,
+        "kit_sim_time": 48.964002325665206,
+        "kit_last_rc": 0
+      },
+      "kit_counters": {
+        "skipped_invalid": 0,
+        "read_failures": 0,
+        "apply_failures": 0,
+        "step_errors": 0
+      },
+      "lockstep_timeouts": 0
+    },
+    "profkit-P2-20261207-213754": {
+      "mission": "PASS",
+      "max_alt_m": 2.097,
+      "square_m": [
+        5.217,
+        5.204
+      ],
+      "corner_min_dist_m": {
+        "north": 0.146,
+        "north_east": 0.141,
+        "east": 0.103
+      },
+      "hover_s": 10.99,
+      "kit_status": {
+        "kit_callbacks": 12241,
+        "kit_steps": 12241,
+        "kit_sim_time": 48.964002325665206,
+        "kit_last_rc": 0
+      },
+      "kit_counters": {
+        "skipped_invalid": 0,
+        "read_failures": 0,
+        "apply_failures": 0,
+        "step_errors": 0
+      },
+      "lockstep_timeouts": 0
+    },
+    "profkit-P2-20261207-214054": {
+      "mission": "PASS",
+      "max_alt_m": 2.101,
+      "square_m": [
+        5.261,
+        5.192
+      ],
+      "corner_min_dist_m": {
+        "north": 0.13,
+        "north_east": 0.151,
+        "east": 0.105
+      },
+      "hover_s": 11.2,
+      "kit_status": {
+        "kit_callbacks": 12241,
+        "kit_steps": 12241,
+        "kit_sim_time": 48.964002325665206,
+        "kit_last_rc": 0
+      },
+      "kit_counters": {
+        "skipped_invalid": 0,
+        "read_failures": 0,
+        "apply_failures": 0,
+        "step_errors": 0
+      },
+      "lockstep_timeouts": 0
+    },
+    "profkitb-P1-20261207-214645": {
+      "mission": "PASS",
+      "max_alt_m": 2.107,
+      "square_m": [
+        5.217,
+        5.218
+      ],
+      "corner_min_dist_m": {
+        "north": 0.133,
+        "north_east": 0.162,
+        "east": 0.11
+      },
+      "hover_s": 11.25,
+      "kit_status": {
+        "kit_callbacks": 12241,
+        "kit_steps": 12241,
+        "kit_sim_time": 48.964002325665206,
+        "kit_last_rc": 0
+      },
+      "kit_counters": {
+        "skipped_invalid": 0,
+        "read_failures": 0,
+        "apply_failures": 0,
+        "step_errors": 0
+      },
+      "lockstep_timeouts": 0
+    },
+    "profkitb-P3-20261207-214738": {
+      "mission": "PASS",
+      "max_alt_m": 2.099,
+      "square_m": [
+        5.218,
+        5.234
+      ],
+      "corner_min_dist_m": {
+        "north": 0.152,
+        "north_east": 0.157,
+        "east": 0.117
+      },
+      "hover_s": 11.15,
+      "kit_status": {
+        "kit_callbacks": 13681,
+        "kit_steps": 13681,
+        "kit_sim_time": 54.724002599250525,
+        "kit_last_rc": 0
+      },
+      "kit_counters": {
+        "skipped_invalid": 0,
+        "read_failures": 0,
+        "apply_failures": 0,
+        "step_errors": 0
+      },
+      "lockstep_timeouts": 0
+    }
+  },
+  "P2_compare": {
+    "impls": [
+      "py",
+      "rs",
+      "kit"
+    ],
+    "realtime_factor": [
+      1.1698,
+      1.8842,
+      1.9786
+    ],
+    "realtime_speedup_vs_py": [
+      1.0,
+      1.611,
+      1.691
+    ],
+    "frame_ms": [
+      14.187,
+      8.807,
+      8.378
+    ],
+    "frame_p95_ms": [
+      19.943,
+      12.064,
+      12.204
+    ],
+    "callback_compute_ms": [
+      8.359,
+      3.527,
+      0.089
+    ]
+  },
+  "all_conditions_compare": {
+    "P1": {
+      "impls": [
+        "py",
+        "rs",
+        "kit"
+      ],
+      "realtime_factor": [
+        1.2468,
+        1.7126,
+        2.0535
+      ],
+      "realtime_speedup_vs_py": [
+        1.0,
+        1.374,
+        1.647
+      ],
+      "frame_ms": [
+        13.311,
+        9.79,
+        8.067
+      ],
+      "frame_p95_ms": [
+        19.477,
+        15.359,
+        12.296
+      ],
+      "callback_compute_ms": [
+        7.816,
+        3.652,
+        0.089
+      ]
+    },
+    "P3": {
+      "impls": [
+        "py",
+        "rs",
+        "kit"
+      ],
+      "realtime_factor": [
+        1.3516,
+        2.403,
+        4.7588
+      ],
+      "realtime_speedup_vs_py": [
+        1.0,
+        1.778,
+        3.521
+      ],
+      "frame_ms": [
+        12.268,
+        6.852,
+        3.451
+      ],
+      "frame_p95_ms": [
+        15.596,
+        8.255,
+        5.291
+      ],
+      "callback_compute_ms": [
+        8.068,
+        3.513,
+        0.109
+      ]
+    },
+    "P4": {
+      "impls": [
+        "py",
+        "rs",
+        "kit"
+      ],
+      "realtime_factor": [
+        1.3212,
+        1.869,
+        1.9934
+      ],
+      "realtime_speedup_vs_py": [
+        1.0,
+        1.415,
+        1.509
+      ],
+      "frame_ms": [
+        12.575,
+        8.895,
+        8.328
+      ],
+      "frame_p95_ms": [
+        17.663,
+        11.922,
+        11.577
+      ],
+      "callback_compute_ms": [
+        6.977,
+        3.49,
+        0.037
+      ]
+    }
+  },
+  "render_pipeline_ms": {
+    "640x360": 5.159,
+    "1280x720": 8.378,
+    "1920x1080": 16.861,
+    "2560x1440": 28.947
+  },
+  "render_sweep_P2": {
+    "kit": {
+      "640x360": {
+        "runs": [
+          "sw-kit-640-P2-20261207-215256"
+        ],
+        "realtime_factor": 3.1945,
+        "frame60_ms": {
+          "mean": 5.159,
+          "p95": 8.06,
+          "n": 2754
+        },
+        "callback_compute_ms": 0.075,
+        "gpu": {
+          "vram_peak_mib": 1259.0,
+          "util_mean_pct": 43.3,
+          "power_mean_w": 34.8,
+          "samples": 63
+        },
+        "mission": "PASS"
+      },
+      "1280x720": {
+        "runs": [
+          "profkit-P2-20261207-213636",
+          "profkit-P2-20261207-213754",
+          "profkit-P2-20261207-214054"
+        ],
+        "realtime_factor": 1.9786,
+        "frame60_ms": {
+          "mean": 8.378,
+          "p95": 12.204
+        },
+        "callback_compute_ms": 0.089,
+        "gpu": {
+          "vram_peak_mib": 1495.0,
+          "util_mean_pct": 61.3,
+          "power_mean_w": 47.1
+        },
+        "mission": "PASS"
+      },
+      "1920x1080": {
+        "runs": [
+          "sw-kit-1920-P2-20261207-215621"
+        ],
+        "realtime_factor": 0.9866,
+        "frame60_ms": {
+          "mean": 16.861,
+          "p95": 21.959,
+          "n": 2639
+        },
+        "callback_compute_ms": 0.168,
+        "gpu": {
+          "vram_peak_mib": 1828.0,
+          "util_mean_pct": 75.7,
+          "power_mean_w": 56.1,
+          "samples": 131
+        },
+        "mission": "PASS"
+      },
+      "2560x1440": {
+        "runs": [
+          "sw-kit-2560-P2-20261207-220136"
+        ],
+        "realtime_factor": 0.5758,
+        "frame60_ms": {
+          "mean": 28.947,
+          "p95": 31.623,
+          "n": 2581
+        },
+        "callback_compute_ms": 0.272,
+        "gpu": {
+          "vram_peak_mib": 2411.0,
+          "util_mean_pct": 84.6,
+          "power_mean_w": 60.0,
+          "samples": 199
+        },
+        "mission": "PASS"
+      }
+    },
+    "py": {
+      "640x360": {
+        "runs": [
+          "sw-py-640-P2-20261207-215050"
+        ],
+        "realtime_factor": 1.2166,
+        "frame60_ms": {
+          "mean": 13.699,
+          "p95": 19.36,
+          "n": 2639
+        },
+        "callback_compute_ms": 8.015,
+        "gpu": {
+          "vram_peak_mib": 1256.0,
+          "util_mean_pct": 27.1,
+          "power_mean_w": 24.1,
+          "samples": 113
+        },
+        "mission": "PASS"
+      },
+      "1280x720": {
+        "runs": [
+          "prof-P2-20261207-205903",
+          "profpy2-P2-20261207-211430"
+        ],
+        "realtime_factor": 1.1698,
+        "frame60_ms": {
+          "mean": 14.188,
+          "p95": 19.943
+        },
+        "callback_compute_ms": 8.359,
+        "gpu": {
+          "vram_peak_mib": 1487.0,
+          "util_mean_pct": 43.5,
+          "power_mean_w": 39.9
+        },
+        "mission": "PASS"
+      },
+      "1920x1080": {
+        "runs": [
+          "sw-py-1920-P2-20261207-215341"
+        ],
+        "realtime_factor": 1.0021,
+        "frame60_ms": {
+          "mean": 16.621,
+          "p95": 20.354,
+          "n": 2639
+        },
+        "callback_compute_ms": 8.016,
+        "gpu": {
+          "vram_peak_mib": 1749.0,
+          "util_mean_pct": 75.6,
+          "power_mean_w": 55.6,
+          "samples": 130
+        },
+        "mission": "PASS"
+      },
+      "2560x1440": {
+        "runs": [
+          "sw-py-2560-P2-20261207-215740"
+        ],
+        "realtime_factor": 0.5761,
+        "frame60_ms": {
+          "mean": 28.958,
+          "p95": 32.207,
+          "n": 2581
+        },
+        "callback_compute_ms": 9.252,
+        "gpu": {
+          "vram_peak_mib": 2122.0,
+          "util_mean_pct": 83.0,
+          "power_mean_w": 59.4,
+          "samples": 202
+        },
+        "mission": "PASS"
+      }
+    },
+    "rs": {
+      "640x360": {
+        "runs": [
+          "sw-rs-640-P2-20261207-215200"
+        ],
+        "realtime_factor": 1.9292,
+        "frame60_ms": {
+          "mean": 8.583,
+          "p95": 11.323,
+          "n": 2639
+        },
+        "callback_compute_ms": 3.474,
+        "gpu": {
+          "vram_peak_mib": 1358.0,
+          "util_mean_pct": 32.2,
+          "power_mean_w": 30.7,
+          "samples": 83
+        },
+        "mission": "PASS"
+      },
+      "1280x720": {
+        "runs": [
+          "profrs-P2-20261207-210925",
+          "profrs2-P2-20261207-211542",
+          "l2ref-rs-P2-20261207-213854",
+          "l2ref-rs-P2-20261207-213958"
+        ],
+        "realtime_factor": 1.8842,
+        "frame60_ms": {
+          "mean": 8.807,
+          "p95": 12.064
+        },
+        "callback_compute_ms": 3.527,
+        "gpu": {
+          "vram_peak_mib": 1756.0,
+          "util_mean_pct": 58.6,
+          "power_mean_w": 47.1
+        },
+        "mission": "PASS"
+      },
+      "1920x1080": {
+        "runs": [
+          "sw-rs-1920-P2-20261207-215500"
+        ],
+        "realtime_factor": 0.9925,
+        "frame60_ms": {
+          "mean": 16.778,
+          "p95": 19.893,
+          "n": 2639
+        },
+        "callback_compute_ms": 3.848,
+        "gpu": {
+          "vram_peak_mib": 1951.0,
+          "util_mean_pct": 73.3,
+          "power_mean_w": 54.6,
+          "samples": 134
+        },
+        "mission": "PASS"
+      },
+      "2560x1440": {
+        "runs": [
+          "sw-rs-2560-P2-20261207-215935"
+        ],
+        "realtime_factor": 0.5371,
+        "frame60_ms": {
+          "mean": 31.075,
+          "p95": 55.798,
+          "n": 2581
+        },
+        "callback_compute_ms": 6.067,
+        "gpu": {
+          "vram_peak_mib": 2362.0,
+          "util_mean_pct": 78.9,
+          "power_mean_w": 57.5,
+          "samples": 216
+        },
+        "mission": "PASS"
+      }
+    }
+  },
+  "finding": "kit 把物理回呼縮到每步約 25 µs，P3（不渲染）每幀 3.45 ms、即時率 4.76。開渲染的 P2 每幀 8.38 ms，由渲染管線決定：py、rs、kit 三版在 1920 × 1080 都約 16.7 ms，2560 × 1440 約 29 到 31 ms。每幀近似 max(CPU 路徑加主執行緒的渲染開銷, 渲染管線)。",
+  "notes": [
+    "kit 的 P2 共 3 輪（profkit-P2），另有 P1、P3、P4 各 1 輪（profkitb）。開跑時 GPU 上沒有其他行程。",
+    "kit_callback_per_physics_step_us 由 C++ 端累計的每模擬秒時間換算：read_state 讀取、rs_step 呼叫 Rust（含等待 PX4）、apply 施力與旋翼 DOF、callback 整個回呼。",
+    "HITL（序列埠）沒有用 kit 跑過。"
+  ],
+  "result": "PASS"
+}

@@ -1,0 +1,9 @@
+/* libpegasus_kit.so 只匯出 C ABI：薄殼的 pegasus_kit_* 與 Rust 核心的 pegasus_core_*（對拍測試直接呼叫）。
+   Rust 標準庫與 C++ 內部符號一律隱藏，避免與 Kit 程序內其他模組衝突。 */
+{
+  global:
+    pegasus_kit_*;
+    pegasus_core_*;
+  local:
+    *;
+};

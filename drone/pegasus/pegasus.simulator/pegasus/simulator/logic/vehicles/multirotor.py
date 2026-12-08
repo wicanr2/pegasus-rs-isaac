@@ -7,7 +7,8 @@
 
 import numpy as np
 
-from omni.isaac.dynamic_control import _dynamic_control
+# Isaac 6.2 移植：Isaac 6.2 沒有 dynamic_control，改用 isaacsim.core.experimental 的批次 tensor API
+from isaacsim.core.experimental.prims import Articulation, RigidPrim
 
 # The vehicle interface
 from pegasus.simulator.logic.vehicles.vehicle import Vehicle
@@ -87,13 +88,30 @@ class Multirotor(Vehicle):
         self._thrusters = config.thrust_curve
         self._drag = config.drag
 
+        # 物理開始後才建立的 tensor 視圖：index 0 是機身，1 起是各旋翼；旋翼動畫用 articulation 的 joint0 到 joint3
+        self._batch_prims = None
+        self._articulation = None
+        self._joint_indices = None
+
     def start(self):
         """In this case we do not need to do anything extra when the simulation starts"""
         pass
 
     def stop(self):
-        """In this case we do not need to do anything extra when the simulation stops"""
-        pass
+        """物理停止後 tensor 視圖失效，下次開始時重建"""
+        self._batch_prims = None
+        self._articulation = None
+        self._joint_indices = None
+
+    def _get_batch_prims(self):
+        # 物理重新初始化（world.reset、timeline 重新 play）後舊視圖失效，要重建；建好仍失效時回傳 None，該步不施力
+        if self._batch_prims is not None and not self._batch_prims.is_physics_tensor_entity_valid():
+            self._batch_prims = None
+            self._articulation = None
+        if self._batch_prims is None:
+            parts = ["/body"] + ["/rotor" + str(i) for i in range(self._thrusters._num_rotors)]
+            self._batch_prims = RigidPrim([self._stage_prefix + p for p in parts])
+        return self._batch_prims if self._batch_prims.is_physics_tensor_entity_valid() else None
 
     def update(self, dt: float):
         """
@@ -104,9 +122,6 @@ class Multirotor(Vehicle):
         Args:
             dt (float): The time elapsed between the previous and current function calls (s).
         """
-
-        # Get the articulation root of the vehicle
-        articulation = self.get_dc_interface().get_articulation(self._stage_prefix)
 
         # Get the desired angular velocities for each rotor from the first backend (can be mavlink or other) expressed in rad/s
         if len(self._backends) != 0:
@@ -120,49 +135,41 @@ class Multirotor(Vehicle):
         # Get the desired forces to apply to the vehicle
         forces_z, _, rolling_moment = self._thrusters.update(self._state, dt)
 
-        # Apply force to each rotor
-        for i in range(4):
-
-            # Apply the force in Z on the rotor frame
-            self.apply_force([0.0, 0.0, forces_z[i]], body_part="/rotor" + str(i))
-
-            # Generate the rotating propeller visual effect
-            self.handle_propeller_visual(i, forces_z[i], articulation)
-
-        # Apply the torque to the body frame of the vehicle that corresponds to the rolling moment
-        self.apply_torque([0.0, 0.0, rolling_moment], "/body")
-
-        # Compute the total linear drag force to apply to the vehicle's body frame
+        # 原版逐一呼叫 dynamic_control 施力 6 次；這裡合成一次批次呼叫：
+        # 機身受阻力與偏航力矩，各旋翼沿自身 z 軸受推力，皆以剛體自身座標表示、施於剛體原點
         drag = self._drag.update(self._state, dt)
-        self.apply_force(drag, body_part="/body")
+        n = self._thrusters._num_rotors
+        forces = np.zeros((n + 1, 3))
+        torques = np.zeros((n + 1, 3))
+        forces[0, :] = drag
+        forces[1:, 2] = forces_z
+        torques[0, 2] = rolling_moment
+        prims = self._get_batch_prims()
+        if prims is not None:
+            prims.apply_forces_and_torques_at_pos(forces, torques, local_frame=True)
+            # 旋翼轉動動畫
+            self.handle_propeller_visuals(forces_z)
 
         # Call the update methods in all backends
         for backend in self._backends:
             backend.update(dt)
 
-    def handle_propeller_visual(self, rotor_number, force: float, articulation):
+    def handle_propeller_visuals(self, forces_z):
         """
-        Auxiliar method used to set the joint velocity of each rotor (for animation purposes) based on the 
-        amount of force being applied on each joint
-
-        Args:
-            rotor_number (int): The number of the rotor to generate the rotation animation
-            force (float): The force that is being applied on that rotor
-            articulation (_type_): The articulation group the joints of the rotors belong to
+        依各旋翼推力設定 joint0 到 joint3 的角速度，只為動畫用：armed 但推力小於 0.1 N 時慢轉，推力較大時快轉，否則停止。
+        原版每個旋翼各呼叫一次 dynamic_control，這裡一次設定四個 DOF。
         """
-
-        # Rotate the joint to yield the visual of a rotor spinning (for animation purposes only)
-        joint = self.get_dc_interface().find_articulation_dof(articulation, "joint" + str(rotor_number))
-
-        # Spinning when armed but not applying force
-        if 0.0 < force < 0.1:
-            self.get_dc_interface().set_dof_velocity(joint, 5 * self._thrusters.rot_dir[rotor_number])
-        # Spinning when armed and applying force
-        elif 0.1 <= force:
-            self.get_dc_interface().set_dof_velocity(joint, 100 * self._thrusters.rot_dir[rotor_number])
-        # Not spinning
-        else:
-            self.get_dc_interface().set_dof_velocity(joint, 0)
+        if self._articulation is None:
+            self._articulation = Articulation(self._stage_prefix)
+            idx = self._articulation.get_dof_indices(["joint" + str(i) for i in range(self._thrusters._num_rotors)])
+            self._joint_indices = [int(i) for i in idx.numpy()]
+        vel = np.zeros((1, len(self._joint_indices)))
+        for i, f in enumerate(forces_z):
+            if 0.0 < f < 0.1:
+                vel[0, i] = 5 * self._thrusters.rot_dir[i]
+            elif 0.1 <= f:
+                vel[0, i] = 100 * self._thrusters.rot_dir[i]
+        self._articulation.set_dof_velocities(vel, dof_indices=self._joint_indices)
 
     def force_and_torques_to_velocities(self, force: float, torque: np.ndarray):
         """
@@ -180,14 +187,13 @@ class Multirotor(Vehicle):
             list: A list of angular velocities [rad/s] to apply in reach rotor to accomplish suchs forces and torques
         """
 
-        # Get the body frame of the vehicle
-        rb = self.get_dc_interface().get_rigid_body(self._stage_prefix + "/body")
-
-        # Get the rotors of the vehicle
-        rotors = [self.get_dc_interface().get_rigid_body(self._stage_prefix + "/rotor" + str(i)) for i in range(self._thrusters._num_rotors)]
-
-        # Get the relative position of the rotors with respect to the body frame of the vehicle (ignoring the orientation for now)
-        relative_poses = self.get_dc_interface().get_relative_body_poses(rb, rotors)
+        # 旋翼相對機身的位置：由世界位姿換到機身座標（原版用 dynamic_control 的 get_relative_body_poses）
+        from scipy.spatial.transform import Rotation
+        world_p, world_q = RigidPrim([self._stage_prefix + p for p in ["/body"] + ["/rotor" + str(i) for i in range(self._thrusters._num_rotors)]]).get_world_poses()
+        world_p = world_p.numpy()
+        q = world_q.numpy()[0]
+        body_rot = Rotation.from_quat([q[1], q[2], q[3], q[0]])
+        rel = body_rot.inv().apply(world_p[1:] - world_p[0])
 
         # Define the alocation matrix
         aloc_matrix = np.zeros((4, self._thrusters._num_rotors))
@@ -196,8 +202,8 @@ class Multirotor(Vehicle):
         aloc_matrix[0, :] = np.array(self._thrusters._rotor_constant)                                           
 
         # Define the second and third lines of the matrix (\tau_x [Nm] and \tau_y [Nm])
-        aloc_matrix[1, :] = np.array([relative_poses[i].p[1] * self._thrusters._rotor_constant[i] for i in range(self._thrusters._num_rotors)])
-        aloc_matrix[2, :] = np.array([-relative_poses[i].p[0] * self._thrusters._rotor_constant[i] for i in range(self._thrusters._num_rotors)])
+        aloc_matrix[1, :] = np.array([rel[i][1] * self._thrusters._rotor_constant[i] for i in range(self._thrusters._num_rotors)])
+        aloc_matrix[2, :] = np.array([-rel[i][0] * self._thrusters._rotor_constant[i] for i in range(self._thrusters._num_rotors)])
 
         # Define the forth line of the matrix (\tau_z [Nm])
         aloc_matrix[3, :] = np.array([self._thrusters._rolling_moment_coefficient[i] * self._thrusters._rot_dir[i] for i in range(self._thrusters._num_rotors)])

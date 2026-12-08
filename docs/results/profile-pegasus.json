@@ -1,0 +1,2420 @@
+{
+  "item": "profile-pegasus",
+  "impls": {
+    "kit": {
+      "P1": {
+        "runs": [
+          {
+            "receipt": "profkitb-P1-20261207-214645",
+            "impl": "kit",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "empty",
+            "fc": "px4",
+            "render": true,
+            "realtime_factor": 2.0535,
+            "sim_seconds": 48.972,
+            "wall_seconds": 23.848,
+            "frame_ms_mean": 7.744,
+            "frame_ms_p95": 9.543,
+            "mission": "PASS",
+            "gpu": {
+              "vram_peak_mib": 1504.0,
+              "util_mean_pct": 60.2,
+              "power_mean_w": 45.5,
+              "samples": 78
+            },
+            "frame60_ms": {
+              "mean": 8.067,
+              "p95": 12.296,
+              "n": 2639
+            },
+            "rs_status": {
+              "steps": 12241,
+              "actuator_messages": 12215,
+              "heartbeats_sent": 24,
+              "lockstep_timeouts": 0,
+              "connected": true,
+              "rx_messages": 12217,
+              "tx_messages": 24504,
+              "crc_errors": 0,
+              "io_errors": 0,
+              "tx_dropped": 0
+            },
+            "per_sim_second_ms": {
+              "read_state": 0.239,
+              "apply": 1.598,
+              "mavlink_wait": 0.93,
+              "rs_compute": 3.493,
+              "python_total": 6.261,
+              "python_compute": 5.33
+            },
+            "per_frame_ms": {
+              "frame": 8.066866666666666,
+              "python": 0.08883333333333333,
+              "wait_px4": 0.015500000000000002
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 0.004,
+              "rs_compute": 0.058,
+              "apply": 0.027
+            },
+            "kit_per_frame_ms": {
+              "read_state": 0.004,
+              "rs_step": 0.0737,
+              "apply": 0.0266,
+              "callback": 0.1046
+            },
+            "rs_core_per_frame_ms": {
+              "state": 0.0004,
+              "dynamics": 0.0004,
+              "mavlink_wait": 0.0155,
+              "mavlink_send": 0.0446,
+              "sensors": 0.0105,
+              "sim_state": 0.0006,
+              "step": 0.0731
+            },
+            "python_share_of_frame": 0.011
+          }
+        ],
+        "realtime_factor_mean": 2.0535,
+        "frame60_ms_mean": {
+          "mean": 8.067,
+          "p95": 12.296
+        },
+        "gpu_mean": {
+          "vram_peak_mib": 1504.0,
+          "util_mean_pct": 60.2,
+          "power_mean_w": 45.5
+        },
+        "per_frame_ms_mean": {
+          "frame": 8.067,
+          "python": 0.089,
+          "wait_px4": 0.016
+        }
+      },
+      "P2": {
+        "runs": [
+          {
+            "receipt": "profkit-P2-20261207-213636",
+            "impl": "kit",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "town01",
+            "fc": "px4",
+            "render": true,
+            "realtime_factor": 1.9952,
+            "sim_seconds": 48.972,
+            "wall_seconds": 24.544,
+            "frame_ms_mean": 7.975,
+            "frame_ms_p95": 9.817,
+            "mission": "PASS",
+            "gpu": {
+              "vram_peak_mib": 1495.0,
+              "util_mean_pct": 61.4,
+              "power_mean_w": 46.2,
+              "samples": 80
+            },
+            "frame60_ms": {
+              "mean": 8.307,
+              "p95": 12.695,
+              "n": 2639
+            },
+            "rs_status": {
+              "steps": 12241,
+              "actuator_messages": 12215,
+              "heartbeats_sent": 25,
+              "lockstep_timeouts": 0,
+              "connected": true,
+              "rx_messages": 12217,
+              "tx_messages": 24505,
+              "crc_errors": 0,
+              "io_errors": 0,
+              "tx_dropped": 0
+            },
+            "per_sim_second_ms": {
+              "read_state": 0.251,
+              "apply": 1.59,
+              "mavlink_wait": 0.901,
+              "rs_compute": 3.408,
+              "python_total": 6.151,
+              "python_compute": 5.25
+            },
+            "per_frame_ms": {
+              "frame": 8.30725,
+              "python": 0.0875,
+              "wait_px4": 0.015016666666666668
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 0.004,
+              "rs_compute": 0.057,
+              "apply": 0.027
+            },
+            "kit_per_frame_ms": {
+              "read_state": 0.0042,
+              "rs_step": 0.0718,
+              "apply": 0.0265,
+              "callback": 0.1026
+            },
+            "rs_core_per_frame_ms": {
+              "state": 0.0003,
+              "dynamics": 0.0003,
+              "mavlink_wait": 0.015,
+              "mavlink_send": 0.043,
+              "sensors": 0.0106,
+              "sim_state": 0.0008,
+              "step": 0.0712
+            },
+            "python_share_of_frame": 0.0105
+          },
+          {
+            "receipt": "profkit-P2-20261207-213754",
+            "impl": "kit",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "town01",
+            "fc": "px4",
+            "render": true,
+            "realtime_factor": 1.9726,
+            "sim_seconds": 48.972,
+            "wall_seconds": 24.826,
+            "frame_ms_mean": 8.069,
+            "frame_ms_p95": 9.661,
+            "mission": "PASS",
+            "gpu": {
+              "vram_peak_mib": 1388.0,
+              "util_mean_pct": 61.4,
+              "power_mean_w": 47.3,
+              "samples": 81
+            },
+            "frame60_ms": {
+              "mean": 8.407,
+              "p95": 11.507,
+              "n": 2639
+            },
+            "rs_status": {
+              "steps": 12241,
+              "actuator_messages": 12215,
+              "heartbeats_sent": 25,
+              "lockstep_timeouts": 0,
+              "connected": true,
+              "rx_messages": 12217,
+              "tx_messages": 24505,
+              "crc_errors": 0,
+              "io_errors": 0,
+              "tx_dropped": 0
+            },
+            "per_sim_second_ms": {
+              "read_state": 0.226,
+              "apply": 1.512,
+              "mavlink_wait": 0.887,
+              "rs_compute": 3.191,
+              "python_total": 5.815,
+              "python_compute": 4.929
+            },
+            "per_frame_ms": {
+              "frame": 8.406483333333334,
+              "python": 0.08215,
+              "wait_px4": 0.014783333333333334
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 0.004,
+              "rs_compute": 0.053,
+              "apply": 0.025
+            },
+            "kit_per_frame_ms": {
+              "read_state": 0.0038,
+              "rs_step": 0.068,
+              "apply": 0.0252,
+              "callback": 0.0971
+            },
+            "rs_core_per_frame_ms": {
+              "state": 0.0002,
+              "dynamics": 0.0003,
+              "mavlink_wait": 0.0148,
+              "mavlink_send": 0.0406,
+              "sensors": 0.0098,
+              "sim_state": 0.0006,
+              "step": 0.0673
+            },
+            "python_share_of_frame": 0.0098
+          },
+          {
+            "receipt": "profkit-P2-20261207-214054",
+            "impl": "kit",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "town01",
+            "fc": "px4",
+            "render": true,
+            "realtime_factor": 1.968,
+            "sim_seconds": 48.972,
+            "wall_seconds": 24.885,
+            "frame_ms_mean": 8.083,
+            "frame_ms_p95": 10.01,
+            "mission": "PASS",
+            "gpu": {
+              "vram_peak_mib": 1388.0,
+              "util_mean_pct": 61.1,
+              "power_mean_w": 47.9,
+              "samples": 81
+            },
+            "frame60_ms": {
+              "mean": 8.42,
+              "p95": 12.411,
+              "n": 2639
+            },
+            "rs_status": {
+              "steps": 12241,
+              "actuator_messages": 12215,
+              "heartbeats_sent": 25,
+              "lockstep_timeouts": 0,
+              "connected": true,
+              "rx_messages": 12217,
+              "tx_messages": 24505,
+              "crc_errors": 0,
+              "io_errors": 0,
+              "tx_dropped": 0
+            },
+            "per_sim_second_ms": {
+              "read_state": 0.275,
+              "apply": 1.711,
+              "mavlink_wait": 1.378,
+              "rs_compute": 3.814,
+              "python_total": 7.178,
+              "python_compute": 5.8
+            },
+            "per_frame_ms": {
+              "frame": 8.41945,
+              "python": 0.09666666666666666,
+              "wait_px4": 0.022966666666666666
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 0.005,
+              "rs_compute": 0.064,
+              "apply": 0.029
+            },
+            "kit_per_frame_ms": {
+              "read_state": 0.0046,
+              "rs_step": 0.0865,
+              "apply": 0.0285,
+              "callback": 0.1198
+            },
+            "rs_core_per_frame_ms": {
+              "state": 0.0003,
+              "dynamics": 0.0004,
+              "mavlink_wait": 0.023,
+              "mavlink_send": 0.0485,
+              "sensors": 0.012,
+              "sim_state": 0.0006,
+              "step": 0.0858
+            },
+            "python_share_of_frame": 0.0115
+          }
+        ],
+        "realtime_factor_mean": 1.9786,
+        "frame60_ms_mean": {
+          "mean": 8.378,
+          "p95": 12.204
+        },
+        "gpu_mean": {
+          "vram_peak_mib": 1495.0,
+          "util_mean_pct": 61.3,
+          "power_mean_w": 47.1
+        },
+        "per_frame_ms_mean": {
+          "frame": 8.378,
+          "python": 0.089,
+          "wait_px4": 0.018,
+          "render_added": 4.927
+        },
+        "python_share": 0.0106,
+        "speedup_bound_if_python_removed": 1.011
+      },
+      "P3": {
+        "runs": [
+          {
+            "receipt": "profkitb-P3-20261207-214738",
+            "impl": "kit",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "town01",
+            "fc": "px4",
+            "render": false,
+            "realtime_factor": 4.7588,
+            "sim_seconds": 54.732,
+            "wall_seconds": 11.501,
+            "frame_ms_mean": 0.829,
+            "frame_ms_p95": 1.307,
+            "mission": "PASS",
+            "gpu": {
+              "vram_peak_mib": 1700.0,
+              "util_mean_pct": 0.1,
+              "power_mean_w": 17.1,
+              "samples": 54
+            },
+            "frame60_ms": {
+              "mean": 3.451,
+              "p95": 5.291,
+              "n": 2984
+            },
+            "rs_status": {
+              "steps": 13681,
+              "actuator_messages": 13653,
+              "heartbeats_sent": 12,
+              "lockstep_timeouts": 0,
+              "connected": true,
+              "rx_messages": 13655,
+              "tx_messages": 27372,
+              "crc_errors": 0,
+              "io_errors": 0,
+              "tx_dropped": 0
+            },
+            "per_sim_second_ms": {
+              "read_state": 0.294,
+              "apply": 1.866,
+              "mavlink_wait": 1.113,
+              "rs_compute": 4.394,
+              "python_total": 7.668,
+              "python_compute": 6.555
+            },
+            "per_frame_ms": {
+              "frame": 3.4508,
+              "python": 0.10925,
+              "wait_px4": 0.01855
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 0.005,
+              "rs_compute": 0.073,
+              "apply": 0.031
+            },
+            "kit_per_frame_ms": {
+              "read_state": 0.0049,
+              "rs_step": 0.0918,
+              "apply": 0.0311,
+              "callback": 0.1279
+            },
+            "rs_core_per_frame_ms": {
+              "state": 0.0004,
+              "dynamics": 0.0006,
+              "mavlink_wait": 0.0186,
+              "mavlink_send": 0.0575,
+              "sensors": 0.0121,
+              "sim_state": 0.0007,
+              "step": 0.0909
+            },
+            "python_share_of_frame": 0.0317
+          }
+        ],
+        "realtime_factor_mean": 4.7588,
+        "frame60_ms_mean": {
+          "mean": 3.451,
+          "p95": 5.291
+        },
+        "gpu_mean": {
+          "vram_peak_mib": 1700.0,
+          "util_mean_pct": 0.1,
+          "power_mean_w": 17.1
+        },
+        "per_frame_ms_mean": {
+          "frame": 3.451,
+          "python": 0.109,
+          "wait_px4": 0.019,
+          "physics_kit": 3.323
+        }
+      },
+      "P4": {
+        "runs": [
+          {
+            "receipt": "profkitb-P4-20261207-214818",
+            "impl": "kit",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "town01",
+            "fc": "fixed",
+            "render": true,
+            "realtime_factor": 1.9934,
+            "sim_seconds": 60.012,
+            "wall_seconds": 30.105,
+            "frame_ms_mean": 7.996,
+            "frame_ms_p95": 9.328,
+            "mission": null,
+            "gpu": {
+              "vram_peak_mib": 1229.0,
+              "util_mean_pct": 21.7,
+              "power_mean_w": 22.1,
+              "samples": 278
+            },
+            "frame60_ms": {
+              "mean": 8.329,
+              "p95": 11.577,
+              "n": 3301
+            },
+            "rs_status": {
+              "steps": 15001,
+              "actuator_messages": 0,
+              "heartbeats_sent": 0,
+              "lockstep_timeouts": 0,
+              "connected": false,
+              "rx_messages": 0,
+              "tx_messages": 0,
+              "crc_errors": 0,
+              "io_errors": 0,
+              "tx_dropped": 0
+            },
+            "per_sim_second_ms": {
+              "read_state": 0.197,
+              "apply": 1.373,
+              "mavlink_wait": 0.0,
+              "rs_compute": 0.679,
+              "python_total": 2.249,
+              "python_compute": 2.249
+            },
+            "per_frame_ms": {
+              "frame": 8.32805,
+              "python": 0.037483333333333334,
+              "wait_px4": 0.0
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 0.003,
+              "rs_compute": 0.011,
+              "apply": 0.023
+            },
+            "kit_per_frame_ms": {
+              "read_state": 0.0033,
+              "rs_step": 0.0113,
+              "apply": 0.0229,
+              "callback": 0.0376
+            },
+            "rs_core_per_frame_ms": {
+              "state": 0.0003,
+              "dynamics": 0.0003,
+              "mavlink_wait": 0.0,
+              "mavlink_send": 0.0,
+              "sensors": 0.0091,
+              "sim_state": 0.0005,
+              "step": 0.0108
+            },
+            "python_share_of_frame": 0.0045
+          }
+        ],
+        "realtime_factor_mean": 1.9934,
+        "frame60_ms_mean": {
+          "mean": 8.329,
+          "p95": 11.577
+        },
+        "gpu_mean": {
+          "vram_peak_mib": 1229.0,
+          "util_mean_pct": 21.7,
+          "power_mean_w": 22.1
+        },
+        "per_frame_ms_mean": {
+          "frame": 8.328,
+          "python": 0.037,
+          "wait_px4": 0.0
+        }
+      }
+    },
+    "py": {
+      "P1": {
+        "runs": [
+          {
+            "receipt": "prof-P1-20261207-205756",
+            "impl": "py",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "empty",
+            "fc": "px4",
+            "render": true,
+            "realtime_factor": 1.2468,
+            "sim_seconds": 47.052,
+            "wall_seconds": 37.739,
+            "frame_ms_mean": 12.774,
+            "frame_ms_p95": 15.209,
+            "mission": "PASS",
+            "gpu": {
+              "vram_peak_mib": 1364.0,
+              "util_mean_pct": 42.5,
+              "power_mean_w": 37.9,
+              "samples": 107
+            },
+            "frame60_ms": {
+              "mean": 13.31,
+              "p95": 19.477,
+              "n": 2524
+            },
+            "per_sim_second_ms": {
+              "read_state": 138.004,
+              "mavlink_wait": 21.835,
+              "mavlink_send": 20.287,
+              "sensors": 137.356,
+              "backend_state": 45.745,
+              "dynamics": 125.523,
+              "backend_other": 2.038,
+              "python_total": 490.787,
+              "python_compute": 468.953
+            },
+            "per_frame_ms": {
+              "frame": 13.311433333333333,
+              "python": 7.815883333333333,
+              "wait_px4": 0.36391666666666667
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 2.3,
+              "sensors": 2.289,
+              "backend_state": 0.762,
+              "dynamics": 2.092,
+              "mavlink_send": 0.338,
+              "backend_other": 0.034
+            },
+            "python_share_of_frame": 0.5872
+          }
+        ],
+        "realtime_factor_mean": 1.2468,
+        "frame60_ms_mean": {
+          "mean": 13.31,
+          "p95": 19.477
+        },
+        "gpu_mean": {
+          "vram_peak_mib": 1364.0,
+          "util_mean_pct": 42.5,
+          "power_mean_w": 37.9
+        },
+        "per_frame_ms_mean": {
+          "frame": 13.311,
+          "python": 7.816,
+          "wait_px4": 0.364
+        }
+      },
+      "P2": {
+        "runs": [
+          {
+            "receipt": "prof-P2-20261207-205903",
+            "impl": "py",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "town01",
+            "fc": "px4",
+            "render": true,
+            "realtime_factor": 1.1903,
+            "sim_seconds": 48.972,
+            "wall_seconds": 41.142,
+            "frame_ms_mean": 13.389,
+            "frame_ms_p95": 15.685,
+            "mission": "PASS",
+            "gpu": {
+              "vram_peak_mib": 1487.0,
+              "util_mean_pct": 44.0,
+              "power_mean_w": 39.7,
+              "samples": 113
+            },
+            "frame60_ms": {
+              "mean": 13.948,
+              "p95": 20.433,
+              "n": 2639
+            },
+            "per_sim_second_ms": {
+              "read_state": 144.428,
+              "mavlink_wait": 22.785,
+              "mavlink_send": 20.071,
+              "sensors": 144.986,
+              "backend_state": 48.908,
+              "dynamics": 131.054,
+              "backend_other": 2.062,
+              "python_total": 514.294,
+              "python_compute": 491.509
+            },
+            "per_frame_ms": {
+              "frame": 13.94835,
+              "python": 8.191816666666666,
+              "wait_px4": 0.37975
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 2.407,
+              "sensors": 2.416,
+              "backend_state": 0.815,
+              "dynamics": 2.184,
+              "mavlink_send": 0.335,
+              "backend_other": 0.034
+            },
+            "python_share_of_frame": 0.5873
+          },
+          {
+            "receipt": "profpy2-P2-20261207-211430",
+            "impl": "py",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "town01",
+            "fc": "px4",
+            "render": true,
+            "realtime_factor": 1.1494,
+            "sim_seconds": 48.972,
+            "wall_seconds": 42.608,
+            "frame_ms_mean": 13.855,
+            "frame_ms_p95": 18.623,
+            "mission": "PASS",
+            "gpu": {
+              "vram_peak_mib": 1380.0,
+              "util_mean_pct": 43.0,
+              "power_mean_w": 40.1,
+              "samples": 117
+            },
+            "frame60_ms": {
+              "mean": 14.427,
+              "p95": 19.453,
+              "n": 2639
+            },
+            "per_sim_second_ms": {
+              "read_state": 146.646,
+              "mavlink_wait": 22.798,
+              "mavlink_send": 21.155,
+              "sensors": 154.654,
+              "backend_state": 52.665,
+              "dynamics": 134.397,
+              "backend_other": 2.104,
+              "python_total": 534.419,
+              "python_compute": 511.621
+            },
+            "per_frame_ms": {
+              "frame": 14.424800000000001,
+              "python": 8.527016666666666,
+              "wait_px4": 0.3799666666666666
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 2.444,
+              "sensors": 2.578,
+              "backend_state": 0.878,
+              "dynamics": 2.24,
+              "mavlink_send": 0.353,
+              "backend_other": 0.035
+            },
+            "python_share_of_frame": 0.5911
+          }
+        ],
+        "realtime_factor_mean": 1.1698,
+        "frame60_ms_mean": {
+          "mean": 14.188,
+          "p95": 19.943
+        },
+        "gpu_mean": {
+          "vram_peak_mib": 1487.0,
+          "util_mean_pct": 43.5,
+          "power_mean_w": 39.9
+        },
+        "per_frame_ms_mean": {
+          "frame": 14.187,
+          "python": 8.359,
+          "wait_px4": 0.38,
+          "render_added": 1.919
+        },
+        "python_share": 0.5892,
+        "speedup_bound_if_python_removed": 2.435
+      },
+      "P2spy": {
+        "runs": [
+          {
+            "receipt": "prof-P2spy-20261207-210147",
+            "impl": "py",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "town01",
+            "fc": "px4",
+            "render": true,
+            "realtime_factor": 0.9153,
+            "sim_seconds": 48.972,
+            "wall_seconds": 53.502,
+            "frame_ms_mean": 17.419,
+            "frame_ms_p95": 22.475,
+            "mission": "PASS",
+            "gpu": {
+              "vram_peak_mib": 1503.0,
+              "util_mean_pct": 34.3,
+              "power_mean_w": 35.2,
+              "samples": 142
+            },
+            "frame60_ms": {
+              "mean": 18.151,
+              "p95": 31.451,
+              "n": 2639
+            },
+            "per_sim_second_ms": {
+              "read_state": 174.832,
+              "mavlink_wait": 28.352,
+              "mavlink_send": 25.217,
+              "sensors": 176.576,
+              "backend_state": 58.483,
+              "dynamics": 155.608,
+              "backend_other": 2.478,
+              "python_total": 621.546,
+              "python_compute": 593.193
+            },
+            "per_frame_ms": {
+              "frame": 18.1516,
+              "python": 9.88655,
+              "wait_px4": 0.47253333333333336
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 2.914,
+              "sensors": 2.943,
+              "backend_state": 0.975,
+              "dynamics": 2.593,
+              "mavlink_send": 0.42,
+              "backend_other": 0.041
+            },
+            "python_share_of_frame": 0.5447
+          }
+        ],
+        "realtime_factor_mean": 0.9153,
+        "frame60_ms_mean": {
+          "mean": 18.151,
+          "p95": 31.451
+        },
+        "gpu_mean": {
+          "vram_peak_mib": 1503.0,
+          "util_mean_pct": 34.3,
+          "power_mean_w": 35.2
+        },
+        "per_frame_ms_mean": {
+          "frame": 18.152,
+          "python": 9.887,
+          "wait_px4": 0.473
+        }
+      },
+      "P3": {
+        "runs": [
+          {
+            "receipt": "prof-P3-20261207-210014",
+            "impl": "py",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "town01",
+            "fc": "px4",
+            "render": false,
+            "realtime_factor": 1.3516,
+            "sim_seconds": 49.212,
+            "wall_seconds": 36.411,
+            "frame_ms_mean": 2.944,
+            "frame_ms_p95": 3.875,
+            "mission": "PASS",
+            "gpu": {
+              "vram_peak_mib": 1444.0,
+              "util_mean_pct": 1.0,
+              "power_mean_w": 14.0,
+              "samples": 105
+            },
+            "frame60_ms": {
+              "mean": 12.268,
+              "p95": 15.596,
+              "n": 2653
+            },
+            "per_sim_second_ms": {
+              "read_state": 142.999,
+              "mavlink_wait": 22.288,
+              "mavlink_send": 19.933,
+              "sensors": 143.686,
+              "backend_state": 47.823,
+              "dynamics": 127.618,
+              "backend_other": 2.044,
+              "python_total": 506.391,
+              "python_compute": 484.103
+            },
+            "per_frame_ms": {
+              "frame": 12.267933333333334,
+              "python": 8.068383333333333,
+              "wait_px4": 0.37146666666666667
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 2.383,
+              "sensors": 2.395,
+              "backend_state": 0.797,
+              "dynamics": 2.127,
+              "mavlink_send": 0.332,
+              "backend_other": 0.034
+            },
+            "python_share_of_frame": 0.6577
+          }
+        ],
+        "realtime_factor_mean": 1.3516,
+        "frame60_ms_mean": {
+          "mean": 12.268,
+          "p95": 15.596
+        },
+        "gpu_mean": {
+          "vram_peak_mib": 1444.0,
+          "util_mean_pct": 1.0,
+          "power_mean_w": 14.0
+        },
+        "per_frame_ms_mean": {
+          "frame": 12.268,
+          "python": 8.068,
+          "wait_px4": 0.371,
+          "physics_kit": 3.828
+        }
+      },
+      "P4": {
+        "runs": [
+          {
+            "receipt": "prof-P4-20261207-210410",
+            "impl": "py",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "town01",
+            "fc": "fixed",
+            "render": true,
+            "realtime_factor": 1.3404,
+            "sim_seconds": 60.012,
+            "wall_seconds": 44.771,
+            "frame_ms_mean": 12.012,
+            "frame_ms_p95": 15.503,
+            "mission": null,
+            "gpu": null,
+            "frame60_ms": {
+              "mean": 12.489,
+              "p95": 17.852,
+              "n": 3301
+            },
+            "per_sim_second_ms": {
+              "read_state": 142.744,
+              "sensors": 139.486,
+              "backend_state": 0.349,
+              "dynamics": 129.132,
+              "backend_other": 0.0,
+              "python_total": 411.711,
+              "python_compute": 411.711
+            },
+            "per_frame_ms": {
+              "frame": 12.487699999999998,
+              "python": 6.8618500000000004,
+              "wait_px4": 0.0
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 2.379,
+              "sensors": 2.325,
+              "backend_state": 0.006,
+              "dynamics": 2.152,
+              "mavlink_send": 0.0,
+              "backend_other": 0.0
+            },
+            "python_share_of_frame": 0.5495
+          },
+          {
+            "receipt": "profpy4-P4-20261207-211811",
+            "impl": "py",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "town01",
+            "fc": "fixed",
+            "render": true,
+            "realtime_factor": 1.302,
+            "sim_seconds": 60.012,
+            "wall_seconds": 46.094,
+            "frame_ms_mean": 12.131,
+            "frame_ms_p95": 16.343,
+            "mission": null,
+            "gpu": {
+              "vram_peak_mib": 1229.0,
+              "util_mean_pct": 21.3,
+              "power_mean_w": 23.6,
+              "samples": 276
+            },
+            "frame60_ms": {
+              "mean": 12.665,
+              "p95": 17.474,
+              "n": 3301
+            },
+            "per_sim_second_ms": {
+              "read_state": 145.971,
+              "sensors": 146.708,
+              "backend_state": 0.365,
+              "dynamics": 132.454,
+              "backend_other": 0.0,
+              "python_total": 425.498,
+              "python_compute": 425.498
+            },
+            "per_frame_ms": {
+              "frame": 12.663233333333332,
+              "python": 7.091633333333333,
+              "wait_px4": 0.0
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 2.433,
+              "sensors": 2.445,
+              "backend_state": 0.006,
+              "dynamics": 2.208,
+              "mavlink_send": 0.0,
+              "backend_other": 0.0
+            },
+            "python_share_of_frame": 0.56
+          }
+        ],
+        "realtime_factor_mean": 1.3212,
+        "frame60_ms_mean": {
+          "mean": 12.577,
+          "p95": 17.663
+        },
+        "gpu_mean": {
+          "vram_peak_mib": 1229.0,
+          "util_mean_pct": 21.3,
+          "power_mean_w": 23.6
+        },
+        "per_frame_ms_mean": {
+          "frame": 12.575,
+          "python": 6.977,
+          "wait_px4": 0.0
+        }
+      }
+    },
+    "rs": {
+      "P1": {
+        "runs": [
+          {
+            "receipt": "profrs-P1-20261207-210827",
+            "impl": "rs",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "empty",
+            "fc": "px4",
+            "render": true,
+            "realtime_factor": 1.7126,
+            "sim_seconds": 48.972,
+            "wall_seconds": 28.595,
+            "frame_ms_mean": 9.395,
+            "frame_ms_p95": 12.897,
+            "mission": "PASS",
+            "gpu": {
+              "vram_peak_mib": 1492.0,
+              "util_mean_pct": 54.5,
+              "power_mean_w": 44.2,
+              "samples": 88
+            },
+            "frame60_ms": {
+              "mean": 9.79,
+              "p95": 15.359,
+              "n": 2639
+            },
+            "rs_status": {
+              "steps": 12241,
+              "actuator_messages": 12223,
+              "heartbeats_sent": 29,
+              "lockstep_timeouts": 0,
+              "connected": true,
+              "rx_messages": 12225,
+              "tx_messages": 24509,
+              "crc_errors": 0,
+              "io_errors": 0,
+              "tx_dropped": 0
+            },
+            "per_sim_second_ms": {
+              "read_state": 97.769,
+              "apply": 115.149,
+              "mavlink_wait": 2.328,
+              "rs_compute": 6.21,
+              "python_total": 221.455,
+              "python_compute": 219.128
+            },
+            "per_frame_ms": {
+              "frame": 9.79015,
+              "python": 3.652133333333333,
+              "wait_px4": 0.038799999999999994
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 1.629,
+              "rs_compute": 0.103,
+              "apply": 1.919
+            },
+            "rs_core_per_frame_ms": {
+              "state": 0.0006,
+              "dynamics": 0.0007,
+              "mavlink_wait": 0.0388,
+              "mavlink_send": 0.0669,
+              "sensors": 0.0139,
+              "sim_state": 0.0013,
+              "step": 0.1327
+            },
+            "python_share_of_frame": 0.373
+          }
+        ],
+        "realtime_factor_mean": 1.7126,
+        "frame60_ms_mean": {
+          "mean": 9.79,
+          "p95": 15.359
+        },
+        "gpu_mean": {
+          "vram_peak_mib": 1492.0,
+          "util_mean_pct": 54.5,
+          "power_mean_w": 44.2
+        },
+        "per_frame_ms_mean": {
+          "frame": 9.79,
+          "python": 3.652,
+          "wait_px4": 0.039
+        }
+      },
+      "P2": {
+        "runs": [
+          {
+            "receipt": "profrs-P2-20261207-210925",
+            "impl": "rs",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "town01",
+            "fc": "px4",
+            "render": true,
+            "realtime_factor": 1.9336,
+            "sim_seconds": 48.012,
+            "wall_seconds": 24.83,
+            "frame_ms_mean": 8.232,
+            "frame_ms_p95": 9.801,
+            "mission": "PASS",
+            "gpu": {
+              "vram_peak_mib": 1386.0,
+              "util_mean_pct": 59.6,
+              "power_mean_w": 47.2,
+              "samples": 82
+            },
+            "frame60_ms": {
+              "mean": 8.571,
+              "p95": 11.799,
+              "n": 2581
+            },
+            "rs_status": {
+              "steps": 12001,
+              "actuator_messages": 11983,
+              "heartbeats_sent": 25,
+              "lockstep_timeouts": 0,
+              "connected": true,
+              "rx_messages": 11985,
+              "tx_messages": 24025,
+              "crc_errors": 0,
+              "io_errors": 0,
+              "tx_dropped": 0
+            },
+            "per_sim_second_ms": {
+              "read_state": 92.477,
+              "apply": 110.206,
+              "mavlink_wait": 1.006,
+              "rs_compute": 5.367,
+              "python_total": 209.056,
+              "python_compute": 208.05
+            },
+            "per_frame_ms": {
+              "frame": 8.569883333333333,
+              "python": 3.4675000000000002,
+              "wait_px4": 0.016766666666666666
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 1.541,
+              "rs_compute": 0.089,
+              "apply": 1.837
+            },
+            "rs_core_per_frame_ms": {
+              "state": 0.0005,
+              "dynamics": 0.0007,
+              "mavlink_wait": 0.0168,
+              "mavlink_send": 0.0554,
+              "sensors": 0.0131,
+              "sim_state": 0.0011,
+              "step": 0.0975
+            },
+            "python_share_of_frame": 0.4046
+          },
+          {
+            "receipt": "profrs2-P2-20261207-211542",
+            "impl": "rs",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "town01",
+            "fc": "px4",
+            "render": true,
+            "realtime_factor": 1.8226,
+            "sim_seconds": 48.972,
+            "wall_seconds": 26.87,
+            "frame_ms_mean": 8.726,
+            "frame_ms_p95": 11.221,
+            "mission": "PASS",
+            "gpu": {
+              "vram_peak_mib": 1756.0,
+              "util_mean_pct": 57.7,
+              "power_mean_w": 46.8,
+              "samples": 85
+            },
+            "frame60_ms": {
+              "mean": 9.091,
+              "p95": 12.138,
+              "n": 2639
+            },
+            "rs_status": {
+              "steps": 12241,
+              "actuator_messages": 12222,
+              "heartbeats_sent": 27,
+              "lockstep_timeouts": 0,
+              "connected": true,
+              "rx_messages": 12224,
+              "tx_messages": 24507,
+              "crc_errors": 0,
+              "io_errors": 0,
+              "tx_dropped": 0
+            },
+            "per_sim_second_ms": {
+              "read_state": 97.178,
+              "apply": 116.476,
+              "mavlink_wait": 1.038,
+              "rs_compute": 5.276,
+              "python_total": 219.967,
+              "python_compute": 218.929
+            },
+            "per_frame_ms": {
+              "frame": 9.090133333333334,
+              "python": 3.648816666666667,
+              "wait_px4": 0.0173
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 1.62,
+              "rs_compute": 0.088,
+              "apply": 1.941
+            },
+            "rs_core_per_frame_ms": {
+              "state": 0.0005,
+              "dynamics": 0.0006,
+              "mavlink_wait": 0.0173,
+              "mavlink_send": 0.0557,
+              "sensors": 0.012,
+              "sim_state": 0.0008,
+              "step": 0.0963
+            },
+            "python_share_of_frame": 0.4014
+          },
+          {
+            "receipt": "l2ref-rs-P2-20261207-213854",
+            "impl": "rs",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "town01",
+            "fc": "px4",
+            "render": true,
+            "realtime_factor": 1.8494,
+            "sim_seconds": 48.972,
+            "wall_seconds": 26.481,
+            "frame_ms_mean": 8.618,
+            "frame_ms_p95": 10.707,
+            "mission": "PASS",
+            "gpu": {
+              "vram_peak_mib": 1524.0,
+              "util_mean_pct": 57.7,
+              "power_mean_w": 47.0,
+              "samples": 85
+            },
+            "frame60_ms": {
+              "mean": 8.978,
+              "p95": 12.596,
+              "n": 2639
+            },
+            "rs_status": {
+              "steps": 12241,
+              "actuator_messages": 12223,
+              "heartbeats_sent": 27,
+              "lockstep_timeouts": 0,
+              "connected": true,
+              "rx_messages": 12225,
+              "tx_messages": 24507,
+              "crc_errors": 0,
+              "io_errors": 0,
+              "tx_dropped": 0
+            },
+            "per_sim_second_ms": {
+              "read_state": 94.442,
+              "apply": 111.607,
+              "mavlink_wait": 1.049,
+              "rs_compute": 5.383,
+              "python_total": 212.48,
+              "python_compute": 211.432
+            },
+            "per_frame_ms": {
+              "frame": 8.97755,
+              "python": 3.5238666666666663,
+              "wait_px4": 0.017483333333333333
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 1.574,
+              "rs_compute": 0.09,
+              "apply": 1.86
+            },
+            "rs_core_per_frame_ms": {
+              "state": 0.0005,
+              "dynamics": 0.0007,
+              "mavlink_wait": 0.0175,
+              "mavlink_send": 0.0573,
+              "sensors": 0.0121,
+              "sim_state": 0.0008,
+              "step": 0.0985
+            },
+            "python_share_of_frame": 0.3925
+          },
+          {
+            "receipt": "l2ref-rs-P2-20261207-213958",
+            "impl": "rs",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "town01",
+            "fc": "px4",
+            "render": true,
+            "realtime_factor": 1.9311,
+            "sim_seconds": 48.972,
+            "wall_seconds": 25.36,
+            "frame_ms_mean": 8.247,
+            "frame_ms_p95": 9.894,
+            "mission": "PASS",
+            "gpu": {
+              "vram_peak_mib": 1386.0,
+              "util_mean_pct": 59.2,
+              "power_mean_w": 47.4,
+              "samples": 82
+            },
+            "frame60_ms": {
+              "mean": 8.59,
+              "p95": 11.724,
+              "n": 2639
+            },
+            "rs_status": {
+              "steps": 12241,
+              "actuator_messages": 12223,
+              "heartbeats_sent": 26,
+              "lockstep_timeouts": 0,
+              "connected": true,
+              "rx_messages": 12225,
+              "tx_messages": 24506,
+              "crc_errors": 0,
+              "io_errors": 0,
+              "tx_dropped": 0
+            },
+            "per_sim_second_ms": {
+              "read_state": 92.953,
+              "apply": 109.963,
+              "mavlink_wait": 0.999,
+              "rs_compute": 5.161,
+              "python_total": 209.077,
+              "python_compute": 208.078
+            },
+            "per_frame_ms": {
+              "frame": 8.589883333333335,
+              "python": 3.467966666666667,
+              "wait_px4": 0.01665
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 1.549,
+              "rs_compute": 0.086,
+              "apply": 1.833
+            },
+            "rs_core_per_frame_ms": {
+              "state": 0.0004,
+              "dynamics": 0.0006,
+              "mavlink_wait": 0.0167,
+              "mavlink_send": 0.0545,
+              "sensors": 0.0119,
+              "sim_state": 0.0008,
+              "step": 0.094
+            },
+            "python_share_of_frame": 0.4037
+          }
+        ],
+        "realtime_factor_mean": 1.8842,
+        "frame60_ms_mean": {
+          "mean": 8.807,
+          "p95": 12.064
+        },
+        "gpu_mean": {
+          "vram_peak_mib": 1756.0,
+          "util_mean_pct": 58.6,
+          "power_mean_w": 47.1
+        },
+        "per_frame_ms_mean": {
+          "frame": 8.807,
+          "python": 3.527,
+          "wait_px4": 0.017,
+          "render_added": 1.955
+        },
+        "python_share": 0.4005,
+        "speedup_bound_if_python_removed": 1.668
+      },
+      "P2spy": {
+        "runs": [
+          {
+            "receipt": "profrs-P2spy-20261207-211334",
+            "impl": "rs",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "town01",
+            "fc": "px4",
+            "render": true,
+            "realtime_factor": 1.8483,
+            "sim_seconds": 48.012,
+            "wall_seconds": 25.976,
+            "frame_ms_mean": 8.541,
+            "frame_ms_p95": 11.061,
+            "mission": "PASS",
+            "gpu": {
+              "vram_peak_mib": 1386.0,
+              "util_mean_pct": 58.4,
+              "power_mean_w": 46.4,
+              "samples": 84
+            },
+            "frame60_ms": {
+              "mean": 8.895,
+              "p95": 12.973,
+              "n": 2581
+            },
+            "rs_status": {
+              "steps": 12001,
+              "actuator_messages": 11983,
+              "heartbeats_sent": 26,
+              "lockstep_timeouts": 0,
+              "connected": true,
+              "rx_messages": 11985,
+              "tx_messages": 24026,
+              "crc_errors": 0,
+              "io_errors": 0,
+              "tx_dropped": 0
+            },
+            "per_sim_second_ms": {
+              "read_state": 95.111,
+              "apply": 113.303,
+              "mavlink_wait": 1.006,
+              "rs_compute": 5.353,
+              "python_total": 214.774,
+              "python_compute": 213.767
+            },
+            "per_frame_ms": {
+              "frame": 8.893566666666667,
+              "python": 3.5627833333333334,
+              "wait_px4": 0.016766666666666666
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 1.585,
+              "rs_compute": 0.089,
+              "apply": 1.888
+            },
+            "rs_core_per_frame_ms": {
+              "state": 0.0005,
+              "dynamics": 0.0006,
+              "mavlink_wait": 0.0168,
+              "mavlink_send": 0.0561,
+              "sensors": 0.0126,
+              "sim_state": 0.0008,
+              "step": 0.0974
+            },
+            "python_share_of_frame": 0.4006
+          }
+        ],
+        "realtime_factor_mean": 1.8483,
+        "frame60_ms_mean": {
+          "mean": 8.895,
+          "p95": 12.973
+        },
+        "gpu_mean": {
+          "vram_peak_mib": 1386.0,
+          "util_mean_pct": 58.4,
+          "power_mean_w": 46.4
+        },
+        "per_frame_ms_mean": {
+          "frame": 8.894,
+          "python": 3.563,
+          "wait_px4": 0.017
+        }
+      },
+      "P3": {
+        "runs": [
+          {
+            "receipt": "profrs-P3-20261207-211019",
+            "impl": "rs",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "town01",
+            "fc": "px4",
+            "render": false,
+            "realtime_factor": 2.403,
+            "sim_seconds": 48.492,
+            "wall_seconds": 20.18,
+            "frame_ms_mean": 1.645,
+            "frame_ms_p95": 1.779,
+            "mission": "PASS",
+            "gpu": {
+              "vram_peak_mib": 1412.0,
+              "util_mean_pct": 1.5,
+              "power_mean_w": 16.7,
+              "samples": 73
+            },
+            "frame60_ms": {
+              "mean": 6.852,
+              "p95": 8.255,
+              "n": 2610
+            },
+            "rs_status": {
+              "steps": 12121,
+              "actuator_messages": 12102,
+              "heartbeats_sent": 21,
+              "lockstep_timeouts": 0,
+              "connected": true,
+              "rx_messages": 12104,
+              "tx_messages": 24261,
+              "crc_errors": 0,
+              "io_errors": 0,
+              "tx_dropped": 0
+            },
+            "per_sim_second_ms": {
+              "read_state": 97.441,
+              "apply": 107.759,
+              "mavlink_wait": 1.145,
+              "rs_compute": 5.604,
+              "python_total": 211.949,
+              "python_compute": 210.804
+            },
+            "per_frame_ms": {
+              "frame": 6.85225,
+              "python": 3.5134,
+              "wait_px4": 0.019083333333333334
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 1.624,
+              "rs_compute": 0.093,
+              "apply": 1.796
+            },
+            "rs_core_per_frame_ms": {
+              "state": 0.0004,
+              "dynamics": 0.0008,
+              "mavlink_wait": 0.0191,
+              "mavlink_send": 0.0581,
+              "sensors": 0.014,
+              "sim_state": 0.001,
+              "step": 0.1041
+            },
+            "python_share_of_frame": 0.5127
+          }
+        ],
+        "realtime_factor_mean": 2.403,
+        "frame60_ms_mean": {
+          "mean": 6.852,
+          "p95": 8.255
+        },
+        "gpu_mean": {
+          "vram_peak_mib": 1412.0,
+          "util_mean_pct": 1.5,
+          "power_mean_w": 16.7
+        },
+        "per_frame_ms_mean": {
+          "frame": 6.852,
+          "python": 3.513,
+          "wait_px4": 0.019,
+          "physics_kit": 3.32
+        }
+      },
+      "P4": {
+        "runs": [
+          {
+            "receipt": "profrs-P4-20261207-211109",
+            "impl": "rs",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "town01",
+            "fc": "fixed",
+            "render": true,
+            "realtime_factor": 1.9497,
+            "sim_seconds": 60.012,
+            "wall_seconds": 30.779,
+            "frame_ms_mean": 8.139,
+            "frame_ms_p95": 9.546,
+            "mission": null,
+            "gpu": null,
+            "frame60_ms": {
+              "mean": 8.487,
+              "p95": 11.548,
+              "n": 3301
+            },
+            "rs_status": {
+              "steps": 15001,
+              "actuator_messages": 0,
+              "heartbeats_sent": 0,
+              "lockstep_timeouts": 0,
+              "connected": false,
+              "rx_messages": null,
+              "tx_messages": null,
+              "crc_errors": null,
+              "io_errors": null,
+              "tx_dropped": null
+            },
+            "per_sim_second_ms": {
+              "read_state": 89.402,
+              "apply": 104.769,
+              "mavlink_wait": 0.0,
+              "rs_compute": 1.716,
+              "python_total": 195.887,
+              "python_compute": 195.887
+            },
+            "per_frame_ms": {
+              "frame": 8.485166666666666,
+              "python": 3.2647833333333334,
+              "wait_px4": 0.0
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 1.49,
+              "rs_compute": 0.029,
+              "apply": 1.746
+            },
+            "rs_core_per_frame_ms": {
+              "state": 0.0004,
+              "dynamics": 0.0005,
+              "mavlink_wait": 0.0,
+              "mavlink_send": 0.0,
+              "sensors": 0.0116,
+              "sim_state": 0.0008,
+              "step": 0.0215
+            },
+            "python_share_of_frame": 0.3848
+          },
+          {
+            "receipt": "profrs4-P4-20261207-212041",
+            "impl": "rs",
+            "res": [
+              1280,
+              720
+            ],
+            "scene": "town01",
+            "fc": "fixed",
+            "render": true,
+            "realtime_factor": 1.7883,
+            "sim_seconds": 60.012,
+            "wall_seconds": 33.558,
+            "frame_ms_mean": 8.926,
+            "frame_ms_p95": 11.344,
+            "mission": null,
+            "gpu": {
+              "vram_peak_mib": 1485.0,
+              "util_mean_pct": 24.3,
+              "power_mean_w": 24.3,
+              "samples": 253
+            },
+            "frame60_ms": {
+              "mean": 9.306,
+              "p95": 12.296,
+              "n": 3301
+            },
+            "rs_status": {
+              "steps": 15001,
+              "actuator_messages": 0,
+              "heartbeats_sent": 0,
+              "lockstep_timeouts": 0,
+              "connected": false,
+              "rx_messages": null,
+              "tx_messages": null,
+              "crc_errors": null,
+              "io_errors": null,
+              "tx_dropped": null
+            },
+            "per_sim_second_ms": {
+              "read_state": 101.541,
+              "apply": 119.519,
+              "mavlink_wait": 0.0,
+              "rs_compute": 1.875,
+              "python_total": 222.935,
+              "python_compute": 222.935
+            },
+            "per_frame_ms": {
+              "frame": 9.3049,
+              "python": 3.7155833333333335,
+              "wait_px4": 0.0
+            },
+            "python_parts_per_frame_ms": {
+              "read_state": 1.692,
+              "rs_compute": 0.031,
+              "apply": 1.992
+            },
+            "rs_core_per_frame_ms": {
+              "state": 0.0005,
+              "dynamics": 0.0006,
+              "mavlink_wait": 0.0,
+              "mavlink_send": 0.0,
+              "sensors": 0.0125,
+              "sim_state": 0.0009,
+              "step": 0.0232
+            },
+            "python_share_of_frame": 0.3993
+          }
+        ],
+        "realtime_factor_mean": 1.869,
+        "frame60_ms_mean": {
+          "mean": 8.896,
+          "p95": 11.922
+        },
+        "gpu_mean": {
+          "vram_peak_mib": 1485.0,
+          "util_mean_pct": 24.3,
+          "power_mean_w": 24.3
+        },
+        "per_frame_ms_mean": {
+          "frame": 8.895,
+          "python": 3.49,
+          "wait_px4": 0.0
+        }
+      }
+    }
+  },
+  "impl_compare": {
+    "P1": {
+      "impls": [
+        "py",
+        "rs",
+        "kit"
+      ],
+      "realtime_factor": [
+        1.2468,
+        1.7126,
+        2.0535
+      ],
+      "realtime_speedup_vs_py": [
+        1.0,
+        1.374,
+        1.647
+      ],
+      "frame_ms": [
+        13.311,
+        9.79,
+        8.067
+      ],
+      "frame_p95_ms": [
+        19.477,
+        15.359,
+        12.296
+      ],
+      "callback_compute_ms": [
+        7.816,
+        3.652,
+        0.089
+      ]
+    },
+    "P2": {
+      "impls": [
+        "py",
+        "rs",
+        "kit"
+      ],
+      "realtime_factor": [
+        1.1698,
+        1.8842,
+        1.9786
+      ],
+      "realtime_speedup_vs_py": [
+        1.0,
+        1.611,
+        1.691
+      ],
+      "frame_ms": [
+        14.187,
+        8.807,
+        8.378
+      ],
+      "frame_p95_ms": [
+        19.943,
+        12.064,
+        12.204
+      ],
+      "callback_compute_ms": [
+        8.359,
+        3.527,
+        0.089
+      ]
+    },
+    "P3": {
+      "impls": [
+        "py",
+        "rs",
+        "kit"
+      ],
+      "realtime_factor": [
+        1.3516,
+        2.403,
+        4.7588
+      ],
+      "realtime_speedup_vs_py": [
+        1.0,
+        1.778,
+        3.521
+      ],
+      "frame_ms": [
+        12.268,
+        6.852,
+        3.451
+      ],
+      "frame_p95_ms": [
+        15.596,
+        8.255,
+        5.291
+      ],
+      "callback_compute_ms": [
+        8.068,
+        3.513,
+        0.109
+      ]
+    },
+    "P4": {
+      "impls": [
+        "py",
+        "rs",
+        "kit"
+      ],
+      "realtime_factor": [
+        1.3212,
+        1.869,
+        1.9934
+      ],
+      "realtime_speedup_vs_py": [
+        1.0,
+        1.415,
+        1.509
+      ],
+      "frame_ms": [
+        12.575,
+        8.895,
+        8.328
+      ],
+      "frame_p95_ms": [
+        17.663,
+        11.922,
+        11.577
+      ],
+      "callback_compute_ms": [
+        6.977,
+        3.49,
+        0.037
+      ]
+    }
+  },
+  "render_sweep_P2": {
+    "kit": {
+      "640x360": {
+        "runs": [
+          "sw-kit-640-P2-20261207-215256"
+        ],
+        "realtime_factor": 3.1945,
+        "frame60_ms": {
+          "mean": 5.159,
+          "p95": 8.06,
+          "n": 2754
+        },
+        "callback_compute_ms": 0.075,
+        "gpu": {
+          "vram_peak_mib": 1259.0,
+          "util_mean_pct": 43.3,
+          "power_mean_w": 34.8,
+          "samples": 63
+        },
+        "mission": "PASS"
+      },
+      "1280x720": {
+        "runs": [
+          "profkit-P2-20261207-213636",
+          "profkit-P2-20261207-213754",
+          "profkit-P2-20261207-214054"
+        ],
+        "realtime_factor": 1.9786,
+        "frame60_ms": {
+          "mean": 8.378,
+          "p95": 12.204
+        },
+        "callback_compute_ms": 0.089,
+        "gpu": {
+          "vram_peak_mib": 1495.0,
+          "util_mean_pct": 61.3,
+          "power_mean_w": 47.1
+        },
+        "mission": "PASS"
+      },
+      "1920x1080": {
+        "runs": [
+          "sw-kit-1920-P2-20261207-215621"
+        ],
+        "realtime_factor": 0.9866,
+        "frame60_ms": {
+          "mean": 16.861,
+          "p95": 21.959,
+          "n": 2639
+        },
+        "callback_compute_ms": 0.168,
+        "gpu": {
+          "vram_peak_mib": 1828.0,
+          "util_mean_pct": 75.7,
+          "power_mean_w": 56.1,
+          "samples": 131
+        },
+        "mission": "PASS"
+      },
+      "2560x1440": {
+        "runs": [
+          "sw-kit-2560-P2-20261207-220136"
+        ],
+        "realtime_factor": 0.5758,
+        "frame60_ms": {
+          "mean": 28.947,
+          "p95": 31.623,
+          "n": 2581
+        },
+        "callback_compute_ms": 0.272,
+        "gpu": {
+          "vram_peak_mib": 2411.0,
+          "util_mean_pct": 84.6,
+          "power_mean_w": 60.0,
+          "samples": 199
+        },
+        "mission": "PASS"
+      }
+    },
+    "py": {
+      "640x360": {
+        "runs": [
+          "sw-py-640-P2-20261207-215050"
+        ],
+        "realtime_factor": 1.2166,
+        "frame60_ms": {
+          "mean": 13.699,
+          "p95": 19.36,
+          "n": 2639
+        },
+        "callback_compute_ms": 8.015,
+        "gpu": {
+          "vram_peak_mib": 1256.0,
+          "util_mean_pct": 27.1,
+          "power_mean_w": 24.1,
+          "samples": 113
+        },
+        "mission": "PASS"
+      },
+      "1280x720": {
+        "runs": [
+          "prof-P2-20261207-205903",
+          "profpy2-P2-20261207-211430"
+        ],
+        "realtime_factor": 1.1698,
+        "frame60_ms": {
+          "mean": 14.188,
+          "p95": 19.943
+        },
+        "callback_compute_ms": 8.359,
+        "gpu": {
+          "vram_peak_mib": 1487.0,
+          "util_mean_pct": 43.5,
+          "power_mean_w": 39.9
+        },
+        "mission": "PASS"
+      },
+      "1920x1080": {
+        "runs": [
+          "sw-py-1920-P2-20261207-215341"
+        ],
+        "realtime_factor": 1.0021,
+        "frame60_ms": {
+          "mean": 16.621,
+          "p95": 20.354,
+          "n": 2639
+        },
+        "callback_compute_ms": 8.016,
+        "gpu": {
+          "vram_peak_mib": 1749.0,
+          "util_mean_pct": 75.6,
+          "power_mean_w": 55.6,
+          "samples": 130
+        },
+        "mission": "PASS"
+      },
+      "2560x1440": {
+        "runs": [
+          "sw-py-2560-P2-20261207-215740"
+        ],
+        "realtime_factor": 0.5761,
+        "frame60_ms": {
+          "mean": 28.958,
+          "p95": 32.207,
+          "n": 2581
+        },
+        "callback_compute_ms": 9.252,
+        "gpu": {
+          "vram_peak_mib": 2122.0,
+          "util_mean_pct": 83.0,
+          "power_mean_w": 59.4,
+          "samples": 202
+        },
+        "mission": "PASS"
+      }
+    },
+    "rs": {
+      "640x360": {
+        "runs": [
+          "sw-rs-640-P2-20261207-215200"
+        ],
+        "realtime_factor": 1.9292,
+        "frame60_ms": {
+          "mean": 8.583,
+          "p95": 11.323,
+          "n": 2639
+        },
+        "callback_compute_ms": 3.474,
+        "gpu": {
+          "vram_peak_mib": 1358.0,
+          "util_mean_pct": 32.2,
+          "power_mean_w": 30.7,
+          "samples": 83
+        },
+        "mission": "PASS"
+      },
+      "1280x720": {
+        "runs": [
+          "profrs-P2-20261207-210925",
+          "profrs2-P2-20261207-211542",
+          "l2ref-rs-P2-20261207-213854",
+          "l2ref-rs-P2-20261207-213958"
+        ],
+        "realtime_factor": 1.8842,
+        "frame60_ms": {
+          "mean": 8.807,
+          "p95": 12.064
+        },
+        "callback_compute_ms": 3.527,
+        "gpu": {
+          "vram_peak_mib": 1756.0,
+          "util_mean_pct": 58.6,
+          "power_mean_w": 47.1
+        },
+        "mission": "PASS"
+      },
+      "1920x1080": {
+        "runs": [
+          "sw-rs-1920-P2-20261207-215500"
+        ],
+        "realtime_factor": 0.9925,
+        "frame60_ms": {
+          "mean": 16.778,
+          "p95": 19.893,
+          "n": 2639
+        },
+        "callback_compute_ms": 3.848,
+        "gpu": {
+          "vram_peak_mib": 1951.0,
+          "util_mean_pct": 73.3,
+          "power_mean_w": 54.6,
+          "samples": 134
+        },
+        "mission": "PASS"
+      },
+      "2560x1440": {
+        "runs": [
+          "sw-rs-2560-P2-20261207-215935"
+        ],
+        "realtime_factor": 0.5371,
+        "frame60_ms": {
+          "mean": 31.075,
+          "p95": 55.798,
+          "n": 2581
+        },
+        "callback_compute_ms": 6.067,
+        "gpu": {
+          "vram_peak_mib": 2362.0,
+          "util_mean_pct": 78.9,
+          "power_mean_w": 57.5,
+          "samples": 216
+        },
+        "mission": "PASS"
+      }
+    }
+  },
+  "render_pipeline_ms": {
+    "640x360": 5.159,
+    "1280x720": 8.378,
+    "1920x1080": 16.861,
+    "2560x1440": 28.947
+  },
+  "pyspy_P2": {
+    "py": {
+      "receipt": "prof-P2spy-20261207-210147",
+      "samples_total": 5417,
+      "samples_main_loop": 3758,
+      "samples_physics_callback": 1594,
+      "physics_callback_share_of_main_loop": 0.4242,
+      "inclusive_share_of_callback": [
+        {
+          "frame": "Vehicle._physics_step (pegasus/simulator/logic/vehicles/vehicle.py)",
+          "share": 1.0
+        },
+        {
+          "frame": "_wrap.<locals>.wrapped (prof.py)",
+          "share": 1.0
+        },
+        {
+          "frame": "Multirotor.update (pegasus/simulator/logic/vehicles/multirotor.py)",
+          "share": 0.3256
+        },
+        {
+          "frame": "Vehicle.update_sensors (pegasus/simulator/logic/vehicles/vehicle.py)",
+          "share": 0.3243
+        },
+        {
+          "frame": "Sensor.update_at_rate.<locals>.wrapper (pegasus/simulator/logic/sensors/sensor.py)",
+          "share": 0.3143
+        },
+        {
+          "frame": "Vehicle.update_state (pegasus/simulator/logic/vehicles/vehicle.py)",
+          "share": 0.2691
+        },
+        {
+          "frame": "RigidPrim.get_world_poses (prims/impl/rigid_prim.py)",
+          "share": 0.1286
+        },
+        {
+          "frame": "Magnetometer.update (pegasus/simulator/logic/sensors/magnetometer.py)",
+          "share": 0.1242
+        },
+        {
+          "frame": "array.__getitem__ (warp/_src/types.py)",
+          "share": 0.1236
+        },
+        {
+          "frame": "IMU.update (pegasus/simulator/logic/sensors/imu.py)",
+          "share": 0.1217
+        },
+        {
+          "frame": "RigidPrim.apply_forces_and_torques_at_pos (prims/impl/rigid_prim.py)",
+          "share": 0.1066
+        },
+        {
+          "frame": "PX4MavlinkBackend.update (pegasus/simulator/logic/backends/px4_mavlink_backend.py)",
+          "share": 0.0997
+        },
+        {
+          "frame": "Rotation.apply (scipy/spatial/transform/_rotation.py)",
+          "share": 0.0885
+        },
+        {
+          "frame": "Articulation.set_dof_velocities (prims/impl/articulation.py)",
+          "share": 0.0778
+        },
+        {
+          "frame": "array.__init__ (warp/_src/types.py)",
+          "share": 0.0747
+        },
+        {
+          "frame": "copy (warp/_src/context.py)",
+          "share": 0.074
+        },
+        {
+          "frame": "Multirotor.handle_propeller_visuals (pegasus/simulator/logic/vehicles/multirotor.py)",
+          "share": 0.0709
+        },
+        {
+          "frame": "Vehicle.update_sim_state (pegasus/simulator/logic/vehicles/vehicle.py)",
+          "share": 0.0646
+        },
+        {
+          "frame": "PX4MavlinkBackend.update_state (pegasus/simulator/logic/backends/px4_mavlink_backend.py)",
+          "share": 0.0596
+        },
+        {
+          "frame": "Rotation.__mul__ (scipy/spatial/transform/_rotation.py)",
+          "share": 0.0596
+        },
+        {
+          "frame": "RigidPrim.get_velocities (prims/impl/rigid_prim.py)",
+          "share": 0.0533
+        },
+        {
+          "frame": "broadcast_to (utils/impl/ops.py)",
+          "share": 0.0527
+        },
+        {
+          "frame": "Rotation.inv (scipy/spatial/transform/_rotation.py)",
+          "share": 0.0514
+        },
+        {
+          "frame": "array._init_from_data (warp/_src/types.py)",
+          "share": 0.0445
+        },
+        {
+          "frame": "PX4MavlinkBackend.poll_mavlink_messages (pegasus/simulator/logic/backends/px4_mavlink_backend.py)",
+          "share": 0.0433
+        }
+      ],
+      "self_share_of_callback": [
+        {
+          "frame": "array.__getitem__ (warp/_src/types.py)",
+          "share": 0.0841
+        },
+        {
+          "frame": "Rotation.apply (scipy/spatial/transform/_rotation.py)",
+          "share": 0.0496
+        },
+        {
+          "frame": "Rotation.inv (scipy/spatial/transform/_rotation.py)",
+          "share": 0.0477
+        },
+        {
+          "frame": "copy (warp/_src/context.py)",
+          "share": 0.0402
+        },
+        {
+          "frame": "IMU.update (pegasus/simulator/logic/sensors/imu.py)",
+          "share": 0.0339
+        },
+        {
+          "frame": "Rotation.__mul__ (scipy/spatial/transform/_rotation.py)",
+          "share": 0.0332
+        },
+        {
+          "frame": "array._init_from_data (warp/_src/types.py)",
+          "share": 0.0307
+        },
+        {
+          "frame": "Magnetometer.update (pegasus/simulator/logic/sensors/magnetometer.py)",
+          "share": 0.0307
+        },
+        {
+          "frame": "reprojection (pegasus/simulator/logic/sensors/geo_mag_utils.py)",
+          "share": 0.0301
+        },
+        {
+          "frame": "GPS.update (pegasus/simulator/logic/sensors/gps.py)",
+          "share": 0.0263
+        },
+        {
+          "frame": "log_info (carb/__init__.py)",
+          "share": 0.0257
+        },
+        {
+          "frame": "QuadraticThrustCurve.update (pegasus/simulator/logic/thrusters/quadratic_thrust_curve.py)",
+          "share": 0.0245
+        },
+        {
+          "frame": "Barometer.update (pegasus/simulator/logic/sensors/barometer.py)",
+          "share": 0.0238
+        },
+        {
+          "frame": "_promote (scipy/spatial/transform/_rotation.py)",
+          "share": 0.022
+        },
+        {
+          "frame": "array.__init__ (warp/_src/types.py)",
+          "share": 0.0182
+        }
+      ]
+    },
+    "rs": {
+      "receipt": "profrs-P2spy-20261207-211334",
+      "samples_total": 3340,
+      "samples_main_loop": 1928,
+      "samples_physics_callback": 534,
+      "physics_callback_share_of_main_loop": 0.277,
+      "inclusive_share_of_callback": [
+        {
+          "frame": "RsMultirotor._physics_step (fly.py)",
+          "share": 1.0
+        },
+        {
+          "frame": "RigidPrim.apply_forces_and_torques_at_pos (prims/impl/rigid_prim.py)",
+          "share": 0.309
+        },
+        {
+          "frame": "RigidPrim.get_world_poses (prims/impl/rigid_prim.py)",
+          "share": 0.2996
+        },
+        {
+          "frame": "array.__getitem__ (warp/_src/types.py)",
+          "share": 0.2884
+        },
+        {
+          "frame": "array.__init__ (warp/_src/types.py)",
+          "share": 0.2154
+        },
+        {
+          "frame": "copy (warp/_src/context.py)",
+          "share": 0.191
+        },
+        {
+          "frame": "array._init_from_data (warp/_src/types.py)",
+          "share": 0.1592
+        },
+        {
+          "frame": "Articulation.set_dof_velocities (prims/impl/articulation.py)",
+          "share": 0.1348
+        },
+        {
+          "frame": "broadcast_to (utils/impl/ops.py)",
+          "share": 0.1348
+        },
+        {
+          "frame": "RigidPrim.get_velocities (prims/impl/rigid_prim.py)",
+          "share": 0.1311
+        },
+        {
+          "frame": "noncontiguous_array_base.contiguous (warp/_src/types.py)",
+          "share": 0.1067
+        },
+        {
+          "frame": "array.numpy (warp/_src/types.py)",
+          "share": 0.0524
+        },
+        {
+          "frame": "array._init_new (warp/_src/types.py)",
+          "share": 0.0393
+        },
+        {
+          "frame": "empty (warp/_src/context.py)",
+          "share": 0.0375
+        },
+        {
+          "frame": "RigidBodyView.apply_forces_and_torques_at_position (tensors/api.py)",
+          "share": 0.0356
+        },
+        {
+          "frame": "empty_like (warp/_src/context.py)",
+          "share": 0.0318
+        },
+        {
+          "frame": "zeros (warp/_src/context.py)",
+          "share": 0.0318
+        },
+        {
+          "frame": "array.__ctype__ (warp/_src/types.py)",
+          "share": 0.03
+        },
+        {
+          "frame": "_broadcast_to (numpy/lib/_stride_tricks_impl.py)",
+          "share": 0.0281
+        },
+        {
+          "frame": "resolve_indices (utils/impl/ops.py)",
+          "share": 0.0281
+        },
+        {
+          "frame": "indexedarray.__ctype__ (warp/_src/types.py)",
+          "share": 0.0243
+        },
+        {
+          "frame": "array.to (warp/_src/types.py)",
+          "share": 0.0225
+        },
+        {
+          "frame": "type_size_in_bytes (warp/_src/types.py)",
+          "share": 0.0169
+        },
+        {
+          "frame": "indexedarray.__init__ (warp/_src/types.py)",
+          "share": 0.0169
+        },
+        {
+          "frame": "get_current_backend (utils/impl/backend.py)",
+          "share": 0.0131
+        }
+      ],
+      "self_share_of_callback": [
+        {
+          "frame": "array.__getitem__ (warp/_src/types.py)",
+          "share": 0.191
+        },
+        {
+          "frame": "array._init_from_data (warp/_src/types.py)",
+          "share": 0.1049
+        },
+        {
+          "frame": "copy (warp/_src/context.py)",
+          "share": 0.1049
+        },
+        {
+          "frame": "RsMultirotor._physics_step (fly.py)",
+          "share": 0.073
+        },
+        {
+          "frame": "array._init_new (warp/_src/types.py)",
+          "share": 0.0393
+        },
+        {
+          "frame": "array.numpy (warp/_src/types.py)",
+          "share": 0.0375
+        },
+        {
+          "frame": "array.__init__ (warp/_src/types.py)",
+          "share": 0.0337
+        },
+        {
+          "frame": "RigidPrim.get_world_poses (prims/impl/rigid_prim.py)",
+          "share": 0.0337
+        },
+        {
+          "frame": "empty (warp/_src/context.py)",
+          "share": 0.0318
+        },
+        {
+          "frame": "broadcast_to (utils/impl/ops.py)",
+          "share": 0.03
+        },
+        {
+          "frame": "_broadcast_to (numpy/lib/_stride_tricks_impl.py)",
+          "share": 0.0281
+        },
+        {
+          "frame": "array.__ctype__ (warp/_src/types.py)",
+          "share": 0.0243
+        },
+        {
+          "frame": "indexedarray.__ctype__ (warp/_src/types.py)",
+          "share": 0.0187
+        },
+        {
+          "frame": "zeros (warp/_src/context.py)",
+          "share": 0.0187
+        },
+        {
+          "frame": "type_size_in_bytes (warp/_src/types.py)",
+          "share": 0.0169
+        }
+      ]
+    }
+  },
+  "other_gpu_processes_at_start": [],
+  "result": "PASS"
+}

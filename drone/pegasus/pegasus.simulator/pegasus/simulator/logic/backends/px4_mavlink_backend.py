@@ -218,6 +218,9 @@ class PX4MavlinkBackendConfig(BackendConfig):
         self.connection_type = self.config.get("connection_type", "tcpin")
         self.connection_ip = self.config.get("connection_ip", "localhost")
         self.connection_baseport = self.config.get("connection_baseport", 4560)
+        # Isaac 6.2 移植：可直接給完整連線字串（例如序列埠 /dev/ttyACM0）與 baud，HITL 用
+        self.connection_string = self.config.get("connection_string", None)
+        self.connection_baud = self.config.get("connection_baud", 115200)
 
         # Configure whether to launch px4 in the background automatically or not for every vehicle launched
         self.px4_autolaunch: bool = self.config.get("px4_autolaunch", True)
@@ -263,6 +266,8 @@ class PX4MavlinkBackend(Backend):
             + ":"
             + str(self.config.connection_baseport + self.config.vehicle_id)
         )
+        if self.config.connection_string:
+            self._connection_port = self.config.connection_string
 
         # Check if we need to autolaunch px4 in the background or not
         self.px4_autolaunch: bool = self.config.px4_autolaunch
@@ -550,7 +555,7 @@ class PX4MavlinkBackend(Backend):
 
         # Restart the connection
         carb.log_info(f"Connection to backend at {self._connection_port}")
-        self._connection = mavutil.mavlink_connection(self._connection_port)
+        self._connection = mavutil.mavlink_connection(self._connection_port, baud=self.config.connection_baud)
 
         # Auxiliar variables to handle the lockstep between receiving sensor data and actuator control
         self._received_first_actuator: bool = False
@@ -650,6 +655,9 @@ class PX4MavlinkBackend(Backend):
 
             # Check if we do not need to wait for an actuator message or we just received actuator input
             # If so, break out of the infinite loop
+            # Isaac 6.2 移植：不等 lockstep 時把佇列讀空，只採最後一則致動命令（原版每步只讀一則，佇列會越積越多）
+            if not needs_to_wait_for_actuator and msg is not None:
+                continue
             if not needs_to_wait_for_actuator or self._received_actuator:
                 break
 
@@ -835,7 +843,8 @@ class PX4MavlinkBackend(Backend):
 
         # Check if the vehicle is armed - Note: here we have to add a +1 since the code for armed is 128, but
         # pymavlink is return 129 (the end of the buffer)
-        if mode == mavutil.mavlink.MAV_MODE_FLAG_SAFETY_ARMED + 1:
+        # Isaac 6.2 移植：原版要求 mode 剛好等於 129，HITL 時 mode 帶其他旗標（上游 issue #149），改成位元判斷
+        if mode & mavutil.mavlink.MAV_MODE_FLAG_SAFETY_ARMED:
 
             carb.log_info("Parsing control input")
 

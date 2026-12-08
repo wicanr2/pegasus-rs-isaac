@@ -1,0 +1,90 @@
+{
+  "item": "sitl-town01-rs",
+  "receipt": "sitl-town01-rs-20261207-212636",
+  "result": "PASS",
+  "checks": {
+    "mission_pass": true,
+    "alt_ok": true,
+    "square_ok": true,
+    "landed": true,
+    "video": true
+  },
+  "truth_enu": {
+    "home_enu": [
+      168.0,
+      -62.0
+    ],
+    "airborne_sim_seconds": 35.65,
+    "max_alt_m": 2.092,
+    "east_span_m": 5.228,
+    "north_span_m": 5.202,
+    "near_home_at_alt_sim_seconds": 11.09,
+    "corner_min_dist_m": {
+      "north": 0.152,
+      "north_east": 0.145,
+      "east": 0.12
+    },
+    "hover_alt_range_m": [
+      1.503,
+      2.078
+    ]
+  },
+  "final_alt_m": 0.052,
+  "gpu": {
+    "vram_peak_mib": 1852.0,
+    "util_mean_pct": 63.3,
+    "power_mean_w": 47.1,
+    "samples": 163
+  },
+  "isaac": {
+    "scene": "town01",
+    "fc": "px4",
+    "lockstep": true,
+    "render": true,
+    "video": true,
+    "physics_dt": 0.004,
+    "rendering_dt": 0.016666666666666666,
+    "sim_seconds": 48.012,
+    "wall_seconds": 52.642,
+    "realtime_factor": 0.9121,
+    "frames": 3000,
+    "frame_ms_mean": 11.866,
+    "frame_ms_p95": 15.134,
+    "video_frames": 1499
+  },
+  "mission": {
+    "result": "PASS",
+    "error": null,
+    "reached": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "items": 7,
+    "wall_seconds": 78.9,
+    "first_event_wall_s": {
+      "px4_heartbeat": 28.62,
+      "arm_accepted": 32.65,
+      "armed": 32.88,
+      "disarmed": 78.93
+    }
+  },
+  "video": {
+    "repo_path": "docs/videos/sitl-town01-rs.mp4",
+    "bytes": 3114510,
+    "sha256": "e1f2537f40d0fc50f0ff68a03bda90aed98860969a58f768cb7010e40cb902f7"
+  },
+  "images": {
+    "ct1-px4-sitl:v1.18.0": "sha256:51329cb7aa338b9b49e8aa549c6eb8745670ca1d645584abce4532504ba78cbb",
+    "ct1-mav:2.4.50": "sha256:36757d6479ee3ceaccb4b7747878f5d1b147a728297f8b18b81c72a8995f4c5d",
+    "ct1-isaac:6.2.0-mav": "sha256:1e8e41b00e08a49c56485bcef062ab0f2d832efd2b278f6979f3a4e2fa4116a7"
+  },
+  "px4_commit": "935addf1d6bec6e955b155494a52e7eb4b750eb3",
+  "notes": [
+    "Town01（自轉 USD）起飛點 ENU (168, −62)，fly.py --impl rs，PX4 v1.18.0 SITL lockstep，追蹤相機每 2 幀存一張（30 fps）；即時率含取像與 JPEG 編碼。"
+  ]
+}

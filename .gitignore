@@ -1,0 +1,21 @@
+# 編輯器暫存
+*.swp
+*~
+__pycache__/
+
+# Rust 建置產物與 crate 快取
+rust/target/
+rust/pegasus-rs/target/
+rust/pegasus-rs/.cargo-home/
+rust/pegasus-kit/target/
+rust/pegasus-kit/.cargo-home/
+
+# pegasus-rs 第 1 級的 Python 擴充模組（tools/build.sh 產生）
+rust/pegasus-rs/py/*.so
+# pegasus-kit 第 2 級的共用程式庫（tools/build.sh 產生）
+rust/pegasus-kit/out/
+# 第 2 級建置用的 Kit 標頭與 packman 套件（NVIDIA 授權，不進版控）
+rust/pegasus-kit/vendor/
+
+# 執行輸出
+receipts/

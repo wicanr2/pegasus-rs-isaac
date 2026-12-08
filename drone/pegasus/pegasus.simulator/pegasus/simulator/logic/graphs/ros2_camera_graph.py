@@ -10,7 +10,7 @@ from isaacsim.core.utils import stage
 import omni.graph.core as og
 from isaacsim.core.utils.prims import is_prim_path_valid
 from isaacsim.core.utils.prims import set_targets
-from omni.isaac.sensor import Camera
+from isaacsim.sensors.camera import Camera  # Isaac 6.2 移植：omni.isaac.sensor 在 Isaac 6.2 已移除
 
 from pegasus.simulator.logic.graphs import Graph
 from pegasus.simulator.logic.vehicles import Vehicle

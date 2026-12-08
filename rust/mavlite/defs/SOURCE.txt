@@ -1,0 +1,5 @@
+來源：https://github.com/mavlink/mavlink commit 3c74ee39f7312995fab26d5ecbf9152c200788dc
+
+c559afd807b72bde3794da9e19f217378d51b146e23d8fb8b8fed542a4169117  common.xml
+0c08a5be4a858910ac02111a51551e0b8fa2088675a5ca0a48dfd7792fa94018  standard.xml
+7b1e79a1cadedb618042a3f78c09a76ef1f7440df71fa179e647001eeab7475b  minimal.xml
