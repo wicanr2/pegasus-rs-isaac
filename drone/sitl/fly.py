@@ -27,9 +27,12 @@ import time
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--out", required=True)
-ap.add_argument("--scene", choices=["empty", "town01"], default="empty")
+ap.add_argument("--scene", choices=["empty", "town01", "town01-carla"], default="empty",
+                help="town01：自轉的方塊版；town01-carla：CARLA 資產版（自帶太陽與天光，轉檔工具不在本 repo）")
 ap.add_argument("--town01-usd", default="")
 ap.add_argument("--spawn", type=float, nargs=3, default=[0.0, 0.0, 0.07], help="ENU 位置 m")
+ap.add_argument("--body-color", type=float, nargs=3, default=[0.92, 0.92, 0.92], metavar=("R", "G", "B"),
+                help="機身顏色（覆蓋 Iris 原本的深色材質，在 Town01 上才看得清楚）；任一值為負時保留原材質")
 ap.add_argument("--fc", choices=["px4", "serial", "tcp", "fixed"], default="px4")
 ap.add_argument("--impl", choices=["py", "rs", "kit"], default="py")
 ap.add_argument("--connection", default="/dev/ttyACM0")
@@ -58,7 +61,7 @@ import numpy as np  # noqa: E402
 import omni.timeline  # noqa: E402
 import omni.usd  # noqa: E402
 from isaacsim.core.api.world import World  # noqa: E402
-from pxr import Gf, Sdf, UsdGeom, UsdLux, UsdPhysics, UsdShade  # noqa: E402
+from pxr import Gf, Sdf, Usd, UsdGeom, UsdLux, UsdPhysics, UsdShade  # noqa: E402
 from scipy.spatial.transform import Rotation  # noqa: E402
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "pegasus" / "pegasus.simulator"))
@@ -217,12 +220,13 @@ def box(stage, path, center, size, mat, collide):
 
 
 def build_scene(stage):
-    dome = UsdLux.DomeLight.Define(stage, "/World/Light/dome")
-    dome.CreateIntensityAttr(250.0)
-    sun = UsdLux.DistantLight.Define(stage, "/World/Light/sun")
-    sun.CreateIntensityAttr(1200.0)
-    sun.CreateAngleAttr(0.5)
-    UsdGeom.Xformable(sun).AddRotateXYZOp().Set(Gf.Vec3f(-50.0, 20.0, 0.0))
+    if a.scene != "town01-carla":
+        dome = UsdLux.DomeLight.Define(stage, "/World/Light/dome")
+        dome.CreateIntensityAttr(250.0)
+        sun = UsdLux.DistantLight.Define(stage, "/World/Light/sun")
+        sun.CreateIntensityAttr(1200.0)
+        sun.CreateAngleAttr(0.5)
+        UsdGeom.Xformable(sun).AddRotateXYZOp().Set(Gf.Vec3f(-50.0, 20.0, 0.0))
     if a.scene == "empty":
         # 空地：100 m 見方的地面，每 5 m 一條深色格線，航線四角外側 1 m 放標記柱（不參與碰撞）
         g = material(stage, "/World/Looks/ground", (0.55, 0.57, 0.55))
@@ -239,6 +243,20 @@ def build_scene(stage):
             raise SystemExit(f"找不到 Town01 USD：{a.town01_usd}")
         prim = stage.DefinePrim("/World/Town01", "Xform")
         prim.GetReferences().AddReference(a.town01_usd)
+
+
+def paint_body(stage, root, rgb):
+    """把載具底下所有幾何綁到單色材質。Iris 的網格可能是 instanceable，先解除才能改綁定。"""
+    mat = material(stage, "/World/Looks/body", rgb)
+    n = 0
+    for prim in Usd.PrimRange(stage.GetPrimAtPath(root)):
+        if prim.IsInstance():
+            prim.SetInstanceable(False)
+    for prim in Usd.PrimRange(stage.GetPrimAtPath(root)):
+        if prim.IsA(UsdGeom.Gprim) or prim.GetTypeName() == "GeomSubset":
+            UsdShade.MaterialBindingAPI.Apply(prim).Bind(mat, UsdShade.Tokens.strongerThanDescendants)
+            n += 1
+    return n
 
 
 def look_at_wxyz(pos, target):
@@ -299,6 +317,8 @@ def main():
         vehicle = Multirotor("/World/quadrotor", ROBOTS["Iris"], 0, list(a.spawn),
                              Rotation.from_euler("XYZ", [0.0, 0.0, 0.0], degrees=True).as_quat(), config=cfg)
     rotor_ref = vehicle.rotor_reference if a.impl in ("rs", "kit") else (lambda: vehicle._backends[0].input_reference())
+    if min(a.body_color) >= 0:
+        print("BODY_PAINTED", paint_body(stage, "/World/quadrotor", a.body_color), flush=True)
 
     cam_path, annot, cam_xform = None, None, None
     if a.video:

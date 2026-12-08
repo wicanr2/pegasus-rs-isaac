@@ -1,6 +1,6 @@
 # pegasus-rs-isaac
 
-Pegasus Simulator v5.1.0 移植到 Isaac Sim 6.2，並把 Pegasus 每個物理步的計算改寫成 Rust（`pegasus-rs`）。在 Town01 場景、1280 × 720 渲染、PX4 v1.18.0 SITL lockstep 的條件下，每幀從 14.19 ms 降到 8.38 ms，即時率從 1.17 升到 1.98。改寫後物理步回呼每幀只剩 0.09 ms，每幀時間近似渲染管線；解析度到 1920 × 1080 以上，三種實作的每幀時間接近，由渲染決定。
+Pegasus Simulator v5.1.0 移植到 Isaac Sim 6.2，並把 Pegasus 每個物理步的計算改寫成 Rust（`pegasus-rs`）。在 Town01 場景、1280 × 720 渲染、PX4 v1.18.0 SITL lockstep 的條件下，每幀從 14.19 ms 降到 8.38 ms，即時率從 1.17 升到 1.98。改寫後物理步回呼每幀只剩 0.09 ms，每幀時間近似渲染管線；解析度到 1920 × 1080 以上，三種實作的每幀時間接近，由渲染決定。改用 CARLA 原本模型與材質的 Town01 時，渲染管線從 9.74 ms 升到 13.86 ms（同時段量測），kit 的即時率 1.19。
 
 ![Town01 加 pegasus-rs 第 1 級，PX4 SITL 飛航線](docs/images/sitl-town01-rs-t30s.png)
 
@@ -50,7 +50,7 @@ Isaac Sim 加 Pegasus 飛 PX4 四旋翼時，Pegasus 預設物理 250 Hz、渲�
 | P3 | Town01 USD | 關，只跑物理 | PX4 SITL，lockstep | 不渲染時的 CPU 路徑 |
 | P4 | Town01 USD | 開 | 不接飛控，旋翼固定轉速 | 去掉等待 PX4 |
 
-Town01 USD 是從 CARLA 1.0 的 Town01 自行轉出的簡化場景：OpenDRIVE 產生的路面網格（路面 33,430 個三角形、標線 66,528 個）加 6,783 個環境物件外框方塊，不含 CARLA 原本的模型與材質。
+Town01 USD 是從 CARLA 1.0 的 Town01 自行轉出的簡化場景：OpenDRIVE 產生的路面網格（路面 33,430 個三角形、標線 66,528 個）加 6,783 個環境物件外框方塊，不含 CARLA 原本的模型與材質。另一版用 CARLA 原本的模型、材質與貼圖，結果見「CARLA 資產版 Town01」一節。
 
 ## 實驗結果
 
@@ -97,6 +97,38 @@ P2 改變 Kit 視埠解析度（`fly.py --res`），每幀平均，單位 ms：
 - p = 59% 時 1 ÷ (1 − p) 是 2.43 倍，這是四部分依序執行的假設。因為重疊，1280 × 720 時 py 改寫的實際上限是每幀降到渲染管線為止，約 14.19 ÷ 8.38 = 1.69 倍，kit 已達到。
 - 1280 × 720 時 kit 的 GPU 使用率 61.3%。以使用率乘每幀估計，渲染管線 8.38 ms 中 GPU 忙約 5.1 ms，其餘是渲染端的 CPU 工作或等待。
 - 640 × 360 到 2560 × 1440 的 VRAM 峰值 1.2 到 2.4 GB。
+
+### CARLA 資產版 Town01
+
+另一版 Town01 從 CARLA 1.0 內容包擷取 Town01_Opt 原本的網格、材質、貼圖與擺放，轉成 USD：約 146 萬個三角形，原始關卡的 7,670 個擺放轉出 7,669 個（缺天空球，以天光取代）。用途是看場景複雜度對每幀的影響，並和 CARLA（UE 5.8）在同一視角比較渲染。擷取與轉換工具不在這個 repo。
+
+![同視角對照：左 CARLA 1.0 Epic，右 Isaac 6.2 RTX](docs/images/town01-carla-compare.jpg)
+
+左欄 CARLA 1.0（Epic 畫質，ClearNoon 天氣），右欄 Isaac 6.2（RTX 預設設定），1280 × 720、水平視角 90°，由上而下是起飛點斜視、起飛點朝東、起飛點朝北、俯視、市區。Isaac 沒有 CARLA 的雲、霧與遠山：遠山輪廓由 UE 材質在著色器內產生，打包版的材質沒有節點圖可轉。地形只用一種草地貼圖，路面貼花沒有轉。Isaac 畫面中的灰色小方塊是落地測試丟下的方塊。
+
+只渲染、不飛行，起飛點斜視，600 幀。兩邊都把每一幀影像交到用戶端：CARLA 是同步模式下 `world.tick()` 到用戶端收到影格（含 TCP 傳輸），Isaac 是 `world.step(render=True)` 加 rgb 標註器取像。
+
+| | CARLA 1.0 Epic | Isaac 6.2 RTX |
+| --- | --- | --- |
+| 每幀平均 | 29.82 ms | 33.99 ms |
+| 每幀 p50 | 27.33 ms | 33.85 ms |
+| 每幀 p95 | 51.96 ms | 35.88 ms |
+| VRAM 峰值 | 11,808 MiB | 3,882 MiB |
+
+PX4 SITL 飛同一條航線，P2 與 P3 的條件同上。方塊版在同一時段重跑當對照。
+
+| 每幀（ms） | 方塊版 P2 | CARLA 資產版 P2 | 方塊版 P3 | CARLA 資產版 P3 |
+| --- | --- | --- | --- | --- |
+| py | 21.01 | 19.27 | 16.16 | 16.23 |
+| rs | 12.94 | 14.44 | 9.27 | 9.44 |
+| kit | 9.74 | 13.86 | 4.84 | 4.55 |
+
+- 不渲染時兩個場景每幀相同，CARLA 資產版的三角網格碰撞體沒有拖慢 PhysX。
+- 開渲染後差在渲染管線：kit 的 P2 每幀近似渲染管線，從 9.74 ms 升到 13.86 ms，仍在 16.67 ms 內。rs 的 CPU 路徑約 9.4 ms，也被渲染管線卡住，所以 rs 與 kit 只差 0.6 ms。
+- CARLA 資產版 P2 的即時率：py 0.87、rs 1.15、kit 1.19；VRAM 峰值 3,168 到 3,179 MiB，方塊版 1,380 到 1,512 MiB。
+- 這組在 2026-12-08 量測，主機上有其他人的 CPU 工作（負載 4 到 6），Python 版的物理回呼計算是 9.9 到 11.1 ms，上面「每幀拆解」表是 8.36 ms。所以本節只比同時段的數字，不和上面的表混用。每輪開跑前 GPU 上沒有其他行程。
+
+資料在 [sitl-town01-carla.json](docs/results/sitl-town01-carla.json) 與 [town01-carla-assets.json](docs/results/town01-carla-assets.json)。
 
 ### 計算結果的對照
 
@@ -145,12 +177,23 @@ pymavlink 以 `serial.Serial(device, 1200, timeout=0, ...)` 開序列埠，沒�
 
 | 影片 | 場景 | Pegasus 實作 | 飛控 | 收據 | 航線結果 |
 | --- | --- | --- | --- | --- | --- |
+| [sitl-town01-carla.mp4](docs/videos/sitl-town01-carla.mp4) | CARLA 資產版 Town01，起飛點 ENU (168, −62)，機身改白色 | rs（第 1 級） | PX4 v1.18.0 SITL，lockstep | `sitl-town01-carla-video-20261208-131420` | 真值最高 2.22 m，方形 5.20 × 5.21 m，角點最小距離 0.20 到 0.23 m |
 | [sitl-town01-rs.mp4](docs/videos/sitl-town01-rs.mp4) | Town01，起飛點 ENU (168, −62) | rs（第 1 級） | PX4 v1.18.0 SITL，lockstep | `sitl-town01-rs-20261207-212636` | 真值最高 2.09 m，方形 5.23 × 5.20 m，角點最小距離 0.12 到 0.15 m |
 | [sitl-empty.mp4](docs/videos/sitl-empty.mp4) | 空地 | py | PX4 v1.18.0 SITL，lockstep | `sitl-empty-20261207-201825` | 真值最高 2.11 m，方形 5.21 × 5.20 m |
 | [rust-fc-sitl.mp4](docs/videos/rust-fc-sitl.mp4) | 空地 | py | 自寫 Rust 飛控的主機版，經 TCP 4560，lockstep，航線內建在飛控 | `rust-fc-sitl-20261207-203526` | 真值最高 2.08 m，方形 5.17 × 5.17 m，角點最小距離 0.055 到 0.062 m |
 | [drone-hitl.mp4](docs/videos/drone-hitl.mp4) | 空地 | py | NUCLEO-F767ZI 上的 Rust 飛控韌體，序列埠 HITL，航線內建在飛控 | `drone-hitl-20261207-204323` | 真值最高 2.08 m，方形 5.18 × 5.17 m，角點最小距離 0.052 到 0.056 m |
 
 後兩支的飛控是自寫的 Rust 程式，原始碼不在這個 repo；Isaac 端都是移植後的 Python 版 Pegasus。
+
+### CARLA 資產版 Town01，pegasus-rs 第 1 級，PX4 SITL
+
+<p>
+<img src="docs/images/sitl-town01-carla-t8s.jpg" width="32%" alt="CARLA 資產版 Town01，第 8 秒，人行道上的起飛點">
+<img src="docs/images/sitl-town01-carla-t30s.jpg" width="32%" alt="CARLA 資產版 Town01，第 30 秒，沿方形航線飛行">
+<img src="docs/images/sitl-town01-carla-t42s.jpg" width="32%" alt="CARLA 資產版 Town01，第 42 秒，飛行中">
+</p>
+
+第 8、30、42 秒。Iris 原本的深色機身在路面上不易辨識，`fly.py --body-color` 預設改成白色。錄影時即時率 0.49。
 
 ### Town01，pegasus-rs 第 1 級，PX4 SITL
 
@@ -263,8 +306,8 @@ docker stop px4-sitl
 
 ## 限制
 
-- Town01 USD 是簡化場景，只有路面網格與外框方塊，三角形與材質數遠少於 CARLA 原本的模型。場景較複雜時渲染管線會更長，要在該場景重量；量法是用 `--impl kit` 跑 P2，kit 的 CPU 路徑很短，每幀就近似渲染管線。
-- Town01 USD 與轉檔工具不在這個 repo。沒有 USD 時可以跑空地（`--scene empty`，P1）。
+- 主要量測用的 Town01 USD 是簡化場景。換成 CARLA 原本的模型與材質後，1280 × 720 的渲染管線從 9.74 ms 升到 13.86 ms（同時段量測）；其他場景要重量，量法是用 `--impl kit` 跑 P2，kit 的 CPU 路徑很短，每幀就近似渲染管線。
+- 兩版 Town01 USD 與轉檔工具都不在這個 repo。沒有 USD 時可以跑空地（`--scene empty`，P1）。
 - 只在一台測試主機量測，每個條件 1 到 4 輪。
 - kit 沒有跑過序列埠 HITL，也沒有錄影。kit 的 lockstep 等待不會被 Ctrl-C 中斷，要等逾時或 detach。
 - 離線單步耗時是在開發用筆電量的，絕對值會隨負載與時脈變動。
@@ -296,4 +339,4 @@ docker stop px4-sitl
 | Kit 核心標頭、`omni_physics` 110.4.4 標頭 | NVIDIA 授權 | 不含，建置第 2 級時自行取得；來源與 sha256 見 [rust/pegasus-kit/README.md](rust/pegasus-kit/README.md) |
 | [MAVLink](https://github.com/mavlink/mavlink) 訊息定義（commit `3c74ee3`） | MIT | `rust/mavlite/defs/*.xml`，`rust/mavlite/src/generated.rs` 由此產生 |
 | pymavlink 2.4.50、pyserial 3.5 | LGPL-3.0、BSD-3-Clause | 不含，映像建置時以 pip 安裝 |
-| CARLA Town01 | CARLA 地圖素材採 CC-BY | 不含；Town01 USD 由 CARLA 1.0 的 Town01 OpenDRIVE 路網與物件外框轉出 |
+| [CARLA](https://github.com/carla-simulator/carla) 1.0 Town01 | CARLA 專屬素材採 CC-BY（CARLA README 未註明版本） | 不含 USD、網格與貼圖。`docs/images/town01-carla-compare.jpg` 左欄是 CARLA 1.0 的渲染畫面；右欄、`sitl-town01-carla` 的影格與影片是 CARLA 素材轉成 USD 後在 Isaac 渲染的畫面，材質與天空有改動，差異見「CARLA 資產版 Town01」一節。素材出處：CARLA Simulator |

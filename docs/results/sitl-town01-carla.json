@@ -1,0 +1,458 @@
+{
+  "item": "sitl-town01-carla",
+  "scene": "town01-carla（town01/carla-assets，town01_carla.usda）",
+  "spawn_enu": [
+    168.0,
+    -62.0,
+    0.17
+  ],
+  "conditions": "P2：渲染 1280 × 720、PX4 v1.18.0 SITL lockstep；P3：不渲染。物理 250 Hz、渲染 60 Hz，Iris，不錄影。",
+  "impl_compare": {
+    "P2": {
+      "impls": [
+        "py",
+        "rs",
+        "kit"
+      ],
+      "realtime_factor": [
+        0.8714,
+        1.1521,
+        1.1917
+      ],
+      "realtime_speedup_vs_py": [
+        1.0,
+        1.322,
+        1.368
+      ],
+      "frame_ms": [
+        19.27,
+        14.443,
+        13.864
+      ],
+      "frame_p95_ms": [
+        32.786,
+        46.302,
+        30.971
+      ],
+      "callback_compute_ms": [
+        9.892,
+        4.682,
+        0.163
+      ]
+    },
+    "P3": {
+      "impls": [
+        "py",
+        "rs",
+        "kit"
+      ],
+      "realtime_factor": [
+        1.0251,
+        1.782,
+        3.6469
+      ],
+      "realtime_speedup_vs_py": [
+        1.0,
+        1.738,
+        3.558
+      ],
+      "frame_ms": [
+        16.232,
+        9.438,
+        4.546
+      ],
+      "frame_p95_ms": [
+        26.038,
+        13.164,
+        17.157
+      ],
+      "callback_compute_ms": [
+        10.279,
+        4.601,
+        0.141
+      ]
+    }
+  },
+  "box_scene_compare": {
+    "P2": {
+      "impls": [
+        "py",
+        "rs",
+        "kit"
+      ],
+      "realtime_factor": [
+        0.7957,
+        1.2711,
+        1.7225
+      ],
+      "realtime_speedup_vs_py": [
+        1.0,
+        1.597,
+        2.165
+      ],
+      "frame_ms": [
+        21.009,
+        12.941,
+        9.74
+      ],
+      "frame_p95_ms": [
+        68.493,
+        40.135,
+        27.782
+      ],
+      "callback_compute_ms": [
+        11.122,
+        4.531,
+        0.148
+      ]
+    },
+    "P3": {
+      "impls": [
+        "py",
+        "rs",
+        "kit"
+      ],
+      "realtime_factor": [
+        1.0259,
+        1.762,
+        3.4366
+      ],
+      "realtime_speedup_vs_py": [
+        1.0,
+        1.718,
+        3.35
+      ],
+      "frame_ms": [
+        16.164,
+        9.27,
+        4.844
+      ],
+      "frame_p95_ms": [
+        46.399,
+        23.065,
+        7.327
+      ],
+      "callback_compute_ms": [
+        10.177,
+        4.488,
+        0.145
+      ]
+    },
+    "receipts": [
+      "boxctl-kit-P2-20261208-132159",
+      "boxctl-kit-P3-20261208-132301",
+      "boxctl-py-P2-20261208-131653",
+      "boxctl-py-P3-20261208-131826",
+      "boxctl-rs-P2-20261208-131947",
+      "boxctl-rs-P3-20261208-132057"
+    ],
+    "per_frame_ms": {
+      "kit-P2": {
+        "frame": 9.74,
+        "python": 0.148,
+        "wait_px4": 0.025,
+        "render_added": 4.897
+      },
+      "kit-P3": {
+        "frame": 4.844,
+        "python": 0.145,
+        "wait_px4": 0.022,
+        "physics_kit": 4.676
+      },
+      "py-P2": {
+        "frame": 21.009,
+        "python": 11.122,
+        "wait_px4": 0.585,
+        "render_added": 4.846
+      },
+      "py-P3": {
+        "frame": 16.164,
+        "python": 10.177,
+        "wait_px4": 0.529,
+        "physics_kit": 5.459
+      },
+      "rs-P2": {
+        "frame": 12.941,
+        "python": 4.531,
+        "wait_px4": 0.028,
+        "render_added": 3.671
+      },
+      "rs-P3": {
+        "frame": 9.27,
+        "python": 4.488,
+        "wait_px4": 0.029,
+        "physics_kit": 4.754
+      }
+    },
+    "gpu": {
+      "kit-P2": {
+        "vram_peak_mib": 1493.0,
+        "util_mean_pct": 51.9,
+        "power_mean_w": 42.9
+      },
+      "kit-P3": {
+        "vram_peak_mib": 1302.0,
+        "util_mean_pct": 1.5,
+        "power_mean_w": 17.5
+      },
+      "py-P2": {
+        "vram_peak_mib": 1380.0,
+        "util_mean_pct": 29.9,
+        "power_mean_w": 34.6
+      },
+      "py-P3": {
+        "vram_peak_mib": 1384.0,
+        "util_mean_pct": 0.9,
+        "power_mean_w": 13.3
+      },
+      "rs-P2": {
+        "vram_peak_mib": 1512.0,
+        "util_mean_pct": 42.6,
+        "power_mean_w": 38.9
+      },
+      "rs-P3": {
+        "vram_peak_mib": 1443.0,
+        "util_mean_pct": 1.2,
+        "power_mean_w": 15.4
+      }
+    },
+    "note": "方塊版 Town01（town01/make_usd.py）同條件的數字。同時段重跑，主機負載與本場景相近"
+  },
+  "host_load_at_start": {
+    "cprof2-kit-P2-20261208-131213": 5.61,
+    "cprof2-kit-P3-20261208-131330": 5.76,
+    "cprof2-py-P2-20261208-130657": 4.22,
+    "cprof2-py-P3-20261208-130828": 5.8,
+    "cprof2-rs-P2-20261208-130950": 5.92,
+    "cprof2-rs-P3-20261208-131108": 6.32
+  },
+  "flights": {
+    "kit-P2": {
+      "realtime_factor": 1.1917,
+      "frame_ms": {
+        "frame": 13.864,
+        "python": 0.163,
+        "wait_px4": 0.027,
+        "render_added": 9.317
+      },
+      "frame60_ms": {
+        "mean": 13.863,
+        "p95": 30.971
+      },
+      "gpu": {
+        "vram_peak_mib": 3179.0,
+        "util_mean_pct": 56.9,
+        "power_mean_w": 45.0
+      },
+      "missions": [
+        "PASS"
+      ],
+      "receipts": [
+        "cprof2-kit-P2-20261208-131213"
+      ]
+    },
+    "kit-P3": {
+      "realtime_factor": 3.6469,
+      "frame_ms": {
+        "frame": 4.546,
+        "python": 0.141,
+        "wait_px4": 0.022,
+        "physics_kit": 4.384
+      },
+      "frame60_ms": {
+        "mean": 4.546,
+        "p95": 17.157
+      },
+      "gpu": {
+        "vram_peak_mib": 1871.0,
+        "util_mean_pct": 0.2,
+        "power_mean_w": 17.6
+      },
+      "missions": [
+        "PASS"
+      ],
+      "receipts": [
+        "cprof2-kit-P3-20261208-131330"
+      ]
+    },
+    "py-P2": {
+      "realtime_factor": 0.8714,
+      "frame_ms": {
+        "frame": 19.27,
+        "python": 9.892,
+        "wait_px4": 0.517,
+        "render_added": 3.038
+      },
+      "frame60_ms": {
+        "mean": 19.269,
+        "p95": 32.786
+      },
+      "gpu": {
+        "vram_peak_mib": 3168.0,
+        "util_mean_pct": 44.9,
+        "power_mean_w": 39.7
+      },
+      "missions": [
+        "PASS"
+      ],
+      "receipts": [
+        "cprof2-py-P2-20261208-130657"
+      ]
+    },
+    "py-P3": {
+      "realtime_factor": 1.0251,
+      "frame_ms": {
+        "frame": 16.232,
+        "python": 10.279,
+        "wait_px4": 0.526,
+        "physics_kit": 5.427
+      },
+      "frame60_ms": {
+        "mean": 16.233,
+        "p95": 26.038
+      },
+      "gpu": {
+        "vram_peak_mib": 1871.0,
+        "util_mean_pct": 1.2,
+        "power_mean_w": 13.4
+      },
+      "missions": [
+        "PASS"
+      ],
+      "receipts": [
+        "cprof2-py-P3-20261208-130828"
+      ]
+    },
+    "rs-P2": {
+      "realtime_factor": 1.1521,
+      "frame_ms": {
+        "frame": 14.443,
+        "python": 4.682,
+        "wait_px4": 0.03,
+        "render_added": 5.005
+      },
+      "frame60_ms": {
+        "mean": 14.457,
+        "p95": 46.302
+      },
+      "gpu": {
+        "vram_peak_mib": 3175.0,
+        "util_mean_pct": 53.8,
+        "power_mean_w": 43.1
+      },
+      "missions": [
+        "PASS"
+      ],
+      "receipts": [
+        "cprof2-rs-P2-20261208-130950"
+      ]
+    },
+    "rs-P3": {
+      "realtime_factor": 1.782,
+      "frame_ms": {
+        "frame": 9.438,
+        "python": 4.601,
+        "wait_px4": 0.029,
+        "physics_kit": 4.808
+      },
+      "frame60_ms": {
+        "mean": 9.437,
+        "p95": 13.164
+      },
+      "gpu": {
+        "vram_peak_mib": 1871.0,
+        "util_mean_pct": 1.6,
+        "power_mean_w": 15.7
+      },
+      "missions": [
+        "PASS"
+      ],
+      "receipts": [
+        "cprof2-rs-P3-20261208-131108"
+      ]
+    }
+  },
+  "render_only": {
+    "resolution": [
+      1280,
+      720
+    ],
+    "view": "spawn_oblique",
+    "carla_epic_camera_tick_plus_frame_ms": {
+      "n": 600,
+      "mean": 29.82,
+      "p50": 27.33,
+      "p95": 51.96,
+      "max": 95.36
+    },
+    "carla_no_camera_tick_ms": {
+      "n": 600,
+      "mean": 0.42,
+      "p50": 0.39,
+      "p95": 0.55,
+      "max": 3.2
+    },
+    "isaac_frame_ms": {
+      "frame_ms_mean": 33.99,
+      "frame_ms_p50": 33.85,
+      "frame_ms_p95": 35.88,
+      "frames": 600
+    },
+    "isaac_frame_ms_p50_by_view": {
+      "spawn_oblique": 33.66,
+      "drone_east": 29.72,
+      "drone_north": 29.99,
+      "overview": 28.32,
+      "downtown": 24.77
+    },
+    "carla_vram_peak_mib": 11808.0,
+    "isaac_vram_mib": 3882.0,
+    "note": "CARLA：同步模式 world.tick() 到用戶端收到該 tick 的相機影格，含 TCP 傳影像；Isaac：world.step(render=True)（含 4 個物理步，無載具）加 rgb 標註器取像。都不含飛控。"
+  },
+  "video": {
+    "receipt": "sitl-town01-carla-video-20261208-131420",
+    "file": "docs/videos/sitl-town01-carla.mp4",
+    "impl": "rs",
+    "realtime_factor_with_capture": 0.4921,
+    "mission": "PASS",
+    "truth_enu": {
+      "home_enu": [
+        168.0,
+        -62.0
+      ],
+      "airborne_sim_seconds": 36.21,
+      "max_alt_m": 2.215,
+      "east_span_m": 5.2,
+      "north_span_m": 5.21,
+      "near_home_at_alt_sim_seconds": 11.95,
+      "corner_min_dist_m": {
+        "north": 0.225,
+        "north_east": 0.216,
+        "east": 0.2
+      },
+      "hover_alt_range_m": [
+        1.501,
+        2.21
+      ]
+    },
+    "checks": {
+      "mission_pass": true,
+      "alt_ok": true,
+      "square_ok": true,
+      "landed": true,
+      "video": true
+    },
+    "gpu": {
+      "vram_peak_mib": 3601.0,
+      "util_mean_pct": 62.6,
+      "power_mean_w": 47.9,
+      "samples": 265
+    },
+    "source_sha256": "c787a45af6ab4663a7083f7a82ba46bb763c11647180466ca35426b45863bd4c",
+    "file_note": "原始錄影以 libx264 crf 27 重新壓縮後放進 docs/videos/",
+    "body_color": "白色（fly.py --body-color 預設 0.92）"
+  },
+  "other_gpu_processes_at_start": [],
+  "result": "PASS",
+  "other_containers_note": "量測時主機上另有他人容器，只用 CPU；名稱不公開"
+}

@@ -1,0 +1,396 @@
+{
+  "item": "town01-carla-assets",
+  "source": "CARLA 1.0 AdditionalMaps 內容包（IoStore，Oodle 壓縮，未加密），地圖 /Game/Carla/Maps/Town01_Opt",
+  "tool": {
+    "cue4parse": "431b529168d05c04a6738ce3afc3de303dde5179",
+    "patch": "town01/carla-assets/patches/cue4parse-carla.patch",
+    "usmap_sha256": "2d12284a1cad9a9f9fa600c17ad145d607ad29911aad674fd3c7b568b86b172b",
+    "win64_exe_sha256": "f66ec3db9d69c87d581fe5244e80a63b208fe8956043bd4d4e764da09a62c190"
+  },
+  "export": {
+    "exported": 2086,
+    "failed": 0,
+    "files_by_extension": {
+      ".usda": 1003,
+      ".png": 1083,
+      ".json": 542
+    },
+    "seconds": 16.5
+  },
+  "static_mesh_components": {
+    "method": "每關卡按網格計數擺放（見本檔說明）",
+    "levels": {
+      "Town01_Opt": {
+        "components": 11,
+        "no_instances": 3,
+        "placements_source": 59,
+        "placements_usd_matched": 58,
+        "placements_missing": 1,
+        "usd_extra_by_key": {},
+        "under_instancer": 0,
+        "dummy_cubes": 0
+      },
+      "T01_Layout": {
+        "components": 409,
+        "placements_source": 409,
+        "placements_usd_matched": 409,
+        "placements_missing": 0,
+        "usd_extra_by_key": {},
+        "under_instancer": 0,
+        "dummy_cubes": 0
+      },
+      "T01_Buildings": {
+        "components": 353,
+        "placements_source": 453,
+        "placements_usd_matched": 453,
+        "placements_missing": 0,
+        "usd_extra_by_key": {},
+        "under_instancer": 0,
+        "dummy_cubes": 0
+      },
+      "T01_Decals": {
+        "components": 11,
+        "placements_source": 11,
+        "placements_usd_matched": 11,
+        "placements_missing": 0,
+        "usd_extra_by_key": {},
+        "under_instancer": 0,
+        "dummy_cubes": 0
+      },
+      "T01_Foliage": {
+        "components": 99,
+        "no_mesh": 6,
+        "placements_source": 3594,
+        "placements_usd_matched": 3594,
+        "placements_missing": 0,
+        "usd_extra_by_key": {
+          "landscapecomponent_128": 1,
+          "landscapecomponent_129": 1,
+          "landscapecomponent_130": 1,
+          "landscapecomponent_131": 1,
+          "landscapecomponent_132": 1,
+          "landscapecomponent_133": 1,
+          "landscapecomponent_135": 1,
+          "landscapecomponent_136": 1,
+          "landscapecomponent_137": 1,
+          "landscapecomponent_139": 1,
+          "landscapecomponent_140": 1,
+          "landscapecomponent_141": 1,
+          "landscapecomponent_143": 1,
+          "landscapecomponent_144": 1,
+          "landscapecomponent_145": 1,
+          "landscapecomponent_146": 1,
+          "landscapecomponent_147": 1,
+          "landscapecomponent_148": 1,
+          "landscapecomponent_149": 1,
+          "landscapecomponent_150": 1,
+          "landscapecomponent_151": 1,
+          "landscapecomponent_152": 1,
+          "landscapecomponent_153": 1,
+          "landscapecomponent_154": 1,
+          "landscapecomponent_155": 1,
+          "landscapecomponent_156": 1,
+          "landscapecomponent_157": 1,
+          "landscapecomponent_158": 1,
+          "landscapecomponent_159": 1,
+          "landscapecomponent_224": 1,
+          "landscapecomponent_225": 1,
+          "landscapecomponent_227": 1,
+          "landscapecomponent_0": 3,
+          "landscapecomponent_1": 3,
+          "landscapecomponent_2": 3,
+          "landscapecomponent_3": 3,
+          "landscapecomponent_4": 3,
+          "landscapecomponent_5": 2,
+          "landscapecomponent_6": 2,
+          "landscapecomponent_7": 2,
+          "landscapecomponent_8": 2,
+          "landscapecomponent_9": 2,
+          "landscapecomponent_10": 2,
+          "landscapecomponent_11": 2,
+          "landscapecomponent_12": 2,
+          "landscapecomponent_160": 1,
+          "landscapecomponent_161": 1,
+          "landscapecomponent_162": 1,
+          "landscapecomponent_163": 1,
+          "landscapecomponent_164": 1,
+          "landscapecomponent_165": 1,
+          "landscapecomponent_166": 1,
+          "landscapecomponent_167": 1,
+          "landscapecomponent_168": 1,
+          "landscapecomponent_169": 1,
+          "landscapecomponent_170": 1,
+          "landscapecomponent_171": 1,
+          "landscapecomponent_172": 1,
+          "landscapecomponent_173": 1,
+          "landscapecomponent_174": 1,
+          "landscapecomponent_175": 1,
+          "landscapecomponent_176": 1,
+          "landscapecomponent_177": 1,
+          "landscapecomponent_178": 1,
+          "landscapecomponent_181": 1,
+          "landscapecomponent_184": 1,
+          "landscapecomponent_185": 1,
+          "landscapecomponent_186": 1,
+          "landscapecomponent_189": 1,
+          "landscapecomponent_192": 1,
+          "landscapecomponent_193": 1,
+          "landscapecomponent_194": 1,
+          "landscapecomponent_197": 1,
+          "landscapecomponent_200": 1,
+          "landscapecomponent_201": 1,
+          "landscapecomponent_202": 1,
+          "landscapecomponent_205": 1,
+          "landscapecomponent_206": 1,
+          "landscapecomponent_207": 1,
+          "landscapecomponent_208": 1,
+          "landscapecomponent_209": 1,
+          "landscapecomponent_210": 1,
+          "landscapecomponent_213": 1,
+          "landscapecomponent_214": 1,
+          "landscapecomponent_215": 1,
+          "landscapecomponent_216": 1,
+          "landscapecomponent_217": 1,
+          "landscapecomponent_218": 1,
+          "landscapecomponent_219": 1,
+          "landscapecomponent_220": 1,
+          "landscapecomponent_221": 1,
+          "landscapecomponent_222": 1,
+          "landscapecomponent_223": 1,
+          "landscapecomponent_13": 1,
+          "landscapecomponent_14": 1,
+          "landscapecomponent_15": 1,
+          "landscapecomponent_16": 1,
+          "landscapecomponent_17": 1,
+          "landscapecomponent_18": 1,
+          "landscapecomponent_19": 1
+        },
+        "under_instancer": 0,
+        "dummy_cubes": 0
+      },
+      "T01_Ground": {
+        "components": 108,
+        "no_instances": 1,
+        "placements_source": 134,
+        "placements_usd_matched": 134,
+        "placements_missing": 0,
+        "usd_extra_by_key": {},
+        "under_instancer": 0,
+        "dummy_cubes": 0
+      },
+      "T01_Parked_Vehicles": {
+        "components": 11,
+        "no_mesh": 2,
+        "placements_source": 9,
+        "placements_usd_matched": 9,
+        "placements_missing": 0,
+        "usd_extra_by_key": {},
+        "under_instancer": 0,
+        "dummy_cubes": 0
+      },
+      "T01_Props": {
+        "components": 626,
+        "no_mesh": 81,
+        "placements_source": 545,
+        "placements_usd_matched": 545,
+        "placements_missing": 0,
+        "usd_extra_by_key": {},
+        "under_instancer": 0,
+        "dummy_cubes": 0
+      },
+      "T01_Streetlights": {
+        "components": 454,
+        "placements_source": 454,
+        "placements_usd_matched": 454,
+        "placements_missing": 0,
+        "usd_extra_by_key": {},
+        "under_instancer": 0,
+        "dummy_cubes": 0
+      },
+      "T01_Walls": {
+        "components": 280,
+        "placements_source": 2002,
+        "placements_usd_matched": 2002,
+        "placements_missing": 0,
+        "usd_extra_by_key": {},
+        "under_instancer": 0,
+        "dummy_cubes": 0
+      }
+    },
+    "total": {
+      "components": 2362,
+      "no_instances": 4,
+      "placements_source": 7670,
+      "placements_usd_matched": 7669,
+      "placements_missing": 1,
+      "under_instancer": 0,
+      "dummy_cubes": 0,
+      "no_mesh": 89
+    },
+    "missing": [
+      {
+        "level": "Town01_Opt",
+        "mesh": "sm_skysphere",
+        "source": 1,
+        "usd": 0,
+        "reason": "天空藍圖 BP_Sky_Sphere_Movable 的子 actor，CUE4Parse 不轉子 actor；Isaac 端以 DomeLight 取代天空"
+      }
+    ],
+    "note": "placements：一般元件算 1、instanced 元件算實例數；no_mesh：元件沒有指定網格；no_instances：instanced 元件沒有實例；under_instancer：掛在 PointInstancer 底下而不渲染的擺放"
+  },
+  "material_subsets": "meshes 448 subsets 751 unbound 0 meshes_with_unbound 0",
+  "other_exports_not_converted": {
+    "Town01_Opt": {
+      "DirectionalLight": 1,
+      "DirectionalLightComponent": 3,
+      "SkyLightComponent": 1
+    },
+    "T01_Layout": {
+      "BP_TrafficLight01_C": 36,
+      "BP_TrafficLightGroup_C": 12,
+      "TrafficLightComponent": 36
+    },
+    "T01_Rendering_and_Lightning_components": {},
+    "T01_Buildings": {
+      "BP_Lights_C": 16,
+      "PointLightComponent": 64
+    },
+    "T01_Decals": {
+      "DecalActor": 94,
+      "DecalComponent": 94
+    },
+    "T01_Foliage": {
+      "Landscape": 3,
+      "LandscapeComponent": 118,
+      "LandscapeGizmoActiveActor": 1,
+      "LandscapeHeightfieldCollisionComponent": 118,
+      "LandscapeMaterialInstanceConstant": 122,
+      "LandscapeTextureStorageProviderFactory": 118
+    },
+    "T01_Ground": {},
+    "T01_Parked_Vehicles": {},
+    "T01_Props": {
+      "BP_Lights_C": 47,
+      "RectLightComponent": 76
+    },
+    "T01_Streetlights": {
+      "BP_Lights_C": 164,
+      "BP_StreetLight02_C": 13,
+      "BP_StreetLight06_A_C": 132,
+      "PointLightComponent": 32,
+      "SpotLightComponent": 171
+    },
+    "T01_Walls": {}
+  },
+  "wrapper": {
+    "output": "town01_carla.usda",
+    "lights_deactivated": {
+      "Town01_Opt": 1,
+      "T01_Buildings": 64,
+      "T01_Props": 76,
+      "T01_Streetlights": 203
+    },
+    "lights_deactivated_total": 344,
+    "collision_meshes": {
+      "T01_Layout": 409,
+      "T01_Foliage": 118,
+      "T01_Ground": 107
+    },
+    "sky_cylinders_deactivated": [
+      "/Town01/Map/T01_Foliage/Terrain2/DefaultSceneRoot/skycilincer",
+      "/Town01/Map/T01_Foliage/Terrain/DefaultSceneRoot/skycilincer"
+    ],
+    "water_meshes": 21,
+    "landscape": {
+      "components": 118,
+      "texture": "CarlaUnreal/Content/Carla/Static/GenericMaterials/Ground/Textures/Grass/Grass_4.png",
+      "tile_quads": 4.0
+    },
+    "sun": {
+      "carla_altitude_deg": 45.0,
+      "carla_azimuth_deg": -1.0,
+      "travel_dir_enu": [
+        -0.0123,
+        0.707,
+        -0.7071
+      ],
+      "intensity": 3000.0
+    },
+    "sky": {
+      "intensity": 600.0,
+      "color": [
+        0.62,
+        0.75,
+        1.0
+      ]
+    }
+  },
+  "isaac_load": {
+    "prims": {
+      "Mesh": 2384,
+      "PointInstancer": 261,
+      "collision": 634,
+      "triangles": 1459382,
+      "instances": 5662
+    },
+    "layout_bounds_enu": {
+      "min": [
+        -8.05,
+        -336.65,
+        -0.3
+      ],
+      "max": [
+        402.38,
+        8.05,
+        3.32
+      ]
+    },
+    "load_seconds": 3.59,
+    "vram_loaded_mib": 2850.0,
+    "drop_cube_final_z": 0.353,
+    "ground_z_at_spawn": 0.103,
+    "drop_cube_rests_on_ground": true
+  },
+  "carla_weather_default": {
+    "cloudiness": 100.0,
+    "dust_storm": 0.0,
+    "fog_density": 7.0,
+    "fog_distance": 0.75,
+    "fog_falloff": 0.10000000149011612,
+    "mie_scattering_scale": 0.029999999329447746,
+    "precipitation": 100.0,
+    "precipitation_deposits": 25.0,
+    "rayleigh_scattering_scale": 0.03310000151395798,
+    "scattering_intensity": 1.0,
+    "sun_altitude_angle": 30.0,
+    "sun_azimuth_angle": 0.0,
+    "wetness": 70.0,
+    "wind_intensity": 40.0
+  },
+  "same_view": {
+    "carla_receipt": "carla-town01-views-20261208-125351",
+    "isaac_receipt": "carla-usd-render-20261208-130342",
+    "image": "docs/results/town01-carla-compare.jpg",
+    "views": [
+      "spawn_oblique",
+      "drone_east",
+      "drone_north",
+      "overview",
+      "downtown"
+    ],
+    "resolution": [
+      1280,
+      720
+    ],
+    "fov_deg": 90,
+    "weather": "ClearNoon"
+  },
+  "receipts": [
+    "carla-usd-build-20261208-130245",
+    "census-check-20261208-130315",
+    "carla-usd-render-20261208-130342",
+    "carla-town01-views-20261208-125351",
+    "carla-compare-130500"
+  ],
+  "result": "PASS"
+}
