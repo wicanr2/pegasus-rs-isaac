@@ -286,7 +286,7 @@ docker stop px4-sitl
 
 ## 授權
 
-這個 repo 自己的程式碼採 BSD-3-Clause，見 [LICENSE](LICENSE)。`drone/pegasus/` 保留上游的 [LICENSE](drone/pegasus/LICENSE)，移植的修改同樣採 BSD-3-Clause。
+這個 repo 自己的程式碼採 BSD-3-Clause，見 [LICENSE](LICENSE)；`rust/mavlite` 沿用 MIT（`rust/Cargo.toml`）。`drone/pegasus/` 保留上游的 [LICENSE](drone/pegasus/LICENSE)，移植的修改同樣採 BSD-3-Clause。
 
 | 第三方 | 授權 | 在這個 repo 的形式 |
 | --- | --- | --- |
