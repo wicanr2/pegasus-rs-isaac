@@ -1,6 +1,6 @@
 # pegasus-rs-isaac
 
-Pegasus Simulator v5.1.0 移植到 Isaac Sim 6.2，並把 Pegasus 每個物理步的計算改寫成 Rust（`pegasus-rs`）。在 Town01 場景、1280 × 720 渲染、PX4 v1.18.0 SITL lockstep 的條件下，每幀從 14.19 ms 降到 8.38 ms，即時率從 1.17 升到 1.98。改寫後物理步回呼每幀只剩 0.09 ms，每幀時間近似渲染管線；解析度到 1920 × 1080 以上，三種實作的每幀時間接近，由渲染決定。改用 CARLA 原本模型與材質的 Town01 時，渲染管線從 9.74 ms 升到 13.86 ms（同時段量測），kit 的即時率 1.19。
+Pegasus Simulator v5.1.0 移植到 Isaac Sim 6.2，並把 Pegasus 每個物理步的計算改寫成 Rust（`pegasus-rs`）。在 Town01 場景、1280 × 720 渲染、PX4 v1.18.0 SITL lockstep 的條件下，每幀從 14.19 ms 降到 8.38 ms，即時率從 1.17 升到 1.98。改寫後物理步回呼每幀只剩 0.09 ms，每幀時間近似渲染管線；解析度到 1920 × 1080 以上，三種實作的每幀時間接近，由渲染決定。改用 CARLA 原本模型與材質的 Town01 時，渲染管線從 9.74 ms 升到 13.86 ms（同時段量測），kit 的即時率 1.19。同一份 Rust 核心也直接接上 CARLA 1.0（UE 5.8）：剛體在 Rust 內積分，CARLA 只渲染，PX4 SITL 照樣飛完同一條航線。
 
 ![Town01 加 pegasus-rs 第 1 級，PX4 SITL 飛航線](docs/images/sitl-town01-rs-t30s.png)
 
@@ -31,6 +31,7 @@ Isaac Sim 加 Pegasus 飛 PX4 四旋翼時，Pegasus 預設物理 250 Hz、渲�
 - 第 2 級（[rust/pegasus-kit](rust/pegasus-kit/README.md)）：Python 只在開始時以 ctypes 載入 `libpegasus_kit.so` 並呼叫一次 `pegasus_kit_attach`。之後整個物理步由 C++ 薄殼處理，不經過 Python。Isaac 6.2 映像沒有物理介面的 C++ 標頭，也沒有編譯器；標頭取自 packman 套件 `omni_physics` 110.4.4，版本依 IsaacSim v6.2.0 的 `deps/omni-physics.packman.xml`。
 - 移植後的 Pegasus（[drone/pegasus](drone/pegasus/UPSTREAM.md)）：Isaac 6.2 已移除 `dynamic_control` 與 `omni.isaac.*`，讀狀態與施力改用 `isaacsim.core.experimental.prims` 的批次 API，四個物理回呼併成一個。這個 repo 的第一個 commit 是上游原版，第二個 commit 含移植的修改，`git log -p -- drone/pegasus` 可看差異。
 - Isaac 端的進入點是 [drone/sitl/fly.py](drone/sitl/fly.py)：載入場景與 Iris，依 `--impl` 選實作，記錄每幀耗時，`--profile` 時記錄各段時間，`--video` 時存追蹤相機影格。
+- CARLA 端的進入點是 [carla/fly_carla.py](carla/fly_carla.py)：`pegasus_rs.Core` 加上 Rust 剛體積分（[rigid.rs](rust/pegasus-rs/src/rigid.rs)），每幀把位姿送給 CARLA，CARLA 以同步模式渲染。見「CARLA UE 直接接 pegasus-rs」。
 
 ## 量測條件
 
@@ -130,6 +131,52 @@ PX4 SITL 飛同一條航線，P2 與 P3 的條件同上。方塊版在同一時�
 
 資料在 [sitl-town01-carla.json](docs/results/sitl-town01-carla.json) 與 [town01-carla-assets.json](docs/results/town01-carla-assets.json)。
 
+### CARLA UE 直接接 pegasus-rs
+
+同一份 Rust 核心改接 CARLA 1.0（UE 5.8）的 Town01_Opt。CARLA 沒有多旋翼的物理，剛體改在 Rust 內積分（[rigid.rs](rust/pegasus-rs/src/rigid.rs)：半隱式 Euler，每個物理步 4 個子步，地面以平面處理）；CARLA 以同步模式每秒 60 幀，只負責渲染。[carla/fly_carla.py](carla/fly_carla.py) 每幀依序：
+
+1. `Core.advance`：跑完這一幀的約 4 個物理步。每步算感測值送給 PX4、等 PX4 回覆馬達命令，再換算成力與力矩並積分剛體。
+2. 以一次 `client.apply_batch` 送出機身與追蹤相機的位姿。
+3. `world.tick()`。
+4. 有相機時，等這一幀的影像送到用戶端。
+
+| 參數 | 值 | 來源 |
+| --- | --- | --- |
+| 質量 | 1.62 kg | Isaac 懸停時 Σ kf·ω² ÷ g，ω 為 665.0、698.4、669.6、693.7 rad/s |
+| 慣量、旋翼位置 | Pegasus 的 Iris 參數 | 推力施在旋翼位置，力矩 r × F；反扭矩加在偏航軸 |
+| 質心 | 機身原點 | Isaac 懸停時力矩不平衡不超過 0.02 N·m |
+
+座標換算是 ENU (e, n, u) = CARLA (x, −y, z)。CARLA 1.0 的道具沒有無人機，機身以白色塑膠袋道具 `static.prop.plasticbag` 代替。
+
+三輪都飛完同一條航線，lockstep 逾時 0 次：
+
+| 收據 | 設定 | 真值最高 | 方形（東 × 北） | 角點最小距離 |
+| --- | --- | --- | --- | --- |
+| `carla-fly-cam-20261208-142909` | 追蹤相機 1280 × 720，每幀等影像 | 2.06 m | 5.20 × 5.19 m | 0.10 到 0.15 m |
+| `carla-fly-norender-20261208-143307` | 無相機，`no_rendering_mode` | 2.05 m | 5.24 × 5.20 m | 0.09 到 0.14 m |
+| `carla-fly-video-20261208-143451` | 追蹤相機加錄影 | 2.04 m | 5.21 × 5.22 m | 0.10 到 0.14 m |
+
+每幀耗時（模擬 5 s 之後，ms）：
+
+| 收據 | 每幀平均 | p95 | advance | 送位姿 | tick | 等影像 | 換算即時率 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 追蹤相機 | 25.33 | 49.89 | 0.56 | 0.15 | 1.13 | 23.50 | 0.66 |
+| 不渲染 | 0.85 | 3.32 | 0.28 | | 0.52 | | 19.6 |
+| 錄影 | 25.70 | 51.57 | 0.69 | | 1.18 | 23.68 | 0.65 |
+
+- `advance` 內 Rust 核心每幀 0.55 ms，其中等待 PX4 0.45 ms；剛體積分加其他不到 0.01 ms。
+- 追蹤相機時，每幀 93% 在等影像送到用戶端。CARLA 的 VRAM 峰值 11,690 MiB。
+
+Isaac 在 CARLA 資產版 Town01、同一條航線，追蹤相機 1280 × 720 也每幀讀回影像（`fly.py --chase-readback`，不存檔），口徑相同：
+
+| 組合 | 每幀平均 | p95 | 換算即時率 | VRAM 峰值 |
+| --- | --- | --- | --- | --- |
+| CARLA ＋ pegasus-rs（Rust 積分） | 25.33 ms | 49.89 ms | 0.66 | 11,690 MiB |
+| Isaac ＋ kit | 27.74 ms | 50.54 ms | 0.60 | 3,649 MiB |
+| Isaac ＋ rs | 29.22 ms | 68.30 ms | 0.57 | 3,649 MiB |
+
+這組量測時主機上有他人的 CPU 工作，CARLA 三輪開始時負載 5.2 到 10.0，Isaac 兩輪 7.2 到 7.9；GPU 上沒有其他行程。只比同時段的數字。資料在 [carla-ue-pegasus-rs.json](docs/results/carla-ue-pegasus-rs.json)。
+
 ### 計算結果的對照
 
 | 對照 | 方法 | 結果 | 資料 |
@@ -139,7 +186,7 @@ PX4 SITL 飛同一條航線，P2 與 P3 的條件同上。方塊版在同一時�
 | C ABI 對 PyO3 | 同一份 Rust 核心經 C ABI 與經 PyO3 各跑三組，每組 10,000 步 | forces、torques、rotor_anim、SensorMsg 與模擬真值 42 欄位、status 不同的步數都是 0，比較 64 位元樣式 | [compare_capi.json](rust/pegasus-kit/results/compare_capi.json) |
 | 單步耗時（離線） | 開發用筆電 Intel Core Ultra 7 165U，不連 PX4，10,000 步 × 3 輪 | 原版 Python 每步平均 522.77 µs，Rust 2.36 µs | [bench.json](rust/pegasus-rs/results/bench.json) |
 
-另外，以這個 repo 的原始碼在容器內重建兩個產物，sha256 與量測時使用的相同：`pegasus_rs.cpython-312-x86_64-linux-gnu.so` 是 `bc24fbec42b1b7cbf2557bddf9c355b1a341b62478dcd44ff69168916c42ba76`，`libpegasus_kit.so` 是 `334dc15b94025ff512c77ceeba70e5529528fc934a934762d180364ff4e6fe51`。
+另外，以這個 repo 的原始碼在容器內重建兩個產物，sha256 與量測時使用的相同：`pegasus_rs.cpython-312-x86_64-linux-gnu.so` 是 `d295bba842aed89fbf544899bb2ff41b72b1c1a3230d60b8bf64469c96a076ba`（含 `rigid.rs`，CARLA 飛行用這一版），加入 `rigid.rs` 之前是 `bc24fbec42b1b7cbf2557bddf9c355b1a341b62478dcd44ff69168916c42ba76`（commit `4a7d4ba` 的原始碼重建可得）；`libpegasus_kit.so` 是 `334dc15b94025ff512c77ceeba70e5529528fc934a934762d180364ff4e6fe51`，加入 `rigid.rs` 前後相同。
 
 ### 飛行準確度
 
@@ -177,6 +224,8 @@ pymavlink 以 `serial.Serial(device, 1200, timeout=0, ...)` 開序列埠，沒�
 
 | 影片 | 場景 | Pegasus 實作 | 飛控 | 收據 | 航線結果 |
 | --- | --- | --- | --- | --- | --- |
+| [sitl-town01-carla-cruise.mp4](docs/videos/sitl-town01-carla-cruise.mp4) | CARLA 資產版 Town01，俯視，高度 40 m 巡航全鎮 | rs（第 1 級） | PX4 v1.18.0 SITL，lockstep | `sitl-town01-carla-cruise-20261208-144440` | 11 個航點全部到達，水平航程 1,993 m，降落點離起飛點 0.034 m |
+| [carla-ue-pegasus-rs.mp4](docs/videos/carla-ue-pegasus-rs.mp4) | CARLA 1.0（UE 5.8）Town01_Opt，Epic，機身以道具代替 | rs 核心加 Rust 剛體積分 | PX4 v1.18.0 SITL，lockstep | `carla-fly-video-20261208-143451` | 真值最高 2.04 m，方形 5.21 × 5.22 m，角點最小距離 0.10 到 0.14 m |
 | [sitl-town01-carla.mp4](docs/videos/sitl-town01-carla.mp4) | CARLA 資產版 Town01，起飛點 ENU (168, −62)，機身改白色 | rs（第 1 級） | PX4 v1.18.0 SITL，lockstep | `sitl-town01-carla-video-20261208-131420` | 真值最高 2.22 m，方形 5.20 × 5.21 m，角點最小距離 0.20 到 0.23 m |
 | [sitl-town01-rs.mp4](docs/videos/sitl-town01-rs.mp4) | Town01，起飛點 ENU (168, −62) | rs（第 1 級） | PX4 v1.18.0 SITL，lockstep | `sitl-town01-rs-20261207-212636` | 真值最高 2.09 m，方形 5.23 × 5.20 m，角點最小距離 0.12 到 0.15 m |
 | [sitl-empty.mp4](docs/videos/sitl-empty.mp4) | 空地 | py | PX4 v1.18.0 SITL，lockstep | `sitl-empty-20261207-201825` | 真值最高 2.11 m，方形 5.21 × 5.20 m |
@@ -184,6 +233,32 @@ pymavlink 以 `serial.Serial(device, 1200, timeout=0, ...)` 開序列埠，沒�
 | [drone-hitl.mp4](docs/videos/drone-hitl.mp4) | 空地 | py | NUCLEO-F767ZI 上的 Rust 飛控韌體，序列埠 HITL，航線內建在飛控 | `drone-hitl-20261207-204323` | 真值最高 2.08 m，方形 5.18 × 5.17 m，角點最小距離 0.052 到 0.056 m |
 
 後兩支的飛控是自寫的 Rust 程式，原始碼不在這個 repo；Isaac 端都是移植後的 Python 版 Pegasus。
+
+### CARLA 資產版 Town01 俯視巡航，pegasus-rs 第 1 級，PX4 SITL
+
+<p>
+<img src="docs/images/sitl-town01-carla-cruise-t60s.jpg" width="32%" alt="俯視巡航，第 60 秒，北側道路">
+<img src="docs/images/sitl-town01-carla-cruise-t150s.jpg" width="32%" alt="俯視巡航，第 150 秒，南側道路">
+<img src="docs/images/sitl-town01-carla-cruise-t250s.jpg" width="32%" alt="俯視巡航，第 250 秒，東側道路">
+</p>
+
+第 60、150、250 秒。設定如下：
+
+- 航線 [drone/sitl/routes/town01-cruise.json](drone/sitl/routes/town01-cruise.json)：11 個航點取自 `Town01.xodr` 的道路參考線，從起飛點爬到 40 m，繞外圈道路一圈，再走中段道路回起飛點降落。任務腳本以 `MAV_CMD_DO_CHANGE_SPEED` 把地速設成 10 m/s。
+- 主畫面：機身正上方 35 m 往下拍，畫面上方朝北（`--chase-mode topdown`）。
+- 右上角：機上相機，480 × 270，朝前下傾 30°（`--onboard-cam 480 270`）。
+- 右下角：開錄前在 320 m 高拍一張全鎮俯視當小地圖，橘線是軌跡（`--overview --inset-map`）。
+
+巡航段的水平速度中位數 9.28 m/s，含轉角前的減速。錄影時每兩幀讀回兩台相機並合成小地圖，即時率 0.42。這一輪 PX4 v1.18.0 在懸停項目結束時，回報的是緊接其後的 DO_CHANGE_SPEED 序號；任務腳本把兩者任一回報都算到達。資料在 [sitl-town01-carla-cruise.json](docs/results/sitl-town01-carla-cruise.json)。
+
+### CARLA 1.0 UE，pegasus-rs 加 Rust 剛體積分，PX4 SITL
+
+<p>
+<img src="docs/images/carla-ue-pegasus-rs-t12s.jpg" width="48%" alt="CARLA 1.0 Town01_Opt，第 12 秒，機身以白色塑膠袋道具代替">
+<img src="docs/images/carla-ue-pegasus-rs-t30s.jpg" width="48%" alt="CARLA 1.0 Town01_Opt，第 30 秒，沿方形航線飛行">
+</p>
+
+第 12、30 秒。CARLA 1.0 Epic 畫質、ClearNoon 天氣，機身以 `static.prop.plasticbag` 代替，旋翼不轉。錄影時即時率 0.55（整輪，含伺服器載入）。
 
 ### CARLA 資產版 Town01，pegasus-rs 第 1 級，PX4 SITL
 
@@ -304,6 +379,43 @@ docker stop px4-sitl
 - 影格編碼：`docker run --rm --network none --user "$(id -u):$(id -g)" -v "$OUT":/out ct1-mav:2.4.50 ffmpeg -framerate 30 -i /out/video/%06d.jpg -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p /out/video.mp4`。
 - 彙整：[drone/sitl/summarize.py](drone/sitl/summarize.py) 把一次飛行整理成結果 JSON，[drone/sitl/summarize_profile.py](drone/sitl/summarize_profile.py) 彙整多輪剖析，用法見檔頭。GPU 數字來自主機上另跑的 `nvidia-smi --query-gpu=timestamp,memory.used,utilization.gpu,power.draw --format=csv,noheader,nounits -lms 500 > $OUT/gpu.csv`。
 
+### CARLA 上飛一次
+
+CARLA 伺服器、PX4 SITL、任務腳本、CARLA 用戶端四個容器。Town01_Opt 在 CARLA 1.0 的 AdditionalMaps 內容包裡，伺服器以 `-carla-packs` 唯讀掛載。
+
+```sh
+REPO=$PWD
+OUT=$PWD/receipts/carla-fly
+PACKS=/path/to/packs          # 內含解開的 AdditionalMaps/（AdditionalMaps_1.0.tar.gz）
+mkdir -p "$OUT" build/carla-client
+
+# 用戶端映像：carla wheel 取自伺服器映像
+cp carla/client/Dockerfile build/carla-client/
+docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD/build/carla-client":/out \
+  --entrypoint bash carlasim/carla:1.0 -c "cp PythonAPI/carla/dist/carla-1.0-cp312-cp312-linux_x86_64.whl /out/"
+docker build -t ct1-carla-client:1.0 build/carla-client
+
+# 1. CARLA 伺服器，RPC 只開在 127.0.0.1
+docker run -d --rm --name carla --gpus all -e NVIDIA_VISIBLE_DEVICES=all -e NVIDIA_DRIVER_CAPABILITIES=all \
+  -p 127.0.0.1:2000-2002:2000-2002 -v "$PACKS":/packs:ro \
+  carlasim/carla:1.0 bash CarlaUnreal.sh -RenderOffScreen -nosound -quality-level=Epic -carla-packs=/packs
+
+# 2. PX4 SITL 與任務腳本：同「飛一次 P2」的第 1、2 步
+
+# 3. 用戶端：pegasus-rs 算感測器、推力、MAVLink 並積分剛體；CARLA 同步模式 60 Hz 只渲染
+docker run --rm --network host --user "$(id -u):$(id -g)" -e HOME=/tmp -e PYTHONUNBUFFERED=1 \
+  --tmpfs /tmp:rw,size=1g,mode=1777 \
+  -v "$REPO/carla":/app:ro -v "$REPO/rust/pegasus-rs/py":/pegrs:ro -v "$OUT":/out \
+  ct1-carla-client:1.0 python3 -I /app/fly_carla.py --out /out --pegasus-rs /pegrs --tm-port 8123
+
+docker stop carla px4-sitl
+```
+
+- `--camera none --no-rendering` 不渲染；`--video` 錄追蹤相機到 `$OUT/video.mp4`；`--list-props` 列出道具，`--gallery a,b,c` 把道具排成一列拍一張比較圖，這兩項不需要 PX4。
+- 輸出：`fly.json`（伺服器版本、地面高度、每幀拆解、`pegasus-rs` 狀態）與 `frames.csv`。彙整用 [carla/summarize_fly.py](carla/summarize_fly.py)。
+- Isaac 的對照：`fly.py` 加 `--chase-readback`，追蹤相機每幀讀回影像、不存檔。
+- 俯視巡航：任務腳本加 `--route /app/routes/town01-cruise.json --alt 40 --speed 10 --hover 3 --timeout 2400`；`fly.py` 加 `--video --chase-mode topdown --overview --inset-map --onboard-cam 480 270 --duration 600`。彙整用 [drone/sitl/summarize_cruise.py](drone/sitl/summarize_cruise.py)。
+
 ## 限制
 
 - 主要量測用的 Town01 USD 是簡化場景。換成 CARLA 原本的模型與材質後，1280 × 720 的渲染管線從 9.74 ms 升到 13.86 ms（同時段量測）；其他場景要重量，量法是用 `--impl kit` 跑 P2，kit 的 CPU 路徑很短，每幀就近似渲染管線。
@@ -313,6 +425,7 @@ docker stop px4-sitl
 - 離線單步耗時是在開發用筆電量的，絕對值會隨負載與時脈變動。
 - Pegasus 只以 standalone 方式使用（`fly.py` 直接匯入），Kit 擴充的 UI 沒有移植。
 - 影片中的 Rust 飛控（主機版與飛控板韌體）不在這個 repo。
+- CARLA 端的剛體只和地面平面接觸，不和建物、樹木碰撞；機身是 CARLA 的道具，外觀與 Iris 不同。
 
 ## 目錄
 
@@ -322,7 +435,8 @@ docker stop px4-sitl
 | `rust/pegasus-kit/` | 第 2 級：C++ 薄殼、C 標頭、ctypes 綁定 |
 | `rust/mavlite/` | MAVLink 編解碼（no_std），`pegasus-rs` 以 path 依賴使用 |
 | `drone/pegasus/` | Pegasus Simulator v5.1.0 與移植到 Isaac 6.2 的修改 |
-| `drone/sitl/` | Isaac 端進入點 `fly.py`、`kit_impl.py`、剖析 `prof.py`、任務腳本、彙整工具 |
+| `drone/sitl/` | Isaac 端進入點 `fly.py`、`kit_impl.py`、剖析 `prof.py`、任務腳本、航線 `routes/`、彙整工具 |
+| `carla/` | CARLA 用戶端 `fly_carla.py`、彙整 `summarize_fly.py`、用戶端映像的 Dockerfile |
 | `drone/isaac/`、`drone/px4/`、`drone/sitl/mav/` | 映像的 Dockerfile |
 | `docs/results/` | 量測結果 JSON |
 | `docs/videos/`、`docs/images/` | 影片、截圖、架構圖 |
@@ -339,4 +453,4 @@ docker stop px4-sitl
 | Kit 核心標頭、`omni_physics` 110.4.4 標頭 | NVIDIA 授權 | 不含，建置第 2 級時自行取得；來源與 sha256 見 [rust/pegasus-kit/README.md](rust/pegasus-kit/README.md) |
 | [MAVLink](https://github.com/mavlink/mavlink) 訊息定義（commit `3c74ee3`） | MIT | `rust/mavlite/defs/*.xml`，`rust/mavlite/src/generated.rs` 由此產生 |
 | pymavlink 2.4.50、pyserial 3.5 | LGPL-3.0、BSD-3-Clause | 不含，映像建置時以 pip 安裝 |
-| [CARLA](https://github.com/carla-simulator/carla) 1.0 Town01 | CARLA 專屬素材採 CC-BY（CARLA README 未註明版本） | 不含 USD、網格與貼圖。`docs/images/town01-carla-compare.jpg` 左欄是 CARLA 1.0 的渲染畫面；右欄、`sitl-town01-carla` 的影格與影片是 CARLA 素材轉成 USD 後在 Isaac 渲染的畫面，材質與天空有改動，差異見「CARLA 資產版 Town01」一節。素材出處：CARLA Simulator |
+| [CARLA](https://github.com/carla-simulator/carla) 1.0 Town01 | CARLA 專屬素材採 CC-BY（CARLA README 未註明版本）；程式採 MIT | 不含 USD、網格與貼圖，也不含 CARLA 的 Python 用戶端（建置用戶端映像時從 `carlasim/carla:1.0` 取出）。`docs/images/town01-carla-compare.jpg` 左欄與 `carla-ue-pegasus-rs` 的影格與影片是 CARLA 1.0 的渲染畫面；右欄、`sitl-town01-carla` 與 `sitl-town01-carla-cruise` 的影格與影片是 CARLA 素材轉成 USD 後在 Isaac 渲染的畫面，材質與天空有改動，差異見「CARLA 資產版 Town01」一節。素材出處：CARLA Simulator |

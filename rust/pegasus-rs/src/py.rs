@@ -11,6 +11,7 @@ use crate::backend::{Interrupted, Waiter};
 use crate::core::{Core, CoreConfig, StepError};
 use crate::dynamics::NUM_ROTORS;
 use crate::link::Endpoint;
+use crate::rigid::{Body, BodyConfig};
 use crate::stats::{Stats, now_if};
 
 // ------------------------------------------------------------------ 等待時釋放 GIL
@@ -309,6 +310,8 @@ fn read_vec<const N: usize>(obj: &Bound<'_, PyAny>, name: &str) -> PyResult<[f64
 #[pyclass(name = "Core", module = "pegasus_rs")]
 pub struct PyCore {
     core: Core,
+    /// attach_body 之後才有：沒有物理引擎時（CARLA）由 Rust 積分剛體。
+    body: Option<(BodyConfig, Body)>,
 }
 
 fn stats_dict<'py>(py: Python<'py>, s: &Stats) -> PyResult<Bound<'py, PyDict>> {
@@ -329,7 +332,7 @@ impl PyCore {
     fn new(config: Option<Bound<'_, PyDict>>) -> PyResult<Self> {
         let cfg = parse_config(config)?;
         let core = Core::new(cfg)?;
-        Ok(Self { core })
+        Ok(Self { core, body: None })
     }
 
     /// 一個物理步，回傳 (forces (5,3), torques (5,3), rotor_anim (4,))。
@@ -429,6 +432,85 @@ impl PyCore {
     /// 不連線模式下指定旋翼參考（rad/s），相當於 backend.input_reference()；對拍與基準測試用。
     fn set_rotor_reference(&mut self, reference: [f64; NUM_ROTORS]) {
         self.core.set_rotor_reference(reference);
+    }
+
+    /// 掛上 Rust 剛體積分（沒有物理引擎時用，例如 CARLA）。機身靜止在 (x, y, ground_z)，偏航 yaw（rad，ENU）。
+    /// config 鍵：mass、inertia（3）、gravity、ground_z、substeps、rotor_pos_flu（4×3）；未給的取 rigid.rs 的預設。
+    #[pyo3(signature = (x, y, yaw = 0.0, config = None))]
+    fn attach_body(&mut self, x: f64, y: f64, yaw: f64, config: Option<Bound<'_, PyDict>>) -> PyResult<()> {
+        let mut c = BodyConfig::default();
+        if let Some(d) = config {
+            let mut t = Cfg::new(d, "body.");
+            t.f64("mass", &mut c.mass)?;
+            t.arr("inertia", &mut c.inertia)?;
+            t.f64("gravity", &mut c.gravity)?;
+            t.f64("ground_z", &mut c.ground_z)?;
+            if let Some(v) = t.raw("substeps")? {
+                c.substeps = v.ok_or_else(|| t.err("substeps", "不可為 None"))?.extract().map_err(|_| t.err("substeps", "要是正整數"))?;
+            }
+            if let Some(v) = t.raw("rotor_pos_flu")? {
+                let r: Vec<[f64; 3]> = v.ok_or_else(|| t.err("rotor_pos_flu", "不可為 None"))?.extract()
+                    .map_err(|_| t.err("rotor_pos_flu", "要是 4 個 [x, y, z]"))?;
+                if r.len() != NUM_ROTORS {
+                    return Err(t.err("rotor_pos_flu", "要是 4 個 [x, y, z]"));
+                }
+                c.rotor_pos_flu.copy_from_slice(&r);
+            }
+            t.finish()?;
+        }
+        if !(c.mass > 0.0) || c.inertia.iter().any(|j| !(*j > 0.0)) || c.substeps == 0 {
+            return Err(PyValueError::new_err("body：mass、inertia 要大於 0，substeps 至少 1"));
+        }
+        let b = Body::at_rest(x, y, yaw, &c);
+        self.body = Some((c, b));
+        Ok(())
+    }
+
+    /// 跑 n 個物理步：每步以目前剛體狀態呼叫 step（含 PX4 lockstep），再以算出的力積分 dt。
+    /// 回傳 (pos_enu, quat_wxyz)，都是 tuple。等待 PX4 時釋放 GIL，Ctrl-C 丟 KeyboardInterrupt。
+    #[allow(clippy::type_complexity)]
+    fn advance(&mut self, py: Python<'_>, n: u32, dt: f64) -> PyResult<((f64, f64, f64), (f64, f64, f64, f64))> {
+        let Some((cfg, body)) = self.body.as_mut() else {
+            return Err(PyValueError::new_err("先呼叫 attach_body"));
+        };
+        let mut waiter = PyWaiter { py, err: None };
+        for _ in 0..n {
+            let t0 = now_if(self.core.cfg.profile);
+            let out = match self.core.step(dt, body.pos, body.quat_wxyz(), body.vel, body.ang_vel_world(), &mut waiter) {
+                Ok(o) => o,
+                Err(StepError::ZeroQuaternion) => return Err(PyValueError::new_err("剛體四元數範數為 0")),
+                Err(StepError::Interrupted) => {
+                    return Err(waiter.err.take().unwrap_or_else(|| PyKeyboardInterrupt::new_err("等待 PX4 時中止")));
+                }
+            };
+            body.integrate(cfg, &out, dt);
+            self.core.stats.step.lap(t0);
+        }
+        let [x, y, z] = body.pos;
+        let [qw, qx, qy, qz] = body.quat_wxyz();
+        Ok(((x, y, z), (qw, qx, qy, qz)))
+    }
+
+    /// 剛體狀態：pos、vel（世界 ENU）、quat_wxyz（FLU 到 ENU）、ang_vel_body（FLU）、on_ground，以及 config。
+    fn body_state<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyDict>> {
+        let Some((c, b)) = self.body.as_ref() else {
+            return Err(PyValueError::new_err("先呼叫 attach_body"));
+        };
+        let d = PyDict::new(py);
+        d.set_item("pos", b.pos)?;
+        d.set_item("vel", b.vel)?;
+        d.set_item("quat_wxyz", b.quat_wxyz())?;
+        d.set_item("ang_vel_body", b.w_body)?;
+        d.set_item("on_ground", b.on_ground)?;
+        let cfg = PyDict::new(py);
+        cfg.set_item("mass", c.mass)?;
+        cfg.set_item("inertia", c.inertia)?;
+        cfg.set_item("gravity", c.gravity)?;
+        cfg.set_item("ground_z", c.ground_z)?;
+        cfg.set_item("substeps", c.substeps)?;
+        cfg.set_item("rotor_pos_flu", c.rotor_pos_flu.to_vec())?;
+        d.set_item("config", cfg)?;
+        Ok(d)
     }
 
     /// 關閉 MAVLink 連線（釋放埠），相當於原版 backend.stop()。

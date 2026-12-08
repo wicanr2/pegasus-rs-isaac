@@ -10,6 +10,7 @@
 //! - `backend`、`link`：backends/px4_mavlink_backend.py 與 pymavlink 連線
 //! - `rng`：numpy 舊式全域亂數
 //! - `core`：vehicle.py `_physics_step` 的整體順序
+//! - `rigid`：沒有物理引擎時（CARLA）的剛體積分，原版沒有對應
 //! - `py`：PyO3 介面（feature `python`）
 
 pub mod backend;
@@ -17,6 +18,7 @@ pub mod core;
 pub mod dynamics;
 pub mod geo;
 pub mod link;
+pub mod rigid;
 pub mod rng;
 pub mod rot;
 pub mod sensors;

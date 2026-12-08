@@ -3,7 +3,7 @@
 在 Isaac Sim 6.2 容器內以 /isaac-sim/python.sh 執行（指令見根目錄 README「執行」），輸出到 --out：
   fly.json          場景、飛控、模擬秒數、牆鐘秒數、即時率、每幀耗時統計、剖析結果
   frames.csv        每個渲染幀：模擬時間、牆鐘耗時、Iris 真值位置（ENU）
-  video/NNNNNN.jpg  --video 時的追蹤相機影格（30 fps）
+  video/NNNNNN.jpg  --video 時的追蹤相機影格（30 fps）；--chase-readback 時同一台相機每幀取像、不存檔
 
 飛控：
   px4    PX4 SITL，Pegasus 以 tcpin 在 localhost:4560 等 PX4 連入
@@ -42,6 +42,20 @@ ap.add_argument("--fixed-omega", type=float, default=600.0, help="fixed 飛控�
 ap.add_argument("--duration", type=float, default=180.0, help="最長模擬秒數")
 ap.add_argument("--done-file", default="mission_done")
 ap.add_argument("--video", action="store_true")
+ap.add_argument("--chase-readback", action="store_true",
+                help="追蹤相機每個渲染幀取像到 Python、不存檔；對照 CARLA 用戶端每幀收影像（carla/fly_carla.py）")
+ap.add_argument("--chase-mode", choices=["behind", "topdown"], default="behind",
+                help="behind：機身後上方 (−4.5, −4.5, +3) m 看向機身；topdown：機身正上方 --chase-height 往下拍，畫面上方為北")
+ap.add_argument("--chase-height", type=float, default=35.0, help="topdown 相機在機身上方的高度 m")
+ap.add_argument("--overview", action="store_true",
+                help="錄影開頭先把相機放在 --overview-center 上方 --overview-height、水平視野 90° 往下拍，存 overview.jpg 與 overview.json")
+ap.add_argument("--overview-center", type=float, nargs=2, default=[197.5, -164.5], metavar=("E", "N"),
+                help="預設是 Town01 道路範圍（Town01.xodr：e −2 到 397、n −331 到 2）的中心")
+ap.add_argument("--overview-height", type=float, default=320.0)
+ap.add_argument("--inset-map", action="store_true", help="每張影格右下角疊全鎮小地圖與飛過的軌跡（需要 --overview）")
+ap.add_argument("--onboard-cam", type=int, nargs=2, default=None, metavar=("W", "H"),
+                help="機上相機解析度：掛在機身 body 下，朝前、向下傾 --onboard-pitch 度；--video 時貼在每張影格右上角")
+ap.add_argument("--onboard-pitch", type=float, default=30.0)
 ap.add_argument("--no-render", action="store_true")
 ap.add_argument("--res", type=int, nargs=2, default=[1280, 720], metavar=("W", "H"), help="Kit 視埠的渲染解析度")
 ap.add_argument("--profile", action="store_true")
@@ -321,7 +335,8 @@ def main():
         print("BODY_PAINTED", paint_body(stage, "/World/quadrotor", a.body_color), flush=True)
 
     cam_path, annot, cam_xform = None, None, None
-    if a.video:
+    onboard = None
+    if a.video or a.chase_readback:
         import omni.replicator.core as rep
         from isaacsim.core.experimental.prims import XformPrim
         from PIL import Image
@@ -333,8 +348,64 @@ def main():
         rp = rep.create.render_product(cam_path, (1280, 720))
         annot = rep.AnnotatorRegistry.get_annotator("rgb")
         annot.attach([rp])
+        if a.onboard_cam:
+            # 找 Iris 的剛體 body；機上相機作為它的子 prim，跟著機身移動與轉動
+            bodies = [pr for pr in Usd.PrimRange(stage.GetPrimAtPath("/World/quadrotor")) if pr.GetName() == "body"]
+            body = next((pr for pr in bodies if pr.HasAPI(UsdPhysics.RigidBodyAPI)), bodies[0] if bodies else None)
+            if body is None:
+                raise SystemExit("找不到 /World/quadrotor 下的 body 剛體")
+            ob_path = str(body.GetPath()) + "/onboard_cam"
+            ob = UsdGeom.Camera.Define(stage, ob_path)
+            ob.CreateFocalLengthAttr(12.0)
+            ob.CreateHorizontalApertureAttr(20.955)
+            ob.CreateVerticalApertureAttr(20.955 * a.onboard_cam[1] / a.onboard_cam[0])
+            ob.CreateClippingRangeAttr(Gf.Vec2f(0.05, 2000.0))
+            # USD 相機朝 −Z、上方 +Y。機身 FLU：相機的右 = −Y、上 = +Z、後 = −X，再繞機身 +Y 轉 pitch 讓鏡頭往下
+            base = np.array([[0.0, 0.0, -1.0], [-1.0, 0.0, 0.0], [0.0, 1.0, 0.0]])
+            qx, qy, qz, qw = (Rotation.from_euler("y", a.onboard_pitch, degrees=True) * Rotation.from_matrix(base)).as_quat()
+            xf = UsdGeom.Xformable(ob)
+            xf.AddTranslateOp().Set(Gf.Vec3d(0.15, 0.0, -0.03))
+            xf.AddOrientOp().Set(Gf.Quatf(float(qw), float(qx), float(qy), float(qz)))
+            ob_rp = rep.create.render_product(ob_path, tuple(a.onboard_cam))
+            ob_annot = rep.AnnotatorRegistry.get_annotator("rgb")
+            ob_annot.attach([ob_rp])
+            onboard = {"path": ob_path, "res": list(a.onboard_cam), "pitch_down_deg": a.onboard_pitch, "focal_mm": 12.0,
+                       "mount_flu_m": [0.15, 0.0, -0.03], "annot": ob_annot, "frames": 0}
+            print("ONBOARD_CAM", ob_path, a.onboard_cam, flush=True)
         cam_xform = XformPrim(cam_path, reset_xform_op_properties=True)
         (out / "video").mkdir(parents=True, exist_ok=True)
+
+    # 全鎮俯視圖：相機姿態為單位四元數時朝 −Z（向下）、影像上方 +Y（北）、右方 +X（東）。
+    # 孔徑比照 1280 × 720 設定，水平視野 90° 時每像素 2·H / 1280 公尺。
+    OV_FRAMES = 120 if (a.video and a.overview) else 0
+    ov = None
+    if OV_FRAMES:
+        ov = {"center_enu": list(a.overview_center), "height_m": a.overview_height, "hfov_deg": 90.0, "res": [1280, 720],
+              "m_per_px": 2.0 * a.overview_height / 1280.0, "frames_before_grab": OV_FRAMES}
+        cam.CreateHorizontalApertureAttr(20.955)
+        cam.CreateVerticalApertureAttr(20.955 * 720.0 / 1280.0)
+    inset = {"base": None, "track": []}
+
+    def inset_px(e, n):
+        """ENU → 小地圖像素。"""
+        m = ov["m_per_px"]
+        x = 640.0 + (e - ov["center_enu"][0]) / m - inset["crop"][0]
+        y = 360.0 - (n - ov["center_enu"][1]) / m - inset["crop"][1]
+        return x * inset["scale"], y * inset["scale"]
+
+    def compose(img, e, n):
+        from PIL import ImageDraw
+        base = inset["base"].copy()
+        d = ImageDraw.Draw(base)
+        inset["track"].append(inset_px(e, n))
+        if len(inset["track"]) > 1:
+            d.line(inset["track"], fill=(255, 140, 0), width=3)
+        x, y = inset["track"][-1]
+        d.ellipse((x - 6, y - 6, x + 6, y + 6), fill=(230, 30, 30), outline=(255, 255, 255), width=2)
+        w, h = base.size
+        img.paste((255, 255, 255), (1280 - w - 18, 720 - h - 18, 1280 - 14, 720 - 14))
+        img.paste(base, (1280 - w - 16, 720 - h - 16))
+        return img
 
     world.reset()
     timeline.play()
@@ -346,7 +417,7 @@ def main():
     print("SIM_STARTED", vehicle._sim_running, flush=True)
 
     dt_render = world.get_rendering_dt() if not a.no_render else world.get_physics_dt()
-    frames, sim_t, n_saved = [], 0.0, 0
+    frames, sim_t, n_saved, n_read = [], 0.0, 0, 0
     prof_started = False
     flew, landed_frames = False, 0
     done_path = out / a.done_file
@@ -367,14 +438,53 @@ def main():
                 vehicle.reset_stats()
             prof_started = True
             prof_t0, prof_wall0, prof_frame0 = sim_t, time.perf_counter(), len(frames)
-        if a.video:
+        if (a.video or a.chase_readback) and step < OV_FRAMES:
+            c = ov["center_enu"]
+            if step == 0:
+                cam.GetFocalLengthAttr().Set(20.955 / 2.0)  # tan(45°) = 1，水平視野 90°
+            cam_xform.set_world_poses(positions=[[c[0], c[1], a.overview_height]], orientations=[[1.0, 0.0, 0.0, 0.0]])
+            if step == OV_FRAMES - 1:
+                rgba = annot.get_data()
+                ov_img = Image.fromarray(np.asarray(rgba)[:, :, :3])
+                ov_img.save(out / "overview.jpg", quality=92)
+                # 小地圖：裁到道路範圍外加 15 m，縮成高 300 像素
+                m = ov["m_per_px"]
+                x0 = max(0, int(640 + (-15.0 - c[0]) / m)); x1 = min(1280, int(640 + (412.0 - c[0]) / m))
+                y0 = max(0, int(360 - (17.0 - c[1]) / m)); y1 = min(720, int(360 - (-346.0 - c[1]) / m))
+                inset["crop"] = (x0, y0)
+                inset["scale"] = 300.0 / (y1 - y0)
+                inset["base"] = ov_img.crop((x0, y0, x1, y1)).resize((round((x1 - x0) * inset["scale"]), 300))
+                ov["inset_crop_px"] = [x0, y0, x1, y1]
+                (out / "overview.json").write_text(json.dumps(ov, indent=2) + "\n")
+                cam.GetFocalLengthAttr().Set(16.0)
+                print("OVERVIEW_SAVED", json.dumps(ov), flush=True)
+        elif a.video or a.chase_readback:
             target = np.array([p[0], p[1], p[2]])
-            pos = target + np.array([-4.5, -4.5, 3.0])
-            cam_xform.set_world_poses(positions=[pos.tolist()], orientations=[look_at_wxyz(pos, target)])
-            if step % 2 == 0:
+            if a.chase_mode == "topdown":
+                pos, q_cam = target + np.array([0.0, 0.0, a.chase_height]), [1.0, 0.0, 0.0, 0.0]
+            else:
+                pos = target + np.array([-4.5, -4.5, 3.0])
+                q_cam = look_at_wxyz(pos, target)
+            cam_xform.set_world_poses(positions=[pos.tolist()], orientations=[q_cam])
+            if a.chase_readback:
                 rgba = annot.get_data()
                 if rgba is not None and getattr(rgba, "size", 0) > 0:
-                    Image.fromarray(np.asarray(rgba)[:, :, :3]).save(out / "video" / f"{n_saved:06d}.jpg", quality=88)
+                    n_read += 1
+            elif step % 2 == 0:
+                rgba = annot.get_data()
+                if rgba is not None and getattr(rgba, "size", 0) > 0:
+                    img = Image.fromarray(np.asarray(rgba)[:, :, :3])
+                    if onboard is not None:
+                        ob_rgba = onboard["annot"].get_data()
+                        if ob_rgba is not None and getattr(ob_rgba, "size", 0) > 0:
+                            ob_img = Image.fromarray(np.asarray(ob_rgba)[:, :, :3])
+                            w_, h_ = ob_img.size
+                            img.paste((255, 255, 255), (1280 - w_ - 18, 14, 1280 - 14, h_ + 18))
+                            img.paste(ob_img, (1280 - w_ - 16, 16))
+                            onboard["frames"] += 1
+                    if a.inset_map and inset["base"] is not None:
+                        img = compose(img, float(p[0]), float(p[1]))
+                    img.save(out / "video" / f"{n_saved:06d}.jpg", quality=88)
                     n_saved += 1
         step += 1
         if step % 600 == 0:
@@ -411,7 +521,7 @@ def main():
     ms = [r[1] for r in frames[len(frames) // 10:]] or [0.0]
     res = {
         "scene": a.scene, "fc": a.fc, "impl": a.impl, "lockstep": not a.no_lockstep, "render": not a.no_render,
-        "video": a.video, "res": list(a.res),
+        "video": a.video, "chase_mode": a.chase_mode, "onboard_cam": ({k: v for k, v in onboard.items() if k != "annot"} if onboard else None), "overview": ov, "chase_readback": a.chase_readback, "chase_frames_read": n_read, "res": list(a.res),
         "renderer_resolution": [carb.settings.get_settings().get("/app/renderer/resolution/width"),
                                 carb.settings.get_settings().get("/app/renderer/resolution/height")],
         "physics_dt": world.get_physics_dt(), "rendering_dt": world.get_rendering_dt(),

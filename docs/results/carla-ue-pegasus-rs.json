@@ -1,0 +1,699 @@
+{
+  "item": "carla-ue-pegasus-rs",
+  "conditions": "CARLA 1.0 Town01_Opt，Epic，ClearNoon，同步模式 60 Hz；pegasus-rs 第 1 級核心加 Rust 剛體積分，物理 250 Hz，PX4 v1.18.0 SITL lockstep，Iris 參數，航線同 Isaac。機身以 CARLA 道具代替。",
+  "carla": {
+    "chase_camera_each_frame": {
+      "receipt": "carla-fly-cam-20261208-142909",
+      "args": {
+        "camera": "chase",
+        "no_rendering": false,
+        "res": [
+          1280,
+          720
+        ],
+        "fov": 66.4,
+        "prop": "static.prop.plasticbag",
+        "video": false,
+        "mass": 1.62,
+        "rest_height": 0.0618
+      },
+      "server_version": "1.0",
+      "map": "Carla/Maps/Town01_Opt",
+      "ground_carla_z": 0.1033,
+      "prop": {
+        "id": "static.prop.plasticbag",
+        "extent": [
+          0.155,
+          0.201,
+          0.276
+        ],
+        "center": [
+          0.0,
+          0.008,
+          -0.25
+        ]
+      },
+      "body": {
+        "mass": 1.62,
+        "inertia": [
+          0.029125,
+          0.029125,
+          0.055225
+        ],
+        "gravity": 9.80665,
+        "ground_z": 0.16505074195861816,
+        "substeps": 4,
+        "rotor_pos_flu": [
+          [
+            0.138,
+            -0.2067,
+            0.023
+          ],
+          [
+            -0.1251,
+            0.2188,
+            0.023
+          ],
+          [
+            0.138,
+            0.2026,
+            0.023
+          ],
+          [
+            -0.1242,
+            -0.2223,
+            0.023
+          ]
+        ]
+      },
+      "realtime_factor_whole_run": 0.6026,
+      "measured": {
+        "from_sim_t": 5.0,
+        "frames": 3120,
+        "frame_ms": {
+          "n": 3120,
+          "mean": 25.328,
+          "p50": 21.977,
+          "p95": 49.891,
+          "max": 60.538
+        },
+        "advance_ms": {
+          "n": 3120,
+          "mean": 0.558,
+          "p50": 0.393,
+          "p95": 1.796,
+          "max": 3.637
+        },
+        "batch_ms": {
+          "n": 3120,
+          "mean": 0.145,
+          "p50": 0.113,
+          "p95": 0.451,
+          "max": 1.105
+        },
+        "tick_ms": {
+          "n": 3120,
+          "mean": 1.129,
+          "p50": 0.895,
+          "p95": 3.204,
+          "max": 6.09
+        },
+        "image_ms": {
+          "n": 3120,
+          "mean": 23.496,
+          "p50": 20.577,
+          "p95": 44.451,
+          "max": 54.738
+        },
+        "realtime_factor": 0.6583,
+        "rs_per_frame_ms": {
+          "state": 0.0008,
+          "dynamics": 0.001,
+          "mavlink_wait": 0.4472,
+          "mavlink_send": 0.0686,
+          "sensors": 0.0252,
+          "sim_state": 0.0016,
+          "step": 0.5486
+        },
+        "rs_calls": {
+          "state": 13000,
+          "dynamics": 13000,
+          "mavlink_wait": 13000,
+          "mavlink_send": 13000,
+          "sensors": 13000,
+          "sim_state": 13000,
+          "step": 13000
+        }
+      },
+      "rs_status": {
+        "steps": 14250,
+        "actuator_messages": 14209,
+        "heartbeats_sent": 91,
+        "lockstep_timeouts": 0,
+        "connected": true,
+        "rx_messages": 14211,
+        "tx_messages": 28581,
+        "crc_errors": 0,
+        "io_errors": 0,
+        "tx_dropped": 0
+      },
+      "mission_result": "PASS",
+      "fly_result": "PASS",
+      "truth": {
+        "start_enu": [
+          168.0,
+          -62.0,
+          0.1651
+        ],
+        "airborne_sim_seconds": 38.75,
+        "max_alt_above_start_m": 2.055,
+        "east_span_m": 5.199,
+        "north_span_m": 5.19,
+        "corner_min_dist_m": {
+          "north": 0.141,
+          "north_east": 0.154,
+          "east": 0.104
+        },
+        "final_alt_above_start_m": 0.0
+      },
+      "gpu": {
+        "vram_peak_mib": 11690.0,
+        "util_mean_pct": 34.2,
+        "power_mean_w": 32.5,
+        "samples": 337
+      },
+      "host": {
+        "load_average_at_start": [
+          9.98,
+          8.58,
+          5.94
+        ],
+        "gpu_apps_before": ""
+      },
+      "pegasus_rs_so_sha256": "d295bba842aed89fbf544899bb2ff41b72b1c1a3230d60b8bf64469c96a076ba"
+    },
+    "no_rendering": {
+      "receipt": "carla-fly-norender-20261208-143307",
+      "args": {
+        "camera": "none",
+        "no_rendering": true,
+        "res": [
+          1280,
+          720
+        ],
+        "fov": 66.4,
+        "prop": "static.prop.plasticbag",
+        "video": false,
+        "mass": 1.62,
+        "rest_height": 0.0618
+      },
+      "server_version": "1.0",
+      "map": "Carla/Maps/Town01_Opt",
+      "ground_carla_z": 0.1033,
+      "prop": {
+        "id": "static.prop.plasticbag",
+        "extent": [
+          0.155,
+          0.201,
+          0.276
+        ],
+        "center": [
+          0.0,
+          0.008,
+          -0.25
+        ]
+      },
+      "body": {
+        "mass": 1.62,
+        "inertia": [
+          0.029125,
+          0.029125,
+          0.055225
+        ],
+        "gravity": 9.80665,
+        "ground_z": 0.16505074195861816,
+        "substeps": 4,
+        "rotor_pos_flu": [
+          [
+            0.138,
+            -0.2067,
+            0.023
+          ],
+          [
+            -0.1251,
+            0.2188,
+            0.023
+          ],
+          [
+            0.138,
+            0.2026,
+            0.023
+          ],
+          [
+            -0.1242,
+            -0.2223,
+            0.023
+          ]
+        ]
+      },
+      "realtime_factor_whole_run": 9.194,
+      "measured": {
+        "from_sim_t": 5.0,
+        "frames": 4680,
+        "frame_ms": {
+          "n": 4680,
+          "mean": 0.85,
+          "p50": 0.682,
+          "p95": 3.323,
+          "max": 6.418
+        },
+        "advance_ms": {
+          "n": 4680,
+          "mean": 0.284,
+          "p50": 0.216,
+          "p95": 1.113,
+          "max": 2.304
+        },
+        "batch_ms": {
+          "n": 4680,
+          "mean": 0.051,
+          "p50": 0.04,
+          "p95": 0.179,
+          "max": 0.732
+        },
+        "tick_ms": {
+          "n": 4680,
+          "mean": 0.515,
+          "p50": 0.427,
+          "p95": 1.821,
+          "max": 5.025
+        },
+        "image_ms": {
+          "n": 4680,
+          "mean": 0.001,
+          "p50": 0.0,
+          "p95": 0.001,
+          "max": 0.018
+        },
+        "realtime_factor": 19.6029,
+        "rs_per_frame_ms": {
+          "state": 0.0004,
+          "dynamics": 0.0004,
+          "mavlink_wait": 0.2269,
+          "mavlink_send": 0.0385,
+          "sensors": 0.0119,
+          "sim_state": 0.0008,
+          "step": 0.2812
+        },
+        "rs_calls": {
+          "state": 19500,
+          "dynamics": 19500,
+          "mavlink_wait": 19500,
+          "mavlink_send": 19500,
+          "sensors": 19500,
+          "sim_state": 19500,
+          "step": 19500
+        }
+      },
+      "rs_status": {
+        "steps": 20750,
+        "actuator_messages": 20700,
+        "heartbeats_sent": 9,
+        "lockstep_timeouts": 0,
+        "connected": true,
+        "rx_messages": 20702,
+        "tx_messages": 41499,
+        "crc_errors": 0,
+        "io_errors": 0,
+        "tx_dropped": 0
+      },
+      "mission_result": "PASS",
+      "fly_result": "PASS",
+      "truth": {
+        "start_enu": [
+          168.0,
+          -62.0,
+          0.1651
+        ],
+        "airborne_sim_seconds": 38.72,
+        "max_alt_above_start_m": 2.048,
+        "east_span_m": 5.238,
+        "north_span_m": 5.204,
+        "corner_min_dist_m": {
+          "north": 0.139,
+          "north_east": 0.123,
+          "east": 0.09
+        },
+        "final_alt_above_start_m": 0.0
+      },
+      "gpu": {
+        "vram_peak_mib": 10509.0,
+        "util_mean_pct": 4.8,
+        "power_mean_w": 9.5,
+        "samples": 163
+      },
+      "host": {
+        "load_average_at_start": [
+          5.18,
+          6.84,
+          5.82
+        ],
+        "gpu_apps_before": ""
+      },
+      "pegasus_rs_so_sha256": "d295bba842aed89fbf544899bb2ff41b72b1c1a3230d60b8bf64469c96a076ba"
+    },
+    "video": {
+      "receipt": "carla-fly-video-20261208-143451",
+      "args": {
+        "camera": "chase",
+        "no_rendering": false,
+        "res": [
+          1280,
+          720
+        ],
+        "fov": 66.4,
+        "prop": "static.prop.plasticbag",
+        "video": true,
+        "mass": 1.62,
+        "rest_height": 0.0618
+      },
+      "server_version": "1.0",
+      "map": "Carla/Maps/Town01_Opt",
+      "ground_carla_z": 0.1033,
+      "prop": {
+        "id": "static.prop.plasticbag",
+        "extent": [
+          0.155,
+          0.201,
+          0.276
+        ],
+        "center": [
+          0.0,
+          0.008,
+          -0.25
+        ]
+      },
+      "body": {
+        "mass": 1.62,
+        "inertia": [
+          0.029125,
+          0.029125,
+          0.055225
+        ],
+        "gravity": 9.80665,
+        "ground_z": 0.16505074195861816,
+        "substeps": 4,
+        "rotor_pos_flu": [
+          [
+            0.138,
+            -0.2067,
+            0.023
+          ],
+          [
+            -0.1251,
+            0.2188,
+            0.023
+          ],
+          [
+            0.138,
+            0.2026,
+            0.023
+          ],
+          [
+            -0.1242,
+            -0.2223,
+            0.023
+          ]
+        ]
+      },
+      "realtime_factor_whole_run": 0.5468,
+      "measured": {
+        "from_sim_t": 5.0,
+        "frames": 3180,
+        "frame_ms": {
+          "n": 3180,
+          "mean": 25.698,
+          "p50": 22.247,
+          "p95": 51.57,
+          "max": 62.967
+        },
+        "advance_ms": {
+          "n": 3180,
+          "mean": 0.685,
+          "p50": 0.507,
+          "p95": 2.231,
+          "max": 5.306
+        },
+        "batch_ms": {
+          "n": 3180,
+          "mean": 0.149,
+          "p50": 0.117,
+          "p95": 0.452,
+          "max": 1.053
+        },
+        "tick_ms": {
+          "n": 3180,
+          "mean": 1.184,
+          "p50": 0.969,
+          "p95": 3.318,
+          "max": 4.623
+        },
+        "image_ms": {
+          "n": 3180,
+          "mean": 23.681,
+          "p50": 20.686,
+          "p95": 45.58,
+          "max": 56.188
+        },
+        "realtime_factor": 0.649,
+        "rs_per_frame_ms": {
+          "state": 0.0009,
+          "dynamics": 0.001,
+          "mavlink_wait": 0.5509,
+          "mavlink_send": 0.0864,
+          "sensors": 0.0291,
+          "sim_state": 0.0019,
+          "step": 0.6751
+        },
+        "rs_calls": {
+          "state": 13250,
+          "dynamics": 13250,
+          "mavlink_wait": 13250,
+          "mavlink_send": 13250,
+          "sensors": 13250,
+          "sim_state": 13250,
+          "step": 13250
+        }
+      },
+      "rs_status": {
+        "steps": 14500,
+        "actuator_messages": 14463,
+        "heartbeats_sent": 102,
+        "lockstep_timeouts": 0,
+        "connected": true,
+        "rx_messages": 14465,
+        "tx_messages": 29092,
+        "crc_errors": 0,
+        "io_errors": 0,
+        "tx_dropped": 0
+      },
+      "mission_result": "PASS",
+      "fly_result": "PASS",
+      "truth": {
+        "start_enu": [
+          168.0,
+          -62.0,
+          0.1651
+        ],
+        "airborne_sim_seconds": 38.82,
+        "max_alt_above_start_m": 2.044,
+        "east_span_m": 5.208,
+        "north_span_m": 5.215,
+        "corner_min_dist_m": {
+          "north": 0.126,
+          "north_east": 0.136,
+          "east": 0.104
+        },
+        "final_alt_above_start_m": 0.0
+      },
+      "gpu": {
+        "vram_peak_mib": 11811.0,
+        "util_mean_pct": 33.2,
+        "power_mean_w": 32.0,
+        "samples": 364
+      },
+      "host": {
+        "load_average_at_start": [
+          6.06,
+          6.48,
+          5.78
+        ],
+        "gpu_apps_before": ""
+      },
+      "pegasus_rs_so_sha256": "d295bba842aed89fbf544899bb2ff41b72b1c1a3230d60b8bf64469c96a076ba"
+    }
+  },
+  "isaac_same_scene": {
+    "source": "docs/results/sitl-town01-carla.json",
+    "P2_viewport_no_readback": {
+      "impls": [
+        "py",
+        "rs",
+        "kit"
+      ],
+      "realtime_factor": [
+        0.8714,
+        1.1521,
+        1.1917
+      ],
+      "realtime_speedup_vs_py": [
+        1.0,
+        1.322,
+        1.368
+      ],
+      "frame_ms": [
+        19.27,
+        14.443,
+        13.864
+      ],
+      "frame_p95_ms": [
+        32.786,
+        46.302,
+        30.971
+      ],
+      "callback_compute_ms": [
+        9.892,
+        4.682,
+        0.163
+      ]
+    },
+    "P3_no_render": {
+      "impls": [
+        "py",
+        "rs",
+        "kit"
+      ],
+      "realtime_factor": [
+        1.0251,
+        1.782,
+        3.6469
+      ],
+      "realtime_speedup_vs_py": [
+        1.0,
+        1.738,
+        3.558
+      ],
+      "frame_ms": [
+        16.232,
+        9.438,
+        4.546
+      ],
+      "frame_p95_ms": [
+        26.038,
+        13.164,
+        17.157
+      ],
+      "callback_compute_ms": [
+        10.279,
+        4.601,
+        0.141
+      ]
+    },
+    "chase_camera_each_frame": {
+      "kit": {
+        "receipt": "cchase-kit-P2-20261208-143847",
+        "impl": "kit",
+        "chase_readback": true,
+        "chase_frames_read": 2999,
+        "frames": 3000,
+        "frame_ms_mean_after_10pct": 27.739,
+        "frame_ms_p95": 50.543,
+        "realtime_factor_whole_run": 0.5188,
+        "profile_frame_wall_per_sim_second_ms": 1734.401,
+        "mission_result": "PASS",
+        "truth": {
+          "start_enu": [
+            168.0,
+            -62.0,
+            0.1689
+          ],
+          "airborne_sim_seconds": 35.84,
+          "max_alt_above_start_m": 2.049,
+          "east_span_m": 5.22,
+          "north_span_m": 5.205,
+          "corner_min_dist_m": {
+            "north": 0.133,
+            "north_east": 0.141,
+            "east": 0.112
+          },
+          "final_alt_above_start_m": -0.004
+        },
+        "gpu": {
+          "vram_peak_mib": 3649.0,
+          "util_mean_pct": 65.2,
+          "power_mean_w": 48.5,
+          "samples": 258
+        },
+        "load_average_at_start": [
+          7.9,
+          9.47,
+          7.4
+        ]
+      },
+      "rs": {
+        "receipt": "cchase-rs-P2-20261208-144057",
+        "impl": "rs",
+        "chase_readback": true,
+        "chase_frames_read": 2999,
+        "frames": 3000,
+        "frame_ms_mean_after_10pct": 29.216,
+        "frame_ms_p95": 68.297,
+        "realtime_factor_whole_run": 0.4997,
+        "profile_frame_wall_per_sim_second_ms": 1826.997,
+        "mission_result": "PASS",
+        "truth": {
+          "start_enu": [
+            168.0,
+            -62.0,
+            0.1689
+          ],
+          "airborne_sim_seconds": 35.84,
+          "max_alt_above_start_m": 2.039,
+          "east_span_m": 5.26,
+          "north_span_m": 5.221,
+          "corner_min_dist_m": {
+            "north": 0.141,
+            "north_east": 0.136,
+            "east": 0.091
+          },
+          "final_alt_above_start_m": -0.004
+        },
+        "gpu": {
+          "vram_peak_mib": 3649.0,
+          "util_mean_pct": 64.2,
+          "power_mean_w": 49.3,
+          "samples": 266
+        },
+        "load_average_at_start": [
+          7.15,
+          8.51,
+          7.3
+        ]
+      }
+    },
+    "video_receipt": "sitl-town01-carla-video-20261208-131420",
+    "video_truth": {
+      "start_enu": [
+        168.0,
+        -62.0,
+        0.1689
+      ],
+      "airborne_sim_seconds": 35.98,
+      "max_alt_above_start_m": 2.046,
+      "east_span_m": 5.2,
+      "north_span_m": 5.21,
+      "corner_min_dist_m": {
+        "north": 0.146,
+        "north_east": 0.135,
+        "east": 0.112
+      },
+      "final_alt_above_start_m": -0.004
+    }
+  },
+  "video": {
+    "receipt": "carla-fly-video-20261208-143451",
+    "file": "docs/videos/carla-ue-pegasus-rs.mp4",
+    "bytes": 5144213,
+    "sha256": "4fdbfa220228c9d13451e07c954e051eea29119ceb1cb89614a23f3c51ce2a35",
+    "fps": 30,
+    "every_nth_render_frame": 2
+  },
+  "checks": {
+    "missions_pass": true,
+    "lockstep_timeouts_zero": true,
+    "flew": true,
+    "video_nonempty": true,
+    "isaac_chase_runs": true
+  },
+  "result": "PASS"
+}

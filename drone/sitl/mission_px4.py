@@ -1,4 +1,5 @@
 """對 PX4 SITL 上傳並執行航線：起飛到 --alt、懸停 --hover 秒、飛邊長 --side 的正方形（北、東、南、西）、降落。
+給 --route 時改飛航線檔的航點（相對起飛點的 [北, 東]，m），--speed 指定巡航地速。
 
 經 PX4 的 offboard MAVLink 埠（預設 udpin:0.0.0.0:14540）操作。輸出到 --out：
   mission.json   各階段時間、到達的航點、是否降落並 disarm、result
@@ -22,6 +23,8 @@ ap.add_argument("--side", type=float, default=5.0)
 ap.add_argument("--hover", type=float, default=10.0)
 ap.add_argument("--accept", type=float, default=0.5)
 ap.add_argument("--timeout", type=float, default=1200.0)
+ap.add_argument("--route", help="航線 JSON，鍵 waypoints_north_east；取代預設的正方形")
+ap.add_argument("--speed", type=float, default=0.0, help="巡航地速 m/s（MAV_CMD_DO_CHANGE_SPEED）；0 用 PX4 預設")
 a = ap.parse_args()
 out = pathlib.Path(a.out)
 out.mkdir(parents=True, exist_ok=True)
@@ -135,11 +138,19 @@ try:
     rel = mavutil.mavlink.MAV_FRAME_GLOBAL_RELATIVE_ALT_INT
     s = a.side
     corners = [(s, 0.0), (s, s), (0.0, s), (0.0, 0.0)]
-    items = [(mavutil.mavlink.MAV_CMD_NAV_TAKEOFF, 0.0, 0.0, home, a.alt),
-             (mavutil.mavlink.MAV_CMD_NAV_LOITER_TIME, a.hover, 0.0, home, a.alt)]
+    if a.route:
+        corners = [tuple(map(float, w)) for w in json.loads(pathlib.Path(a.route).read_text())["waypoints_north_east"]]
+        log["route"] = a.route
+    # (指令, param1, param2, param3, (lat, lon), alt)；DO 指令不是導航項目，PX4 不回 MISSION_ITEM_REACHED
+    items = [(mavutil.mavlink.MAV_CMD_NAV_TAKEOFF, 0.0, 0.0, 0.0, home, a.alt),
+             (mavutil.mavlink.MAV_CMD_NAV_LOITER_TIME, a.hover, 0.0, 0.0, home, a.alt)]
+    if a.speed > 0:
+        # param1 速度類型 1 = 地速，param3 油門 −1 = 不變
+        items.append((mavutil.mavlink.MAV_CMD_DO_CHANGE_SPEED, 1.0, a.speed, -1.0, home, a.alt))
     for dn, de in corners:
-        items.append((mavutil.mavlink.MAV_CMD_NAV_WAYPOINT, 1.0, a.accept, offset(home[0], home[1], dn, de), a.alt))
-    items.append((mavutil.mavlink.MAV_CMD_NAV_LAND, 0.0, 0.0, home, 0.0))
+        items.append((mavutil.mavlink.MAV_CMD_NAV_WAYPOINT, 1.0, a.accept, 0.0, offset(home[0], home[1], dn, de), a.alt))
+    items.append((mavutil.mavlink.MAV_CMD_NAV_LAND, 0.0, 0.0, 0.0, home, 0.0))
+    nav = [i for i, it in enumerate(items) if it[0] != mavutil.mavlink.MAV_CMD_DO_CHANGE_SPEED]
     m.mav.mission_count_send(1, 1, len(items), 0)
     while True:
         msg = wait_for(lambda x: x.get_type() in ("MISSION_REQUEST_INT", "MISSION_REQUEST", "MISSION_ACK"), 30, "mission upload")
@@ -147,8 +158,12 @@ try:
             if msg.type != mavutil.mavlink.MAV_MISSION_ACCEPTED:
                 raise RuntimeError(f"mission rejected {msg.type}")
             break
-        cmd, p1, p2, (lat, lon), alt = items[msg.seq]
-        m.mav.mission_item_int_send(1, 1, msg.seq, rel, cmd, 0, 1, p1, p2, 0, float("nan"),
+        cmd, p1, p2, p3, (lat, lon), alt = items[msg.seq]
+        if cmd == mavutil.mavlink.MAV_CMD_DO_CHANGE_SPEED:
+            # PX4 只收 MAV_FRAME_MISSION 的 DO 指令，x、y、z 填 0（全域框架會回 MAV_MISSION_INVALID_PARAM5_X）
+            m.mav.mission_item_int_send(1, 1, msg.seq, mavutil.mavlink.MAV_FRAME_MISSION, cmd, 0, 1, p1, p2, p3, 0.0, 0, 0, 0.0, 0)
+            continue
+        m.mav.mission_item_int_send(1, 1, msg.seq, rel, cmd, 0, 1, p1, p2, p3, float("nan"),
                                     int(lat * 1e7), int(lon * 1e7), alt, 0)
     ev("mission_uploaded", items=len(items))
     # AUTO.MISSION：base mode 自訂、main mode 4、sub mode 4
@@ -165,7 +180,20 @@ try:
             break
     log["reached"] = state["reached"]
     log["items"] = len(items)
-    ok = state["seen_armed"] and not state["armed"] and all(i in state["reached"] for i in range(len(items) - 1))
+    log["nav_items"] = nav
+
+    def reached(i):
+        # PX4 v1.18.0 在導航項目之後緊接 DO 項目時，可能以 DO 項目的序號回報到達
+        # （2026-12-08 巡航：LOITER_TIME 是 1、DO_CHANGE_SPEED 是 2，只收到 2）
+        j = i
+        while True:
+            if j in state["reached"]:
+                return True
+            j += 1
+            if j >= len(items) or items[j][0] != mavutil.mavlink.MAV_CMD_DO_CHANGE_SPEED:
+                return False
+
+    ok = state["seen_armed"] and not state["armed"] and all(reached(i) for i in nav[:-1])
     log["result"] = "PASS" if ok else "FAIL"
 except Exception as e:  # 失敗也要寫收據與結束標記，讓模擬收尾
     log["error"] = f"{type(e).__name__}: {e}"

@@ -1,0 +1,160 @@
+{
+  "item": "sitl-town01-carla-cruise",
+  "conditions": "CARLA 資產版 Town01，Isaac 6.2，pegasus-rs 第 1 級，PX4 v1.18.0 SITL lockstep。航線 drone/sitl/routes/town01-cruise.json（11 個航點），高度 40 m，DO_CHANGE_SPEED 地速 10 m/s，懸停 3 s。俯視相機在機身上方 35 m、影像上方朝北；機上相機 480 × 270、朝前下傾 30°；右下角小地圖取自 320 m 高的全鎮俯視。錄影取像與合成會拖慢每幀，即時率不作效能比較。",
+  "receipt": "sitl-town01-carla-cruise-20261208-144440",
+  "mission": {
+    "original_result": "FAIL",
+    "reevaluated_result": "PASS",
+    "rule": "導航項目 i 到達，或 i 之後緊接的 DO 項目序號出現在 MISSION_ITEM_REACHED",
+    "items": 15,
+    "nav_items": [
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "reached": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "missing": [],
+    "wall_seconds": 857.9
+  },
+  "fly": {
+    "sim_seconds": 346.572,
+    "wall_seconds": 825.504,
+    "realtime_factor": 0.4198,
+    "frames": 21660,
+    "frame_ms_mean": 29.743,
+    "frame_ms_p95": 47.366,
+    "video_frames": 10770,
+    "chase_mode": "topdown",
+    "onboard_cam": {
+      "path": "/World/quadrotor/body/onboard_cam",
+      "res": [
+        480,
+        270
+      ],
+      "pitch_down_deg": 30.0,
+      "focal_mm": 12.0,
+      "mount_flu_m": [
+        0.15,
+        0.0,
+        -0.03
+      ],
+      "frames": 10770
+    },
+    "overview": {
+      "center_enu": [
+        197.5,
+        -164.5
+      ],
+      "height_m": 320.0,
+      "hfov_deg": 90.0,
+      "res": [
+        1280,
+        720
+      ],
+      "m_per_px": 0.5,
+      "frames_before_grab": 120,
+      "inset_crop_px": [
+        215,
+        0,
+        1069,
+        720
+      ]
+    },
+    "final_position_enu": [
+      167.998,
+      -62.034,
+      0.165
+    ]
+  },
+  "rs_status": {
+    "steps": 86641,
+    "actuator_messages": 86623,
+    "heartbeats_sent": 807,
+    "lockstep_timeouts": 0,
+    "connected": true,
+    "rx_messages": 86625,
+    "tx_messages": 174087,
+    "crc_errors": 0,
+    "io_errors": 0,
+    "tx_dropped": 0
+  },
+  "truth": {
+    "start_enu": [
+      168.0,
+      -62.0,
+      0.1689
+    ],
+    "airborne_sim_seconds": 334.27,
+    "max_alt_above_start_m": 40.12,
+    "horizontal_distance_m": 1993.0,
+    "cruise_ground_speed_mps": {
+      "n": 605,
+      "p50": 9.28,
+      "p90": 9.98
+    },
+    "extent_enu_m": {
+      "e_min": 0.5,
+      "e_max": 393.3,
+      "n_min": -328.2,
+      "n_max": -0.0
+    },
+    "final_offset_from_start_m": 0.034
+  },
+  "gpu": {
+    "vram_peak_mib": 3847.0,
+    "util_mean_pct": 94.5,
+    "samples": 1721
+  },
+  "host": {
+    "load_average_at_start": [
+      4.39,
+      6.55,
+      6.77
+    ],
+    "other_containers_note": "量測時主機上另有他人容器，只用 CPU；名稱不公開"
+  },
+  "video": {
+    "file": "docs/videos/sitl-town01-carla-cruise.mp4",
+    "bytes": 44565842,
+    "sha256": "d9266efb68815a1ffa636faf7aad0db50b57e9f86426cc1649e04b94de703eea",
+    "source_frames": 10770,
+    "fps": 30,
+    "every_nth_render_frame": 2,
+    "encode": "receipt video.mp4（libx264 crf 23）再以 libx264 preset slow crf 30 壓縮"
+  },
+  "checks": {
+    "mission_reevaluated_pass": true,
+    "px4_mission_finished_landed": true,
+    "lockstep_timeouts_zero": true,
+    "onboard_frames": true,
+    "overview_saved": true,
+    "video_nonempty": true
+  },
+  "result": "PASS"
+}
